@@ -1,20 +1,22 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { updateUserRoutes } from '../services/api';
+import { toast } from '../utils/toast';
 import { useFavoritesContext as useFavorites } from '../contexts/FavoritesContext';
 import LazyImage from '../components/LazyImage';
 
-// 개별 즐겨찾기 카드 (탐색 페이지 카드와 100% 동일한 규격 및 디자인)
-function FavoriteCard({ spot, onRemove }) {
+// 개별 즐겨찾기 카드 (가로형: 좌측 이미지 + 우측 정보/액션)
+function FavoriteCard({ spot, included, onToggleInclude, onRemove }) {
   const navigate = useNavigate();
   const spotId = spot.content_id || spot.contentId || spot.id;
   const spotSource = spot.source || 'tourapi';
 
-  // GET /favorites 응답에 포함된 title, addr을 직접 활용 (불필요한 /tours/{contentId} 재호출 제거)
   const spotName = spot.title || spot.name || '장소명 없음';
   const spotAddress = spot.addr || spot.address || spot.addr1 || '주소 정보 없음';
   const imageUrl = spot.imageUrl || spot.image || spot.firstimage || '';
   const matchStatus = spot.matchStatus || spot.match_status || '';
-  
-  // LazyImage 및 지도 연동에 넘겨줄 객체
+  const categoryLabel = spot.category_name || spot.categoryName || spot.partName || spot.part_name || '';
+
   const displaySpot = {
     ...spot,
     image: imageUrl,
@@ -24,241 +26,248 @@ function FavoriteCard({ spot, onRemove }) {
     addr: spotAddress
   };
 
-  const lat = Number(displaySpot.lat || displaySpot.map_y || displaySpot.mapy || displaySpot.latitude);
-  const lng = Number(displaySpot.lng || displaySpot.map_x || displaySpot.mapx || displaySpot.longitude);
-  const kakaoMapUrl = (!isNaN(lat) && !isNaN(lng) && lat !== 0 && lng !== 0)
-    ? `https://map.kakao.com/link/map/${encodeURIComponent(spotName)},${lat},${lng}`
-    : `https://map.kakao.com/link/search/${encodeURIComponent(spotAddress !== '주소 정보 없음' ? spotAddress : spotName)}`;
-
-  const naverMapUrl = `https://map.naver.com/p/search/${encodeURIComponent(spotName !== '장소명 없음' ? spotName : spotAddress)}`;
+  const goDetail = () => navigate(`/detail/${spotId}?source=${spotSource}`, {
+    state: { previewImage: imageUrl }
+  });
 
   return (
-    <div 
+    <article
       className="favorite-spot-card"
-      onClick={() => navigate(`/detail/${spotId}?source=${spotSource}`, {
-        state: { previewImage: imageUrl }
-      })}
-      style={{ 
-        borderRadius: '20px', 
-        backgroundColor: '#ffffff', 
-        cursor: 'pointer', 
-        border: '1.5px solid #EEE8F7',
-        boxShadow: 'none', 
-        padding: '16px', 
-        transition: 'box-shadow 0.2s ease',
-        display: 'flex', 
-        flexDirection: 'column', 
-        justifyContent: 'space-between',
+      onClick={goDetail}
+      style={{
+        borderRadius: '28px',
+        backgroundColor: 'rgba(255,255,255,.82)',
+        cursor: 'pointer',
+        border: '1.5px solid rgba(255,255,255,.95)',
+        boxShadow: '0 10px 30px rgba(95,80,169,.07)',
+        padding: '10px',
+        transition: 'box-shadow 0.25s ease',
+        display: 'flex',
+        gap: '16px',
+        alignItems: 'stretch',
         position: 'relative'
       }}
-      onMouseOver={(e) => { 
-        e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'; 
-      }}
-      onMouseOut={(e) => { 
-        e.currentTarget.style.boxShadow = 'none'; 
-      }}
+      onMouseOver={(e) => { e.currentTarget.style.boxShadow = '0 16px 40px rgba(95,80,169,.14)'; }}
+      onMouseOut={(e) => { e.currentTarget.style.boxShadow = '0 10px 30px rgba(95,80,169,.07)'; }}
     >
-      <div>
-        <div style={{ 
-          position: 'relative', 
-          width: '100%', 
-          height: '208px', 
-          backgroundColor: '#F3EEFA', 
-          borderRadius: '14px', 
-          marginBottom: '16px', 
-          display: 'flex', 
-          flexDirection: 'column', 
-          alignItems: 'center', 
-          justifyContent: 'center', 
-          overflow: 'hidden' 
-        }}>
-          <LazyImage 
-            spot={displaySpot} 
-            fallback={
-              <div style={{ color: '#6A6480', fontSize: '13px', fontWeight: '700', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                                <span>대표 이미지 준비중</span>
-              </div>
-            } 
-          />
-          <button
-            type="button"
-            className="spot-card-favorite-btn"
-            onClick={(e) => { 
-              e.stopPropagation(); 
-              onRemove(spotId); 
-            }}
-            style={{ 
-              position: 'absolute', 
-              top: '12px', 
-              right: '12px', 
-              backgroundColor: 'rgba(255, 255, 255, 0.92)', 
-              backdropFilter: 'blur(4px)',
-              WebkitBackdropFilter: 'blur(4px)',
-              borderRadius: '50%', 
-              width: '36px', 
-              height: '36px', 
-              minWidth: '36px',
-              minHeight: '36px',
-              maxWidth: '36px',
-              maxHeight: '36px',
-              padding: 0,
-              cursor: 'pointer', 
-              zIndex: 10,
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center',
-              fontSize: '18px',
-              lineHeight: 1,
-              border: '1.5px solid #EEE8F7',
-              boxShadow: 'none'
-            }}
-            title="즐겨찾기 해제"
-            aria-label="즐겨찾기 해제"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F472B6" stroke="#E0569A" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.8 6.2 4.8c2 0 3.4 1.1 4.3 2.4.4.5.6.8 1.5.8.9 0 1.1-.3 1.5-.8.9-1.3 2.3-2.4 4.3-2.4 3.5 0 5.3 3.6 3.8 7C19.5 16.4 12 21 12 21z"/></svg>
-          </button>
-        </div>
+      <div style={{ flex: '0 0 120px', minHeight: '120px', borderRadius: '20px', backgroundColor: '#F3EEFA', overflow: 'hidden', position: 'relative' }}>
+        <LazyImage
+          spot={displaySpot}
+          fallback={<span style={{ color: '#6A6480', fontSize: '12px', fontWeight: '700' }}>준비중</span>}
+        />
+      </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '4px' }}>
-          <div style={{ flex: 1, minWidth: 0, paddingRight: '6px' }}>
-            <h4 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: '#2B2540', marginBottom: '4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', letterSpacing: '-0.3px' }}>
-              {spotName}
-            </h4>
-          </div>
+      <div style={{ flex: 1, minWidth: 0, padding: '6px 6px 6px 0', textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minHeight: '18px' }}>
+          {categoryLabel && <span style={{ fontSize: '12px', fontWeight: '700', color: '#5F50A9' }}>{categoryLabel}</span>}
           {matchStatus && (
-            <span style={{ 
-              fontSize: '12.5px', padding: '4px 8px', borderRadius: '999px', fontWeight: '700', 
-              backgroundColor: matchStatus === '가능' ? '#DDF5E8' : matchStatus === '조건부 가능' || matchStatus === '조건부' ? '#FFF1C9' : '#FDE3E3', 
-              color: matchStatus === '가능' ? '#17653F' : matchStatus === '조건부 가능' || matchStatus === '조건부' ? '#7A4E00' : '#A32222',
-              flexShrink: 0
+            <span style={{
+              fontSize: '11.5px', padding: '2px 8px', borderRadius: '999px', fontWeight: '700',
+              backgroundColor: matchStatus === '가능' ? '#DDF5E8' : matchStatus === '조건부 가능' || matchStatus === '조건부' ? '#FFF1C9' : '#FDE3E3',
+              color: matchStatus === '가능' ? '#17653F' : matchStatus === '조건부 가능' || matchStatus === '조건부' ? '#7A4E00' : '#A32222'
             }}>
               {matchStatus}
             </span>
           )}
         </div>
-
-        <p style={{ margin: '0 0 12px 0', fontSize: '13.5px', color: '#6A6480', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <h3 style={{ margin: '2px 0 4px', fontSize: '18px', fontWeight: '700', letterSpacing: '-.4px', color: '#2B2540', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          {spotName}
+        </h3>
+        <span style={{ fontSize: '13px', color: '#6A6480', fontWeight: '500', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {spotAddress}
-        </p>
-      </div>
-
-      {/* 카드 하단 액션 (자세히 보기 + 지도 링크 버튼 그룹) */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '16px' }}>
-        <span style={{ color: '#5F50A9', fontSize: '13px', fontWeight: '800' }}>자세히 보기 →</span>
-        <div style={{ display: 'flex', gap: '6px' }}>
-          <a 
-            href={kakaoMapUrl} 
-            target="_blank" 
-            rel="noreferrer" 
-            onClick={(e) => e.stopPropagation()}
-            style={{ 
-              display: 'inline-block', padding: '6px 12px', 
-              backgroundColor: '#fff', border: '1.5px solid #E3DAF1', color: '#4A4560', borderRadius: '12px', 
-              fontSize: '12.5px', fontWeight: '700', textDecoration: 'none', 
-              boxSizing: 'border-box' 
+        </span>
+        <div style={{ marginTop: 'auto', paddingTop: '12px', display: 'flex', gap: '8px', alignItems: 'center', justifyContent: 'space-between' }}>
+          <button
+            type="button"
+            aria-pressed={included}
+            onClick={(e) => { e.stopPropagation(); onToggleInclude(); }}
+            style={{
+              minHeight: '44px', borderRadius: '12px', padding: '0 14px', fontSize: '13px', fontWeight: '700', cursor: 'pointer',
+              border: `1.5px solid ${included ? '#5F50A9' : '#E3DAF1'}`,
+              backgroundColor: included ? '#F3EEFA' : '#fff',
+              color: included ? '#3F3480' : '#4A4560'
             }}
           >
-            카카오맵 ↗
-          </a>
-          <a 
-            href={naverMapUrl} 
-            target="_blank" 
-            rel="noreferrer" 
-            onClick={(e) => e.stopPropagation()}
-            style={{ 
-              display: 'inline-block', padding: '6px 12px', 
-              backgroundColor: '#fff', border: '1.5px solid #E3DAF1', color: '#4A4560', borderRadius: '12px', 
-              fontSize: '12.5px', fontWeight: '700', textDecoration: 'none', 
-              boxSizing: 'border-box' 
-            }}
+            {included ? '동선에 포함' : '동선에서 제외'}
+          </button>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onRemove(spotId); }}
+            aria-label={`${spotName} 즐겨찾기 삭제`}
+            style={{ minHeight: '44px', border: 0, background: 'transparent', color: '#6A6480', fontSize: '13px', fontWeight: '700', cursor: 'pointer', padding: '0 8px' }}
           >
-            네이버 지도 ↗
-          </a>
+            삭제
+          </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
+
+const getSpotId = (spot) => spot.content_id || spot.contentId || spot.id;
+
+// 현재 로그인된 유저의 동선 스토리지 키 (DetailPage / MapPage 와 동일 규칙)
+const getRouteStorageKey = () => {
+  try {
+    const saved = localStorage.getItem('paw_pass_user');
+    const user = saved ? JSON.parse(saved) : null;
+    const email = user?.email || user?.id || null;
+    return email ? `paw_pass_routes_${email}` : 'paw_pass_routes_guest';
+  } catch {
+    return 'paw_pass_routes_guest';
+  }
+};
 
 function FavoritesPage() {
   const { favorites, removeFavorite } = useFavorites();
   const navigate = useNavigate();
+  // 동선에서 제외된 장소 id 모음 (기본: 전부 포함)
+  const [excluded, setExcluded] = useState({});
+  const [isBuilding, setIsBuilding] = useState(false);
+
+  const includedSpots = favorites.filter((spot) => !excluded[String(getSpotId(spot))]);
+  const includedCount = includedSpots.length;
+
+  const toggleInclude = (spotId) => {
+    const key = String(spotId);
+    setExcluded((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  // 포함된 즐겨찾기를 동선(localStorage + PUT /routes)에 추가한 뒤 여행 동선 페이지로 이동
+  const handleBuildRoute = async () => {
+    if (includedCount === 0 || isBuilding) return;
+    setIsBuilding(true);
+    try {
+      const storageKey = getRouteStorageKey();
+      let saved = [];
+      try {
+        saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      } catch {
+        saved = [];
+      }
+
+      const merged = [...saved];
+      let skippedNoCoord = 0;
+      let skippedLimit = 0;
+      includedSpots.forEach((spot) => {
+        const spotId = String(getSpotId(spot));
+        if (merged.some((item) => String(item.id || item.contentId || item.content_id) === spotId)) return;
+        const lat = Number(spot.lat || spot.map_y || spot.mapy || spot.latitude);
+        const lng = Number(spot.lng || spot.map_x || spot.mapx || spot.longitude);
+        if (isNaN(lat) || isNaN(lng) || lat === 0 || lng === 0) {
+          skippedNoCoord += 1;
+          return;
+        }
+        if (merged.length >= 8) {
+          skippedLimit += 1;
+          return;
+        }
+        const name = spot.title || spot.name || '장소명 없음';
+        merged.push({
+          id: spotId,
+          contentId: spotId,
+          content_id: spotId,
+          name,
+          title: name,
+          address: spot.addr || spot.address || spot.addr1 || '',
+          lat,
+          lng,
+          imageUrl: spot.imageUrl || spot.image || spot.firstimage || '',
+          source: spot.source || 'tourapi'
+        });
+      });
+
+      localStorage.setItem(storageKey, JSON.stringify(merged));
+      if (localStorage.getItem('paw_pass_access_token')) {
+        try {
+          await updateUserRoutes(merged);
+        } catch (err) {
+          console.error('동선 저장 중 오류 발생:', err);
+          toast.error('동선 동기화 중 오류가 발생했습니다.');
+        }
+      }
+      if (skippedLimit > 0) toast.warning('동선은 최대 8개까지 추가할 수 있어 일부는 담지 못했어요.');
+      if (skippedNoCoord > 0) toast.warning(`위치 정보가 없는 ${skippedNoCoord}곳은 동선에 담지 못했어요.`);
+      navigate('/map');
+    } finally {
+      setIsBuilding(false);
+    }
+  };
 
   return (
     <>
-      <div className="pawpass-favorites-container" style={{ padding: '36px 20px 60px 20px', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-        
-        {/* 상단 모던 히어로 카드 배너 */}
-        <div 
-          className="favorites-header-banner"
-          style={{ 
-            textAlign: 'center', 
-            padding: '28px 20px 24px 20px', 
-            marginBottom: '24px',
-            position: 'relative',
-            boxSizing: 'border-box'
-          }}
-        >
-          <h1 
-            className="favorites-header-title"
-            style={{ fontSize: '32px', fontWeight: '800', color: '#2B2540', margin: '0 0 8px 0', letterSpacing: '-1px', wordBreak: 'keep-all', lineHeight: '1.3' }}
-          >
-            나의 즐겨찾기 목록
+      <div className="pawpass-favorites-container" style={{ padding: '40px 28px 80px', maxWidth: '1240px', boxSizing: 'border-box', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+        <style>{`
+          @keyframes fav-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+          .fav-r1{animation:fav-rise .6s .05s both cubic-bezier(.2,.7,.2,1)}
+          .fav-r2{animation:fav-rise .6s .15s both cubic-bezier(.2,.7,.2,1)}
+          .fav-r3{animation:fav-rise .6s .25s both cubic-bezier(.2,.7,.2,1)}
+          .favorite-spot-card:focus-visible,.favorites-empty-btn:focus-visible,.pawpass-favorites-container button:focus-visible{outline:3px solid #F79DC4;outline-offset:2px}
+          .favorite-spots-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+          @media (max-width:860px){.favorite-spots-grid{grid-template-columns:minmax(0,1fr)}}
+          @media (prefers-reduced-motion:reduce){.fav-r1,.fav-r2,.fav-r3{animation:none}.favorite-spot-card{transition:none !important}}
+        `}</style>
+
+        <div className="favorites-header-banner fav-r1" style={{ textAlign: 'left', marginBottom: '24px' }}>
+          <h1 className="favorites-header-title" style={{ fontSize: '32px', fontWeight: '800', color: '#2B2540', margin: '0 0 6px 0', letterSpacing: '-1px', wordBreak: 'keep-all', lineHeight: '1.3' }}>
+            즐겨찾기
           </h1>
-          <p 
-            className="favorites-header-desc"
-            style={{ fontSize: '15px', color: '#5A5470', margin: '0', wordBreak: 'keep-all', lineHeight: '1.55' }}
-          >
-            관심 있는 반려동물 동반 장소를 모아보고<br />
-            나만의 맞춤 여행 계획을 완성해보세요.<br />
-            <span style={{ display: 'inline-block', marginTop: '6px', fontSize: '13px', color: '#6A6480' }}>
-              카드의 하트를 누르면 즐겨찾기에서 삭제됩니다.
-            </span>
+          <p className="favorites-header-desc" style={{ fontSize: '15px', color: '#5A5470', margin: 0, fontWeight: 500, wordBreak: 'keep-all', lineHeight: '1.6' }}>
+            마음에 든 곳을 모아두고, 골라서 여행 동선으로 만들어보세요.
           </p>
         </div>
 
         {favorites.length > 0 ? (
-          <div className="favorite-spots-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
-            {favorites.map((spot, index) => {
-              const spotId = spot.content_id || spot.contentId || spot.id;
-              return (
-                <FavoriteCard 
-                  key={spotId ? `${spotId}-${index}` : index} 
-                  spot={spot} 
-                  onRemove={removeFavorite} 
-                />
-              );
-            })}
-          </div>
+          <>
+            <div className="favorite-spots-grid fav-r2">
+              {favorites.map((spot, index) => {
+                const spotId = getSpotId(spot);
+                return (
+                  <FavoriteCard
+                    key={spotId ? `${spotId}-${index}` : index}
+                    spot={spot}
+                    included={!excluded[String(spotId)]}
+                    onToggleInclude={() => toggleInclude(spotId)}
+                    onRemove={removeFavorite}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="fav-r3" style={{
+              marginTop: '22px', backgroundColor: '#2B2540', border: '1.5px solid #2B2540', borderRadius: '28px',
+              boxShadow: '0 10px 30px rgba(95,80,169,.07)', padding: '22px 28px', display: 'flex', flexWrap: 'wrap',
+              gap: '16px', alignItems: 'center', justifyContent: 'space-between', color: '#fff'
+            }}>
+              <span style={{ fontSize: '17px', fontWeight: '700' }}>{includedCount}곳을 여행 동선에 담을 수 있어요</span>
+              <button
+                type="button"
+                onClick={handleBuildRoute}
+                disabled={includedCount === 0 || isBuilding}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '8px', minHeight: '48px', boxSizing: 'border-box',
+                  padding: '0 22px', borderRadius: '14px', border: 0, backgroundColor: '#fff', color: '#2B2540',
+                  fontSize: '15px', fontWeight: '700', cursor: includedCount === 0 ? 'not-allowed' : 'pointer',
+                  opacity: includedCount === 0 ? 0.5 : 1
+                }}
+              >
+                {isBuilding ? '담는 중...' : '여행 동선 만들기'}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B2540" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+            </div>
+          </>
         ) : (
-          <div style={{ 
-            textAlign: 'center', 
-            padding: '60px 20px', 
-            backgroundColor: '#ffffff', 
-            borderRadius: '20px', 
-            maxWidth: '480px',
-            margin: '0 auto',
-            border: '1.5px solid #EEE8F7'
+          <div style={{
+            textAlign: 'center', padding: '48px 20px', backgroundColor: 'rgba(255,255,255,.82)', borderRadius: '28px',
+            maxWidth: '480px', margin: '0 auto', border: '1.5px solid rgba(255,255,255,.95)', boxShadow: '0 10px 30px rgba(95,80,169,.07)'
           }}>
-            <p style={{ fontSize: '17px', fontWeight: '800', color: '#2B2540', margin: '0 0 6px 0' }}>즐겨찾기한 관광지가 없습니다.</p>
+            <p style={{ fontSize: '17px', fontWeight: '800', color: '#2B2540', margin: '0 0 6px 0' }}>아직 즐겨찾기한 곳이 없어요.</p>
             <p style={{ fontSize: '13.5px', color: '#5A5470', margin: '0 0 22px 0', wordBreak: 'keep-all', lineHeight: '1.45' }}>관광지 탐색이나 상세 페이지에서 하트를 눌러 추가해 보세요!</p>
-            <button 
+            <button
               type="button"
+              className="favorites-empty-btn"
               onClick={() => navigate('/search')}
-              style={{ 
-                padding: '12px 26px', 
-                minHeight: '44px',
-                backgroundColor: '#5F50A9', 
-                color: '#ffffff', 
-                border: 'none', 
-                borderRadius: '12px', 
-                cursor: 'pointer', 
-                fontWeight: '800',
-                fontSize: '14px',
-                transition: 'box-shadow 0.2s'
-              }}
-              onMouseOver={(e) => { e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'; }}
-              onMouseOut={(e) => { e.currentTarget.style.boxShadow = 'none'; }}
+              style={{ padding: '12px 26px', minHeight: '44px', backgroundColor: '#5F50A9', color: '#ffffff', border: 'none', borderRadius: '12px', cursor: 'pointer', fontWeight: '800', fontSize: '14px' }}
             >
               관광지 탐색하러 가기 →
             </button>

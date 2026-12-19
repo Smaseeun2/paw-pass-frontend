@@ -503,12 +503,12 @@ function SearchMapView({
   onSpotSelect, 
   navigate, 
   selectedPetIds = [],
-  user,
   userLocation = null,
   loadMore,
   isFetchingMore = false,
   hasMore = false
 }) {
+  const [activeSpot, setActiveSpot] = useState(null);
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
   const markersRef = useRef(new Map());
@@ -781,6 +781,7 @@ function SearchMapView({
 
     if (selectedSpotId) {
       const found = spots.find(s => String(s.id) === String(selectedSpotId));
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveSpot(found || null);
 
       if (map && kakao && found) {
@@ -1333,7 +1334,7 @@ function SearchPage() {
           const rep = allPets.find(p => p.isPrimary || p.is_primary || p.isRepresentative || p.is_representative) || allPets[0];
           if (rep && rep.id) ids = [String(rep.id)];
         }
-      } catch (e) {
+      } catch {
         // 무시
       }
     }
@@ -1364,6 +1365,7 @@ function SearchPage() {
   const [showLocationModal, setShowLocationModal] = useState(false);
   const [showStickySearch, setShowStickySearch] = useState(false);
   const [isStickyCollapsed, setIsStickyCollapsed] = useState(false);
+  const [onlyOk, setOnlyOk] = useState(false);
 
   const dropdownRef = useRef(null);
   const observerTarget = useRef(null);
@@ -1544,6 +1546,7 @@ function SearchPage() {
     }
 
     let currentIndex = Math.floor(Math.random() * spotNames.length);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRandomPlaceholder(`예: ${spotNames[currentIndex]}`);
 
     const timer = setInterval(() => {
@@ -1564,7 +1567,7 @@ function SearchPage() {
     const curMatchedRegion = findRegion(curRawRegion);
     const curMatchedCategory = findCategory(curRawCategory);
 
-    let curPetIds = null;
+    let curPetIds;
     if (searchParams.get('petIds') !== null) {
       const raw = searchParams.get('petIds');
       curPetIds = raw ? raw.split(',').filter(Boolean).map(String) : [];
@@ -1584,6 +1587,7 @@ function SearchPage() {
         : '');
 
     // State 동기화
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelectedRegionCode(curMatchedRegion.code || '');
     setSelectedRegionName(curMatchedRegion.code ? curMatchedRegion.label : '');
     setSelectedCategory(curMatchedCategory.value || '');
@@ -1832,38 +1836,6 @@ function SearchPage() {
     handleSearchButtonClick(statusValue);
   };
 
-  const goToDetail = (spotId) => {
-    const targetSpot = spots.find(s => String(s.id) === String(spotId));
-    if (!targetSpot) return;
-
-    const source = targetSpot.source || 'tourapi';
-    const currentPetId = selectedPetIds[0] || '';
-    const spotImage = targetSpot.image || targetSpot.imageUrl || '';
-
-    // 비로그인 크기 힌트 계산
-    let guestSizeHint = '';
-    if (!currentPetId) {
-      if (petCounts.large > 0) guestSizeHint = 'large';
-      else if (petCounts.medium > 0) guestSizeHint = 'medium';
-      else if (petCounts.small > 0) guestSizeHint = 'small';
-    }
-
-    const query = [`source=${source}`];
-    if (currentPetId) query.push(`petId=${currentPetId}`);
-    if (guestSizeHint) query.push(`guestSize=${guestSizeHint}`);
-
-    navigate(`/detail/${spotId}?${query.join('&')}`, {
-      state: {
-        previewImage: spotImage,
-        petId: currentPetId,
-        guestSizeHint,
-        selectedPetIds: selectedPetIds,
-        lat: targetSpot.lat,
-        lng: targetSpot.lng
-      }
-    });
-  };
-
   const selectedSpotDetail = spots.find(s => String(s.id) === String(selectedSpotId));
 
   // 📱 모바일 상세 바텀시트 열림 시 뒷배경(탐색 페이지) 스크롤 완전 잠금
@@ -1887,6 +1859,22 @@ function SearchPage() {
       <div className="pawpass-search-container" style={{ padding: '36px 20px 60px 20px', minHeight: 'calc(100vh - 120px)', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
       {/* 반응형 스타일 처리 (3-4 상세 패널 모바일 바텀시트 화) */}
       <style>{`
+        .tile { background: rgba(255,255,255,.82); border: 1.5px solid rgba(255,255,255,.95); border-radius: 28px; box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 10px 30px rgba(95,80,169,.07); transition: box-shadow .25s ease, transform .25s ease; }
+        .tile:hover { box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 16px 40px rgba(95,80,169,.14); }
+        .tile.flat:hover { box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 10px 30px rgba(95,80,169,.07); }
+        .tile.selected { border-color: #5F50A9; }
+        .search-chip:hover { border-color: #5F50A9 !important; }
+        .pawpass-search-container button:focus-visible,
+        .pawpass-search-container a:focus-visible,
+        .pawpass-search-container input:focus-visible { outline: 3px solid #F79DC4; outline-offset: 2px; }
+        @keyframes searchRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .rise-1 { animation: searchRise .6s .05s both cubic-bezier(.2,.7,.2,1); }
+        .rise-2 { animation: searchRise .6s .15s both cubic-bezier(.2,.7,.2,1); }
+        .rise-3 { animation: searchRise .6s .25s both cubic-bezier(.2,.7,.2,1); }
+        @media (prefers-reduced-motion: reduce) {
+          .rise-1, .rise-2, .rise-3 { animation: none; }
+          .tile { transition: none; }
+        }
         @media (max-width: 768px) {
           .search-layout-wrapper {
             flex-direction: column !important;
@@ -1922,8 +1910,8 @@ function SearchPage() {
       
       {/* 상단 모던 히어로 & 플로팅 검색창 */}
       <div 
-        className="search-header-banner"
-        style={{ 
+        className="search-header-banner rise-1"
+        style={{
           textAlign: 'center', 
           padding: '28px 20px 24px 20px', 
           marginBottom: '24px',
@@ -1951,19 +1939,15 @@ function SearchPage() {
             dropdownRef.current = node;
             mainSearchPillRef.current = node;
           }} 
-          className="modern-search-pill"
-          style={{ 
-            backgroundColor: '#ffffff', 
-            borderRadius: '20px', 
-            padding: '6px 8px 6px 20px', 
-            display: 'flex', 
-            alignItems: 'center', 
-            boxShadow: 'none', 
-            width: '100%', 
-            maxWidth: '960px', 
+          className="modern-search-pill tile flat rise-2"
+          style={{
+            padding: '6px 8px 6px 20px',
+            display: 'flex',
+            alignItems: 'center',
+            width: '100%',
+            maxWidth: '960px',
             margin: '0 auto',
             color: '#2B2540',
-            border: '1.5px solid #E3DAF1',
             boxSizing: 'border-box',
             position: 'relative',
             zIndex: activeDropdown ? 300 : 60
@@ -2509,16 +2493,63 @@ function SearchPage() {
         )
       )}
 
+      {/* 테마 칩 + 입장 가능한 곳만 토글 */}
+      <div
+        className="search-chip-toggle-row tile flat rise-2"
+        style={{
+          display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', justifyContent: 'space-between',
+          padding: '16px 20px', marginBottom: '14px', width: '100%', boxSizing: 'border-box', position: 'relative', zIndex: 40
+        }}
+      >
+        <div role="group" aria-label="테마 필터" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          {[{ label: '전체', value: '' }, ...CATEGORY_OPTIONS].map((c) => {
+            const on = selectedCategory === c.value;
+            return (
+              <button
+                key={c.value || 'all'}
+                type="button"
+                className="search-chip"
+                aria-pressed={on}
+                onClick={() => handleCategorySelect(c.value, c.value ? c.label : '')}
+                style={{
+                  borderRadius: '999px', padding: '0 18px', minHeight: '44px', fontSize: '14px', fontWeight: '700', cursor: 'pointer',
+                  border: `1.5px solid ${on ? '#5F50A9' : '#E8DFF5'}`,
+                  backgroundColor: on ? '#5F50A9' : '#ffffff',
+                  color: on ? '#ffffff' : '#4A4560',
+                  transition: 'all 0.2s ease'
+                }}
+              >
+                {c.label}
+              </button>
+            );
+          })}
+        </div>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer', minHeight: '44px' }}>
+          <span style={{ fontSize: '14px', fontWeight: '700', color: '#2B2540' }}>입장 가능한 곳만</span>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={onlyOk}
+            onChange={() => setOnlyOk(v => !v)}
+            style={{ position: 'absolute', opacity: 0, width: '1px', height: '1px' }}
+          />
+          <span style={{ width: '46px', height: '28px', borderRadius: '999px', position: 'relative', transition: 'background .25s', backgroundColor: onlyOk ? '#5F50A9' : '#D8D0E8', flexShrink: 0 }}>
+            <span style={{ position: 'absolute', top: '3px', left: onlyOk ? '21px' : '3px', width: '22px', height: '22px', borderRadius: '50%', backgroundColor: '#ffffff', boxShadow: '0 2px 4px rgba(0,0,0,.2)', transition: 'left .2s ease' }} />
+          </span>
+        </label>
+      </div>
+
       {/* 방문 판정 드롭다운 & 뷰 모드 전환 토글 (카드형 / 지도형) - 동일 선상 1줄 배치 */}
       <div 
-        className="search-filter-controls-row" 
-        style={{ 
-          display: 'flex', 
-          justifyContent: 'space-between', 
-          alignItems: 'center', 
-          flexWrap: 'nowrap', 
-          gap: '8px', 
-          marginBottom: '16px', 
+        className="search-filter-controls-row tile flat rise-2"
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'nowrap',
+          gap: '8px',
+          padding: '14px 20px',
+          marginBottom: '18px',
           width: '100%',
           boxSizing: 'border-box',
           position: 'relative',
@@ -2529,7 +2560,7 @@ function SearchPage() {
         <div style={{ position: 'relative', flexShrink: 0 }}>
           <button
             type="button"
-            className="search-match-dropdown-trigger"
+            className="search-match-dropdown-trigger search-chip"
             onClick={(e) => {
               e.stopPropagation();
               setActiveDropdown(activeDropdown === 'matchStatus' ? null : 'matchStatus');
@@ -2538,9 +2569,10 @@ function SearchPage() {
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              padding: '8px 14px',
+              padding: '0 18px',
+              minHeight: '44px',
               borderRadius: '999px',
-              border: selectedMatchStatus ? '1.5px solid #5F50A9' : '1.5px solid #E3DAF1',
+              border: selectedMatchStatus ? '1.5px solid #5F50A9' : '1.5px solid #E8DFF5',
               backgroundColor: selectedMatchStatus ? '#F3EEFA' : '#ffffff',
               color: selectedMatchStatus ? '#3F3480' : '#4A4560',
               fontWeight: '700',
@@ -2654,10 +2686,10 @@ function SearchPage() {
           className="search-view-mode-toggle"
           style={{ 
             display: 'flex', 
-            backgroundColor: '#ffffff', 
-            padding: '4px', 
-            borderRadius: '999px', 
-            border: '1.5px solid #E3DAF1',
+            backgroundColor: 'rgba(243,238,250,.8)',
+            padding: '5px',
+            borderRadius: '999px',
+            border: 'none',
             flexShrink: 0
           }}
         >
@@ -2760,19 +2792,20 @@ function SearchPage() {
           </div>
         </div>
       ) : (
-        <div className="search-layout-wrapper" style={{ display: 'flex', gap: '24px', alignItems: 'flex-start' }}>
-          <div className="search-list-panel" style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
+        <>
+        <p style={{ margin: '0 0 14px 4px', fontSize: '15px', color: '#5A5470', fontWeight: '500' }}>
+          <b style={{ color: '#2B2540' }}>{onlyOk ? spots.filter(s => s.matchStatus === '가능').length : spots.length}곳</b>을 찾았어요
+        </p>
+        <div className="search-layout-wrapper rise-3" style={{ display: 'flex', gap: '24px', alignItems: 'flex-start' }}>
+          <div className="search-list-panel" style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '18px' }}>
             {(() => {
-              const displaySpots = (spots.length >= 3)
-                ? spots.slice(0, Math.floor(spots.length / 3) * 3)
-                : spots;
+              const displaySpots = onlyOk ? spots.filter(s => s.matchStatus === '가능') : spots;
 
               return displaySpots.length > 0 ? (
                 displaySpots.map((spot, idx) => {
                   const isSelected = selectedSpotId === spot.id;
                   const liked = isFavorite(spot.id);
-                  const spotImg = spot.image || spot.imageUrl || spot.first_image || '';
-
+                  const categoryLabel = findCategory(spot.category).label;
                 // 카카오맵 및 네이버 지도 링크 생성
                 const lat = Number(spot.lat);
                 const lng = Number(spot.lng);
@@ -2783,40 +2816,40 @@ function SearchPage() {
                 const naverMapUrl = `https://map.naver.com/p/search/${encodeURIComponent(spot.name)}`;
 
                 return (
-                  <div 
+                  <div
                     key={`${spot.id}-${idx}`}
+                    className={`tile${isSelected ? ' selected' : ''}`}
                     onClick={() => setSelectedSpotId(prev => (String(prev) === String(spot.id) ? null : spot.id))}
                     onDoubleClick={() => {
                       const petIdsQuery = selectedPetIds?.length > 0 ? `&petIds=${selectedPetIds.join(',')}` : '';
                       navigate(`/detail/${spot.id}?source=${spot.source}${petIdsQuery}`);
                     }}
-                    style={{ 
-                      borderRadius: '20px', 
-                      backgroundColor: '#fff', 
-                      padding: '16px', 
-                      cursor: 'pointer', 
-                      transition: 'box-shadow 0.2s ease, border-color 0.2s ease', 
-                      display: 'flex', 
-                      flexDirection: 'column', 
+                    style={{
+                      padding: '10px',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      flexDirection: 'column',
                       justifyContent: 'space-between',
-                      border: isSelected ? '1.5px solid #5F50A9' : '1.5px solid #EEE8F7',
-                      boxShadow: 'none'
-                    }}
-                    onMouseOver={(e) => { 
-                      e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'; 
-                    }}
-                    onMouseOut={(e) => { 
-                      e.currentTarget.style.boxShadow = 'none'; 
+                      ...(isSelected ? { borderColor: '#5F50A9' } : {})
                     }}
                     title="클릭하여 요약 보기, 더블 클릭하여 상세 페이지로 이동"
                   >
                     <div>
-                      <div style={{ position: 'relative', width: '100%', height: '208px', backgroundColor: '#F3EEFA', borderRadius: '14px', marginBottom: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                      <div style={{ position: 'relative', width: '100%', height: '170px', backgroundColor: '#F3EEFA', borderRadius: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                         <LazyImage 
                           spot={spot} 
                           categoryHint={selectedCategory}
                           fallback={<div style={{ color: '#6A6480', fontSize: '13px', fontWeight: '700', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}><span>대표 이미지 준비중</span></div>}
                         />
+
+                        <span style={{
+                          position: 'absolute', left: '10px', bottom: '10px', zIndex: 5,
+                          fontSize: '12px', fontWeight: '800', padding: '6px 11px', borderRadius: '999px',
+                          backgroundColor: spot.matchStatus === '가능' ? '#DDF5E8' : spot.matchStatus === '조건부 가능' || spot.matchStatus === '조건부' ? '#FFF1C9' : '#FDE3E3',
+                          color: spot.matchStatus === '가능' ? '#17653F' : spot.matchStatus === '조건부 가능' || spot.matchStatus === '조건부' ? '#7A4E00' : '#A32222'
+                        }}>
+                          {spot.matchStatus}
+                        </span>
 
                         <button
                           type="button"
@@ -2824,21 +2857,20 @@ function SearchPage() {
                           onClick={(e) => { e.stopPropagation(); toggleFavorite(spot); }}
                           title={liked ? "즐겨찾기 해제" : "즐겨찾기 추가"}
                           aria-label={liked ? "즐겨찾기 해제" : "즐겨찾기 추가"}
-                          style={{ 
-                            position: 'absolute', 
-                            top: '12px', 
-                            right: '12px', 
-                            backgroundColor: 'rgba(255, 255, 255, 0.92)', 
-                            backdropFilter: 'blur(4px)',
-                            WebkitBackdropFilter: 'blur(4px)',
-                            border: '1.5px solid #EEE8F7', 
-                            borderRadius: '50%', 
-                            width: '36px', 
-                            height: '36px', 
-                            minWidth: '36px',
-                            minHeight: '36px',
-                            maxWidth: '36px',
-                            maxHeight: '36px',
+                          aria-pressed={!!liked}
+                          style={{
+                            position: 'absolute',
+                            top: '8px',
+                            right: '8px',
+                            backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                            border: 'none',
+                            borderRadius: '50%',
+                            width: '44px',
+                            height: '44px',
+                            minWidth: '44px',
+                            minHeight: '44px',
+                            maxWidth: '44px',
+                            maxHeight: '44px',
                             padding: 0,
                             cursor: 'pointer', 
                             zIndex: 10, 
@@ -2854,25 +2886,20 @@ function SearchPage() {
                         </button>
                       </div>
 
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '4px' }}>
-                        <div style={{ flex: 1, minWidth: 0, paddingRight: '6px' }}>
-                          <h4 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: '#2B2540', marginBottom: '4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{spot.name}</h4>
-                        </div>
-                        <span style={{ 
-                          fontSize: '12.5px', padding: '4px 8px', borderRadius: '999px', fontWeight: '700', 
-                          backgroundColor: spot.matchStatus === '가능' ? '#DDF5E8' : spot.matchStatus === '조건부 가능' || spot.matchStatus === '조건부' ? '#FFF1C9' : '#FDE3E3', 
-                          color: spot.matchStatus === '가능' ? '#17653F' : spot.matchStatus === '조건부 가능' || spot.matchStatus === '조건부' ? '#7A4E00' : '#A32222',
-                          flexShrink: 0
-                        }}>
-                          {spot.matchStatus}
-                        </span>
+                      <div style={{ padding: '14px 8px 4px', textAlign: 'left' }}>
+                        {categoryLabel && <span style={{ fontSize: '12px', fontWeight: '700', color: '#5F50A9' }}>{categoryLabel}</span>}
+                        <h4 style={{ margin: '0 0 4px', fontSize: '18px', fontWeight: '700', letterSpacing: '-0.4px', color: '#2B2540', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{spot.name}</h4>
+                        <p style={{ margin: 0, fontSize: '13px', fontWeight: '500', color: '#6A6480' }}>{spot.address}</p>
+                        {spot.matchReason && (
+                          <div style={{ marginTop: '12px' }}>
+                            <span style={{ display: 'inline-block', maxWidth: '100%', boxSizing: 'border-box', fontSize: '12px', fontWeight: '700', backgroundColor: '#F3EEFA', color: '#4A3F8C', padding: '6px 10px', borderRadius: '999px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', verticalAlign: 'top' }} title={spot.matchReason}>{spot.matchReason}</span>
+                          </div>
+                        )}
                       </div>
-
-                      <p style={{ margin: '0 0 12px 0', fontSize: '13.5px', color: '#6A6480' }}>{spot.address}</p>
                     </div>
 
-                    {/* 💡 카드 하단 지도 연동 버튼 그룹 (파란색 카카오맵 + 초록색 네이버 지도) */}
-                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '6px', marginTop: '16px' }}>
+                    {/* 💡 카드 하단 지도 연동 버튼 그룹 */}
+                    <div style={{ display: 'flex', justifyContent: 'flex-start', flexWrap: 'wrap', gap: '6px', padding: '12px 8px 8px' }}>
                       <a 
                         href={kakaoMapUrl} 
                         target="_blank" 
@@ -2996,6 +3023,7 @@ function SearchPage() {
             )}
           </div>
         </div>
+        </>
       )}
 
       {/* 📍 사이트 중앙 위치 권한 요청 팝업 모달 */}

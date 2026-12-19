@@ -7,7 +7,35 @@ import LazyImage from '../components/LazyImage';
 import { loadKakaoMapSdk } from '../utils/kakaoMapLoader';
 import { toast } from '../utils/toast';
 import { REGION_OPTIONS, findRegion } from '../constants/regions';
-import { CATEGORY_OPTIONS, findCategory } from '../constants/categories';
+import { CATEGORY_OPTIONS } from '../constants/categories';
+
+const HOME_CATEGORIES = [
+  { name: '자연/풍경', val: 'NATURE', img: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=400&q=80' },
+  { name: '카페', val: 'CAFE', img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=400&q=80' },
+  { name: '음식점/식당', val: 'FOOD', img: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=400&q=80' },
+  { name: '문화/예술', val: 'CULTURE', img: 'https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=400&q=80' },
+  { name: '숙박시설', val: 'STAY', img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80' },
+  { name: '동물병원', val: 'HOSPITAL', img: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=400&q=80' }
+];
+
+// 체중 시뮬레이터용 예시 장소 (실제 데이터 아님, 저장되지 않음)
+const SAMPLE_SPOTS = [
+  { name: '멍멍이 정원', max: 10 },
+  { name: '댕댕이 카페', max: 7 },
+  { name: '반려동물 문화센터', max: 15 }
+];
+
+const VERDICTS = {
+  ok: { label: '가능', bg: '#DDF5E8', fg: '#17653F' },
+  cond: { label: '조건부', bg: '#FFF1C9', fg: '#7A4E00' },
+  no: { label: '불가', bg: '#FDE3E3', fg: '#A32222' }
+};
+
+const getWeightVerdict = (weight, max) => {
+  if (weight <= max) return VERDICTS.ok;
+  if (weight <= max + 5) return VERDICTS.cond;
+  return VERDICTS.no;
+};
 
 function HomePage() {
   const navigate = useNavigate();
@@ -41,7 +69,7 @@ function HomePage() {
   });
 
   const [activeDropdown, setActiveDropdown] = useState(null);
-  const [userLocation, setUserLocation] = useState(null);
+  const [weightOverride, setWeightOverride] = useState(null);
   const [isLocating, setIsLocating] = useState(false);
   const [showLocationModal, setShowLocationModal] = useState(false);
   const dropdownRef = useRef(null);
@@ -61,7 +89,6 @@ function HomePage() {
       async (pos) => {
         const lat = pos.coords.latitude;
         const lng = pos.coords.longitude;
-        setUserLocation({ lat, lng });
 
         try {
           await loadKakaoMapSdk();
@@ -225,14 +252,16 @@ function HomePage() {
     }
 
     let currentIndex = Math.floor(Math.random() * spotNames.length);
-    setRandomPlaceholder(`예: ${spotNames[currentIndex]}`);
+    const first = setTimeout(() => {
+      setRandomPlaceholder(`예: ${spotNames[currentIndex]}`);
+    }, 0);
 
     const timer = setInterval(() => {
       currentIndex = (currentIndex + 1) % spotNames.length;
       setRandomPlaceholder(`예: ${spotNames[currentIndex]}`);
     }, 3500);
 
-    return () => clearInterval(timer);
+    return () => { clearTimeout(first); clearInterval(timer); };
   }, [recommendedSpots]);
 
   useEffect(() => {
@@ -270,7 +299,19 @@ function HomePage() {
     });
   };
 
-  const handleCountChange = (size, delta, e) => {
+  // 체중 시뮬레이터: 선택된 첫 반려동물의 체중을 초기값으로 사용 (없으면 5kg)
+  const simPet = myPets.find(p => selectedPetIds.map(String).includes(String(p.id))) || myPets[0];
+  const petWeightNum = parseFloat(simPet?.weight);
+  const baseWeight = petWeightNum > 0 ? Math.min(30, Math.max(1, Math.round(petWeightNum * 2) / 2)) : 5;
+  const weightValue = weightOverride && weightOverride.base === baseWeight ? weightOverride.value : baseWeight;
+  const simPetName = simPet?.name || '우리 아이';
+  const featuredSpot = recommendedSpots[0];
+  const openSpot = (spot) => {
+    const petIdsQuery = selectedPetIds?.length > 0 ? `&petIds=${selectedPetIds.join(',')}` : '';
+    navigate(`/detail/${spot.id}?source=${spot.source}${petIdsQuery}`);
+  };
+
+  const handleCountChange =(size, delta, e) => {
     e.stopPropagation();
     setPetCounts(prev => ({ ...prev, [size]: Math.max(0, prev[size] + delta) }));
   };
@@ -353,37 +394,71 @@ function HomePage() {
 
   return (
     <>
+      <style>{`
+        @keyframes homeRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .home-r1 { animation: homeRise .6s .05s both cubic-bezier(.2,.7,.2,1); }
+        .home-r2 { animation: homeRise .6s .2s both cubic-bezier(.2,.7,.2,1); }
+        .home-r3 { animation: homeRise .6s .3s both cubic-bezier(.2,.7,.2,1); }
+        .home-tile {
+          background: rgba(255,255,255,.82);
+          border: 1.5px solid rgba(255,255,255,.95);
+          border-radius: 28px;
+          box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 10px 30px rgba(95,80,169,.07);
+        }
+        .home-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+        .home-b4 { grid-column: span 4; } .home-b5 { grid-column: span 5; } .home-b7 { grid-column: span 7; }
+        .home-b8 { grid-column: span 8; } .home-b12 { grid-column: span 12; }
+        .home-cat-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+        @media (max-width: 900px) {
+          .home-b4, .home-b5, .home-b7, .home-b8 { grid-column: span 12; }
+          .home-cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        .home-range { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 99px; outline: 0; margin: 0;
+          background: linear-gradient(90deg, #5F50A9 0%, #5F50A9 var(--p), #E3DAF1 var(--p), #E3DAF1 100%); }
+        .home-range::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 3px solid #5F50A9; box-shadow: 0 2px 8px rgba(95,80,169,.3); cursor: grab; }
+        .home-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid #5F50A9; cursor: grab; }
+        .home-spot-card { transition: box-shadow .25s ease; }
+        .home-spot-card:hover { box-shadow: 0 16px 40px rgba(95,80,169,.14); }
+        @media (prefers-reduced-motion: reduce) {
+          .home-r1, .home-r2, .home-r3 { animation: none; }
+          .home-cat-tile, .home-spot-card { transition: none !important; }
+        }
+      `}</style>
       <div style={{ paddingBottom: '24px', position: 'relative', zIndex: 1 }}>
-      
+
       {/* 1. 히어로 섹션 & 떠 있는 검색창 */}
       <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: activeDropdown ? 200 : 1 }}>
         <div 
-          className="hero-banner-container"
+          className="hero-banner-container home-r1"
           style={{ 
             width: '100%', 
+            height: '380px', 
             borderRadius: '28px', 
-            backgroundColor: '#F3EEFA',
+            backgroundImage: 'linear-gradient(to bottom, rgba(30, 20, 60, 0.32) 0%, rgba(0, 0, 0, 0.1) 40%, rgba(15, 23, 42, 0.35) 100%), url(/hero-banner.jpg)', 
+            backgroundSize: 'cover', 
+            backgroundPosition: 'center 30%',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
             textAlign: 'center',
-            padding: '72px 56px 104px',
+            padding: '0 56px',
             boxSizing: 'border-box',
-            color: '#2B2540',
+            color: '#ffffff',
             position: 'relative',
             overflow: 'visible'
           }}
         >
           <h1 style={{ 
-            fontSize: '46px', 
+            fontSize: '42px', 
             fontWeight: '800', 
             lineHeight: '1.3', 
-            letterSpacing: '-1.4px', 
-            margin: '0 0 14px 0', 
+            letterSpacing: '-0.7px', 
+            margin: '0 0 10px 0', 
             textAlign: 'center', 
             wordBreak: 'keep-all', 
-            color: '#2B2540'
+            color: '#ffffff', 
+            textShadow: '0 3px 18px rgba(0, 0, 0, 0.6), 0 1px 4px rgba(0, 0, 0, 0.4)'
           }}>
             우리 아이와 함께 여행을 떠나볼까요?
           </h1>
@@ -394,9 +469,10 @@ function HomePage() {
             letterSpacing: '-0.25px', 
             margin: 0, 
             textAlign: 'center', 
-            color: '#5A5470'
+            color: 'rgba(255, 255, 255, 0.95)', 
+            textShadow: '0 2px 12px rgba(0, 0, 0, 0.6)'
           }}>
-            체중과 견종에 맞춰, 들어갈 수 있는 곳만 골라드려요.
+            우리 아이와 딱 맞는 여행지를 찾아보세요
           </p>
         
           {/* 플로팅 검색창 */}
@@ -409,15 +485,15 @@ function HomePage() {
               bottom: '-44px',
               left: '50%',
               transform: 'translateX(-50%)',
-              backgroundColor: '#ffffff',
-              borderRadius: '20px',
+              backgroundColor: 'rgba(255, 255, 255, 0.94)',
+              borderRadius: '24px',
               padding: '10px 10px 10px 16px',
               display: 'flex',
               alignItems: 'center',
-              boxShadow: '0 6px 20px rgba(95, 80, 169, 0.14)',
+              boxShadow: '0 16px 44px rgba(95, 80, 169, 0.14)',
               width: '94%',
               maxWidth: '1000px',
-              border: '1.5px solid #EEE8F7',
+              border: '1.5px solid #ffffff',
               color: '#2B2540',
               boxSizing: 'border-box',
               cursor: 'pointer',
@@ -763,70 +839,135 @@ function HomePage() {
         </div>
       </div>
 
-      {/* 2. 테마별 카테고리 */}
-      <div style={{ maxWidth: '1200px', margin: '80px auto 40px auto', padding: '0 20px' }}>
-        <h2 style={{ fontSize: '22px', fontWeight: '800', color: '#2B2540', margin: '0 0 6px 0', letterSpacing: '-0.5px' }}>테마별 카테고리</h2>
-        <p style={{ color: '#6A6480', fontSize: '14px', margin: '0 0 22px 0' }}>원하는 테마를 선택해 맞춤 여행지를 바로 확인해보세요</p>
+      {/* 2. 벤토 그리드 */}
+      <div style={{ maxWidth: '1200px', margin: '80px auto 0 auto', padding: '0 20px' }}>
+        <div className="home-bento home-r2">
 
-        <style>{`
-          .home-cat-tile { transition: box-shadow .2s, background-color .2s, border-color .2s; }
-          .home-cat-tile:hover { box-shadow: 0 6px 20px rgba(95,80,169,.14); border-color: #5F50A9 !important; }
-        `}</style>
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(6, 1fr)', 
-          gap: '14px' 
-        }}>
-          {[
-            { name: '자연/풍경', val: 'NATURE', icon: <path d="M3 20l6-10 4 6 3-4 5 8z" /> },
-            { name: '카페', val: 'CAFE', icon: <><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" /><path d="M17 10h2a2 2 0 0 1 0 4h-2" /></> },
-            { name: '음식점/식당', val: 'FOOD', icon: <><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10" /><path d="M17 3c-2 2-3 5-3 8h3v10" /></> },
-            { name: '문화/예술', val: 'CULTURE', icon: <path d="M3 10l9-6 9 6M5 10v9M10 10v9M14 10v9M19 10v9M3 20h18" /> },
-            { name: '숙박시설', val: 'STAY', icon: <path d="M3 18v-8M3 15h18v3M21 15v-3a3 3 0 0 0-3-3h-7v6" /> },
-            { name: '동물병원', val: 'HOSPITAL', icon: <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" /> }
-          ].map(cat => (
-            <div 
-              key={cat.name} 
-              className="home-cat-tile"
-              onClick={() => {
-                navigate('/search', { 
-                  state: { 
-                    type: cat.val, 
-                    category: cat.val, 
-                    selectedPetIds 
-                  } 
-                });
-              }}
-              style={{ 
-                display: 'flex', 
-                flexDirection: 'column', 
-                alignItems: 'center', 
-                gap: '12px',
-                padding: '20px 8px 16px',
-                borderRadius: '18px',
-                border: '1.5px solid #EEE8F7',
-                backgroundColor: '#fff',
-                cursor: 'pointer'
-              }}
-              title={`${cat.name} 카테고리로 바로 탐색`}
-            >
-              <div style={{ width: '46px', height: '46px', borderRadius: '14px', backgroundColor: '#F3EEFA', color: '#5F50A9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{cat.icon}</svg>
-              </div>
-              <span style={{ fontSize: '14px', fontWeight: '700', color: '#2B2540' }}>{cat.name}</span>
+          {/* 체중 시뮬레이터 */}
+          <div className="home-tile home-b5" style={{ padding: '30px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+            <div>
+              <span style={{ fontSize: '13px', fontWeight: '700', color: '#5F50A9' }}>입장 가능 여부 미리보기</span>
+              <h2 style={{ margin: '6px 0 0', fontSize: '26px', fontWeight: '800', letterSpacing: '-0.9px', lineHeight: 1.3, wordBreak: 'keep-all', color: '#2B2540' }}>
+                체중을 움직이면<br />판정이 바로 바뀌어요
+              </h2>
             </div>
-          ))}
-        </div>
-      </div>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '14px' }}>
+                <label htmlFor="home-weight" style={{ fontSize: '14px', fontWeight: '700', color: '#5A5470' }}>{simPetName} 체중</label>
+                <span style={{ fontSize: '34px', fontWeight: '800', letterSpacing: '-1.2px', color: '#2B2540' }}>
+                  {weightValue.toFixed(1)}<span style={{ fontSize: '16px', fontWeight: '700', color: '#6A6480', marginLeft: '2px' }}>kg</span>
+                </span>
+              </div>
+              <input
+                id="home-weight"
+                className="home-range"
+                type="range"
+                min="1"
+                max="30"
+                step="0.5"
+                value={weightValue}
+                onChange={(e) => setWeightOverride({ base: baseWeight, value: parseFloat(e.target.value) })}
+                style={{ '--p': `${((weightValue - 1) / 29) * 100}%` }}
+              />
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '8px', fontSize: '12px', color: '#6A6480', fontWeight: '600' }}>
+                <span>소형</span><span>중형</span><span>대형</span>
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              {SAMPLE_SPOTS.map((s) => {
+                const v = getWeightVerdict(weightValue, s.max);
+                return (
+                  <div key={s.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', background: '#fff', border: '1.5px solid #EEE8F7', borderRadius: '16px', padding: '12px 16px' }}>
+                    <span style={{ fontSize: '15px', fontWeight: '700', minWidth: 0, color: '#2B2540' }}>
+                      {s.name} <span style={{ fontSize: '12px', fontWeight: '600', color: '#6A6480' }}>(예시 · {s.max}kg 이하)</span>
+                    </span>
+                    <span style={{ fontSize: '13px', fontWeight: '800', padding: '7px 14px', borderRadius: '999px', whiteSpace: 'nowrap', backgroundColor: v.bg, color: v.fg }}>{v.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/search', { state: { selectedPetIds } })}
+              style={{ minHeight: '48px', border: 'none', borderRadius: '14px', backgroundColor: '#5F50A9', color: '#fff', fontSize: '15px', fontWeight: '700', cursor: 'pointer' }}
+            >
+              내 아이 맞춤 여행지 보기
+            </button>
+          </div>
 
-      {/* 3. 지역별 카테고리 캡슐 버튼 바 (1줄 균등 정렬) */}
-      <div style={{ maxWidth: '1200px', margin: '30px auto 50px auto', padding: '0 20px' }}>
-        <div style={{ 
-          backgroundColor: '#ffffff', 
-          borderRadius: '20px', 
-          padding: '22px 24px', 
-          border: '1.5px solid #EEE8F7'
-        }}>
+          {/* 추천 장소 */}
+          <div className="home-tile home-b7" style={{ padding: '12px', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ position: 'relative', flex: 1, minHeight: '340px', borderRadius: '20px', backgroundColor: '#E4EEFB', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6A6480', fontSize: '13px', fontWeight: '700' }}>
+              {featuredSpot ? (
+                <LazyImage spot={featuredSpot} fallback="대표 이미지 준비중" />
+              ) : (
+                <span>{isLoadingSpots ? '추천 장소를 불러오는 중...' : '추천 장소 준비중'}</span>
+              )}
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '14px', padding: '18px 18px 10px' }}>
+              <div style={{ minWidth: 0, flex: '1 1 200px' }}>
+                <span style={{ fontSize: '13px', fontWeight: '700', color: '#5F50A9' }}>오늘의 추천 장소</span>
+                <h3 style={{ margin: '4px 0 0', fontSize: '24px', fontWeight: '800', letterSpacing: '-0.7px', color: '#2B2540', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {featuredSpot ? featuredSpot.name : 'PawPass 추천'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => featuredSpot ? openSpot(featuredSpot) : navigate('/search', { state: { selectedPetIds } })}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', minHeight: '48px', padding: '0 22px', borderRadius: '14px', border: 'none', backgroundColor: '#2B2540', color: '#fff', fontSize: '15px', fontWeight: '700', cursor: 'pointer' }}
+              >
+                자세히 보기
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+            </div>
+          </div>
+
+          {/* 테마로 찾기 */}
+          <div className="home-tile home-b8" style={{ padding: '26px 30px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '16px', gap: '12px' }}>
+              <h2 style={{ margin: 0, fontSize: '20px', fontWeight: '800', letterSpacing: '-0.5px', color: '#2B2540' }}>테마로 찾기</h2>
+              <span style={{ fontSize: '13px', color: '#6A6480', fontWeight: '600' }}>원하는 테마를 골라보세요</span>
+            </div>
+            <style>{`
+              .home-cat-tile { transition: border-color .2s, background-color .2s; }
+              .home-cat-tile:hover { border-color: #5F50A9 !important; }
+            `}</style>
+            <div className="home-cat-grid">
+              {HOME_CATEGORIES.map(cat => (
+                <div
+                  key={cat.name}
+                  className="home-cat-tile"
+                  onClick={() => {
+                    navigate('/search', { state: { type: cat.val, category: cat.val, selectedPetIds } });
+                  }}
+                  style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', padding: '8px 8px 12px', borderRadius: '18px', border: '1.5px solid #EEE8F7', backgroundColor: '#fff', cursor: 'pointer' }}
+                  title={`${cat.name} 카테고리로 바로 탐색`}
+                >
+                  <div style={{ width: '100%', aspectRatio: '1 / 1', borderRadius: '14px', backgroundColor: '#F3EEFA', backgroundImage: `url(${cat.img})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
+                  <span style={{ fontSize: '13.5px', fontWeight: '700', color: '#2B2540', textAlign: 'center' }}>{cat.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 여행 동선 CTA */}
+          <div
+            className="home-tile home-b4"
+            role="link"
+            tabIndex={0}
+            onClick={() => navigate('/map')}
+            onKeyDown={(e) => { if (e.key === 'Enter') navigate('/map'); }}
+            style={{ padding: '26px 30px', backgroundColor: '#2B2540', borderColor: '#2B2540', color: '#fff', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '20px', minHeight: '150px', cursor: 'pointer' }}
+          >
+            <span style={{ fontSize: '20px', fontWeight: '800', letterSpacing: '-0.5px', lineHeight: 1.35, wordBreak: 'keep-all' }}>마음에 든 곳을 하루 코스로 묶어보세요</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: '700', color: '#D9CCF5' }}>
+              여행 동선 만들기
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D9CCF5" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </span>
+          </div>
+
+          {/* 지역별 */}
+          <div className="home-tile home-b12" style={{ padding: '22px 24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
             <span style={{ fontSize: '15px', fontWeight: '800', color: '#2B2540' }}>
               지역별 인기 여행지 둘러보기
@@ -915,6 +1056,7 @@ function HomePage() {
             </div>
           </div>
         </div>
+        </div>
       </div>
 
       {/* 4. 실시간 추천 관광지 카드 */}
@@ -972,15 +1114,14 @@ function HomePage() {
                   ? { bg: '#FFF1C9', fg: '#7A4E00' }
                   : { bg: '#DDF5E8', fg: '#17653F' };
               return (
-                <div 
+                <div
                   key={`${spot.id}-${idx}`}
+                  className="home-tile home-spot-card"
                   onClick={() => {
                     const petIdsQuery = selectedPetIds?.length > 0 ? `&petIds=${selectedPetIds.join(',')}` : '';
                     navigate(`/detail/${spot.id}?source=${spot.source}${petIdsQuery}`);
                   }}
-                  style={{ borderRadius: '20px', backgroundColor: '#fff', cursor: 'pointer', padding: '10px', border: '1.5px solid #EEE8F7', transition: 'box-shadow 0.2s' }}
-                  onMouseOver={(e) => { e.currentTarget.style.boxShadow = '0 6px 20px rgba(95, 80, 169, 0.14)'; }}
-                  onMouseOut={(e) => { e.currentTarget.style.boxShadow = 'none'; }}
+                  style={{ borderRadius: '24px', cursor: 'pointer', padding: '10px' }}
                 >
                   <div style={{ position: 'relative', width: '100%', height: '160px', backgroundColor: '#F3EEFA', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', borderRadius: '14px', marginBottom: '14px', overflow: 'hidden' }}>
                     <LazyImage 

@@ -6,6 +6,13 @@
   letter-spacing: -0.2px;
 }
 
+/* 전체 페이지 배경: 기존 파스텔 그라데이션 */
+html {
+  background-color: #fff;
+  background-image: linear-gradient(135deg, rgba(201,182,215,.35) 0%, rgba(246,202,221,.35) 35%, rgba(197,224,251,.35) 70%, rgba(174,210,249,.35) 100%);
+  background-attachment: fixed;
+}
+
 /* 🐾 PawPass 브랜드 영문 로고 폰트 (Comfortaa, Nunito) 100% 보존 */
 .nav-brand-logo,
 .nav-brand-logo *,

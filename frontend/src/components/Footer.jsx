@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -39,7 +39,7 @@ function Footer() {
         style={{ 
           backgroundColor: 'transparent', 
           borderTop: '1px solid #EEE8F7', 
-          padding: '36px 20px 32px 20px', 
+          padding: '36px 28px 32px 28px', 
           marginTop: 'auto',
           width: '100%',
           boxSizing: 'border-box',
@@ -48,7 +48,10 @@ function Footer() {
           margin: 0
         }}
       >
-        <div style={{ maxWidth: '1000px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center', textAlign: 'center' }}>
+        <style>{`
+          .pawpass-footer a:focus-visible, .pawpass-footer button:focus-visible { outline: 3px solid #F79DC4; outline-offset: 2px; border-radius: 4px; }
+        `}</style>
+        <div style={{ maxWidth: '1240px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center', textAlign: 'center' }}>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>
             <img 
@@ -166,13 +169,13 @@ function Footer() {
           <div 
             style={{
               backgroundColor: '#ffffff',
-              borderRadius: '20px',
-              border: '1.5px solid #EEE8F7',
+              borderRadius: '28px',
+              border: '1.5px solid rgba(255,255,255,.95)',
               maxWidth: '420px',
               width: '100%',
               padding: '32px 24px',
               textAlign: 'center',
-              boxShadow: '0 6px 20px rgba(95, 80, 169, 0.14)',
+              boxShadow: '0 10px 30px rgba(95, 80, 169, 0.14)',
               position: 'relative',
               animation: 'modalFadeIn 0.2s ease'
             }}
@@ -183,6 +186,7 @@ function Footer() {
                 from { opacity: 0; }
                 to { opacity: 1; }
               }
+              @media (prefers-reduced-motion: reduce) { div[style*="modalFadeIn"] { animation: none !important; } }
             `}</style>
 
             {/* 강아지 정면 일러스트 */}

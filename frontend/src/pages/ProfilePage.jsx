@@ -2,9 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchPetsFromDB, createPetInDB, deletePetInDB, updatePetInDB, authFetch, uploadProfileImage } from '../services/api';
-import mockSpots from '../mocks/tourist-spots.json';
 import { toast } from '../utils/toast';
-import { migrateGuestRoutes } from '../utils/migrationUtils';
 import { useAuth } from '../contexts/AuthContext';
 import { BASE_URL } from '../config/env';
 
@@ -559,8 +557,22 @@ function ProfilePage() {
     <>
       <div className="pawpass-profile-container" style={{ padding: '36px 20px 60px 20px', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
       <style>{`
+        .tile {
+          background: rgba(255,255,255,.82);
+          border: 1.5px solid rgba(255,255,255,.95);
+          border-radius: 28px;
+          box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 10px 30px rgba(95,80,169,.07);
+        }
         .pet-card { transition: box-shadow 0.2s ease, border-color 0.2s ease; }
-        .pet-card:hover { box-shadow: 0 6px 20px rgba(95,80,169,.14) !important; }
+        .pet-card:hover { box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 16px 40px rgba(95,80,169,.14) !important; }
+
+        @keyframes profile-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .rise-1 { animation: profile-rise .6s .05s both cubic-bezier(.2,.7,.2,1); }
+        .rise-2 { animation: profile-rise .6s .15s both cubic-bezier(.2,.7,.2,1); }
+        @media (prefers-reduced-motion: reduce) {
+          .rise-1, .rise-2 { animation: none; }
+          .pet-card, .brand-btn { transition: none; }
+        }
 
         .form-input {
           border: 1.5px solid #E3DAF1 !important;
@@ -589,7 +601,7 @@ function ProfilePage() {
 
       {/* 상단 헤더 */}
       <div
-        className="profile-header-banner"
+        className="profile-header-banner rise-1"
         style={{
           textAlign: 'left',
           padding: '12px 4px 24px 4px',
@@ -615,19 +627,16 @@ function ProfilePage() {
       </div>
 
       {!user ? (
-        <div style={{ backgroundColor: '#F3EEFA', border: '1.5px solid #EEE8F7', borderRadius: '16px', padding: '14px 18px', marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+        <div className="tile rise-1" style={{ padding: '16px 22px', marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
           <div>
             <strong style={{ color: '#3F3480', display: 'block', fontSize: '14px', marginBottom: '2px' }}>현재 체험 모드(비로그인) 이용 중</strong>
             <span style={{ fontSize: '13px', color: '#5A5470' }}>정보 입력 후 바로 로그인하시면 해당 구글 계정으로 프로필이 저장됩니다.</span>
           </div>
         </div>
       ) : (
-        <div style={{
-          backgroundColor: '#ffffff',
-          borderRadius: '16px',
-          padding: '14px 20px',
-          border: '1.5px solid #EEE8F7',
-          marginBottom: '24px',
+        <div className="tile rise-1" style={{
+          padding: '16px 22px',
+          marginBottom: '20px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -673,9 +682,10 @@ function ProfilePage() {
         </div>
       )}
 
+      <div className="rise-2" style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', alignItems: 'flex-start' }}>
       {/* 등록된 카드 목록 */}
-      <div style={{ marginBottom: '36px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
+      <aside aria-label="등록된 반려동물" style={{ flex: '0 1 320px', minWidth: '260px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '800', color: '#2B2540', letterSpacing: '-0.3px' }}>
               등록된 반려동물 목록
@@ -686,20 +696,18 @@ function ProfilePage() {
           </div>
         </div>
         {pets.length === 0 ? (
-          <p style={{ color: '#6A6480', marginTop: '15px' }}>등록된 아이가 없습니다. 아래 폼에서 첫 프로필을 등록해보세요!</p>
+          <p className="tile" style={{ color: '#5A5470', margin: 0, padding: '20px', fontSize: '14px', lineHeight: 1.6 }}>등록된 아이가 없습니다. 옆의 폼에서 첫 프로필을 등록해보세요!</p>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '15px', marginTop: '15px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {pets.map((pet) => {
               const isImageFile = typeof pet.image === 'string' && (pet.image.startsWith('data:') || pet.image.startsWith('http') || pet.image.startsWith('blob:'));
               const isCurrentEditing = String(editingPetId) === String(pet.id);
               const isPrimary = Boolean(pet.isPrimary);
 
               return (
-                <div key={pet.id} className="pet-card" style={{
-                    border: (isPrimary || isCurrentEditing) ? '1.5px solid #5F50A9' : '1.5px solid #EEE8F7',
-                    padding: '16px',
-                    borderRadius: '16px',
-                    backgroundColor: isCurrentEditing ? '#FCFAFF' : '#ffffff',
+                <div key={pet.id} className="pet-card tile" style={{
+                    ...((isPrimary || isCurrentEditing) ? { border: '1.5px solid #5F50A9' } : {}),
+                    padding: '20px',
                     display: 'flex',
                     gap: '14px',
                     alignItems: 'flex-start',
@@ -779,16 +787,15 @@ function ProfilePage() {
             })}
           </div>
         )}
-      </div>
-
-      <hr style={{ border: 'none', borderTop: '1.5px solid #EEE8F7', marginBottom: '30px' }} />
+        <p style={{ margin: '4px 4px 0', fontSize: '13px', lineHeight: 1.6, color: '#5A5470' }}>대표 반려동물을 기준으로 탐색과 상세 페이지의 입장 가능 여부를 판정해요.</p>
+      </aside>
 
       {/* 등록 및 수정 폼 */}
-      <div id="pet-form-section" style={{
-        backgroundColor: '#ffffff',
-        border: '1.5px solid #EEE8F7',
+      <div id="pet-form-section" className="tile" style={{
+        flex: '1 1 560px',
+        minWidth: 0,
+        boxSizing: 'border-box',
         padding: '36px',
-        borderRadius: '24px',
         position: 'relative'
       }}>
         {/* 헤더 영역 */}
@@ -825,16 +832,11 @@ function ProfilePage() {
 
           {/* 1. 프로필 아바타 / 사진 선택 */}
           <div style={{
-            backgroundColor: '#FCFAFF',
-            borderRadius: '16px',
-            padding: '24px 20px',
-            border: '1.5px solid #EEE8F7',
             display: 'flex',
-            flexDirection: 'column',
-            gap: '16px',
+            flexWrap: 'wrap',
+            gap: '18px',
             alignItems: 'center',
-            justifyContent: 'center',
-            textAlign: 'center'
+            textAlign: 'left'
           }}>
             <div style={{ position: 'relative', width: '84px', height: '84px' }}>
               <div style={{
@@ -885,7 +887,7 @@ function ProfilePage() {
                 </span>
               </div>
 
-              <div style={{ display: 'flex', gap: '10px', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
                 {defaultIcons.map((icon, idx) => {
                   const isSelected = form.image === icon;
                   return (
@@ -1254,6 +1256,7 @@ function ProfilePage() {
             )}
           </div>
         </form>
+      </div>
       </div>
 
       {/* 등록 완료 모달 */}

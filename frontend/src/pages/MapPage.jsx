@@ -80,7 +80,9 @@ function MapPage() {
         let localSaved = [];
         try {
           localSaved = JSON.parse(localStorage.getItem(storageKey) || '[]');
-        } catch {}
+        } catch {
+          localSaved = [];
+        }
 
         const mapped = serverRoutes.map(item => {
           // 백엔드 명세: { id: route_places.id(내부 PK), source, content_id: 실제 TourAPI/KCISA ID, title, lat, lng }
@@ -160,7 +162,9 @@ function MapPage() {
           });
         }
       });
-    }).catch(() => {});
+    }).catch((err) => {
+      console.warn('카카오 SDK 로드 실패(주소 보강):', err);
+    });
 
     return () => {
       isMounted = false;
@@ -377,7 +381,9 @@ function MapPage() {
               }
             }
           });
-        } catch (e) {}
+        } catch (geoErr) {
+          console.warn('주소 보정 실패:', geoErr);
+        }
       }
 
       markerContainer.appendChild(sideLabel);
@@ -695,7 +701,7 @@ function MapPage() {
 
     const updated = [...selectedSpots, spot];
     updateAndSyncSpots(updated);
-    toast.success(`❤️ "${spot.name || spot.title}"이(가) 동선에 추가되었습니다!`);
+    toast.success(`"${spot.name || spot.title}"이(가) 동선에 추가되었습니다!`);
   };
 
   const handleSuggestRoute = async () => {
@@ -737,10 +743,10 @@ function MapPage() {
 
         if (finalSpots.length > 0) {
           updateAndSyncSpots(finalSpots, true);
-          toast.success('✨ 최적 동선이 계산되어 장소 순서가 자동 정렬되었습니다!');
+          toast.success('최적 동선이 계산되어 장소 순서가 자동 정렬되었습니다!');
         }
       } else {
-        toast.success('✨ 최적 동선 계산이 완료되었습니다!');
+        toast.success('최적 동선 계산이 완료되었습니다!');
       }
     } catch (err) {
       console.error('동선 계산 실패:', err);
@@ -762,12 +768,12 @@ function MapPage() {
 
   return (
     <>
-      <div className="pawpass-map-container" style={{ padding: '36px 20px 60px 20px', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+      <div className="pawpass-map-container" style={{ padding: '40px 28px 80px', maxWidth: '1240px', boxSizing: 'border-box', margin: '0 auto', position: 'relative', zIndex: 1 }}>
       <style>{`
         .route-spot-card {
           transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
           border: 1.5px solid #EEE8F7 !important;
-          border-radius: 20px !important;
+          border-radius: 18px !important;
           box-shadow: none !important;
           background-color: #fff !important;
           cursor: grab !important;
@@ -792,26 +798,30 @@ function MapPage() {
           background-color: #F3EEFA !important;
         }
 
+        @media (max-width:860px){.route-main-grid{grid-template-columns:minmax(0,1fr) !important}}
         .summary-card {
-          border-radius: 20px !important;
-          background-color: #fff !important;
-          box-shadow: none !important;
+          border-radius: 28px !important;
+          background-color: #2B2540 !important;
+          box-shadow: 0 10px 30px rgba(95,80,169,.07) !important;
         }
+        @keyframes route-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+        .route-r1{animation:route-rise .6s .05s both cubic-bezier(.2,.7,.2,1)}
+        .route-r2{animation:route-rise .6s .15s both cubic-bezier(.2,.7,.2,1)}
+        .route-r3{animation:route-rise .6s .25s both cubic-bezier(.2,.7,.2,1)}
+        .pawpass-map-container button:focus-visible,.pawpass-map-container input:focus-visible{outline:3px solid #F79DC4;outline-offset:2px}
+        @media (prefers-reduced-motion:reduce){.route-r1,.route-r2,.route-r3{animation:none}.route-spot-card,.map-brand-btn{transition:none !important}}
         .map-brand-btn { border-radius: 12px !important; transition: box-shadow 0.2s ease; }
         .map-brand-btn:hover { box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14) !important; }
       `}</style>
       
       {/* 상단 모던 히어로 카드 배너 */}
       <div 
-        className="map-header-banner"
+        className="map-header-banner route-r1"
         style={{ 
-          textAlign: 'center',
-          padding: '34px 20px 28px 20px',
-          background: '#ffffff',
-          borderRadius: '20px',
+          textAlign: 'left',
+          padding: '8px 0 0 0',
           marginBottom: '24px',
           position: 'relative',
-          border: '1.5px solid #EEE8F7',
           boxSizing: 'border-box'
         }}
       >
@@ -819,25 +829,26 @@ function MapPage() {
           className="map-header-title"
           style={{ fontSize: '32px', fontWeight: '800', color: '#2B2540', margin: '0 0 8px 0', letterSpacing: '-1px', wordBreak: 'keep-all', lineHeight: '1.3' }}
         >
-          나의 여행 동선 및 최적 지도
+          여행 동선
         </h1>
         <p
           className="map-header-desc"
           style={{ fontSize: '15px', color: '#5A5470', margin: '0', wordBreak: 'keep-all', lineHeight: '1.55' }}
         >
-          장소를 검색해 추가하고 드래그하여<br />최적의 이동 동선을 편리하게 완성해보세요
+          장소를 검색해 추가하고, 순서를 바꿔서 하루 코스를 만들어보세요.
         </p>
       </div>
 
       {/* 장소 검색 바 */}
       <div 
         ref={searchSectionRef}
-        className="map-search-bar-container"
+        className="map-search-bar-container route-r2"
         style={{ 
-          backgroundColor: '#ffffff', 
-          borderRadius: '14px',
-          padding: '4px 4px 4px 18px',
-          border: '1.5px solid #E3DAF1',
+          backgroundColor: 'rgba(255,255,255,.82)', 
+          borderRadius: '28px',
+          padding: '8px 8px 8px 22px',
+          border: '1.5px solid rgba(255,255,255,.95)',
+          boxShadow: '0 10px 30px rgba(95,80,169,.07)',
           marginBottom: '20px',
           position: 'relative',
           zIndex: 50,
@@ -1008,57 +1019,14 @@ function MapPage() {
         )}
       </div>
 
-      {/* 상단 액션 바 (동일 선상 1줄 정렬 유지) */}
-      <div 
-        className="map-action-bar"
-        style={{ 
-          display: 'flex', 
-          justifyContent: 'space-between', 
-          alignItems: 'center', 
-          flexWrap: 'nowrap', 
-          gap: '10px', 
-          marginBottom: '16px',
-          width: '100%',
-          boxSizing: 'border-box'
-        }}
-      >
-        <span style={{ fontSize: '13.5px', fontWeight: '800', color: '#2B2540', whiteSpace: 'nowrap' }}>
-          동선에 추가된 장소: <span style={{ color: '#5F50A9', fontWeight: '800' }}>{selectedSpots.length}개</span> <span style={{ fontSize: '12px', color: '#6A6480', fontWeight: '600' }}>(2~8개 가능)</span>
-        </span>
-
-        <button 
-          type="button" 
-          className="map-brand-btn map-optimize-btn" 
-          onClick={handleSuggestRoute} 
-          disabled={isLoading || selectedSpots.length < 2} 
-          style={{
-            padding: '10px 18px',
-            minHeight: '44px',
-            backgroundColor: selectedSpots.length >= 2 ? '#5F50A9' : '#EEE8F7',
-            color: selectedSpots.length >= 2 ? '#fff' : '#6A6480',
-            border: 'none',
-            borderRadius: '12px',
-            cursor: selectedSpots.length >= 2 ? 'pointer' : 'not-allowed',
-            fontWeight: '700',
-            fontSize: '13px',
-            minWidth: '140px',
-            textAlign: 'center',
-            boxShadow: 'none',
-            transition: 'box-shadow 0.2s ease',
-            whiteSpace: 'nowrap',
-            flexShrink: 0
-          }}
-        >
-          {isLoading ? '동선 계산 중...' : '최적 방문 동선 계산하기'}
-        </button>
-      </div>
-
       {selectedSpots.length >= 2 && (
         <div className="summary-card" style={{ 
-          backgroundColor: "#ffffff", 
-          borderRadius: "20px", 
-          border: routeResult ? "1.5px solid #DDF5E8" : "1.5px solid #EEE8F7",
-          padding: "18px 24px",
+          backgroundColor: "#2B2540", 
+          borderRadius: "28px", 
+          border: "1.5px solid #2B2540",
+          padding: "22px 28px",
+          flexWrap: "wrap",
+          gap: "12px",
           marginBottom: "20px",
           display: "flex",
           justifyContent: "space-between",
@@ -1066,17 +1034,17 @@ function MapPage() {
           boxShadow: "none"
         }}>
           <div>
-            <h4 style={{ margin: '0 0 4px 0', color: routeResult ? '#17653F' : '#3F3480', fontSize: '15.5px', fontWeight: '800' }}>
+            <h4 style={{ margin: '0 0 4px 0', color: '#fff', fontSize: '17px', fontWeight: '800' }}>
               {routeResult ? '최적 동선 계산 및 정렬 완료' : '여행 동선 총 이동 거리'}
             </h4>
-            <p style={{ margin: 0, fontSize: '14px', color: '#5A5470' }}>
-              총 이동 거리: <strong style={{ color: '#2B2540', fontSize: '18px', fontWeight: '800' }}>{totalDistanceKm.toFixed(1)} km</strong>
-              <span style={{ marginLeft: '10px', fontSize: '13px', color: '#6A6480', fontWeight: '600' }}>({selectedSpots.length}개 장소 경유)</span>
+            <p style={{ margin: 0, fontSize: '14px', color: '#E3DAF1' }}>
+              총 이동 거리: <strong style={{ color: '#fff', fontSize: '18px', fontWeight: '800' }}>{totalDistanceKm.toFixed(1)} km</strong>
+              <span style={{ marginLeft: '10px', fontSize: '13px', color: '#E3DAF1', fontWeight: '600' }}>({selectedSpots.length}개 장소 경유)</span>
             </p>
           </div>
           {routeResult ? (
             <span style={{ backgroundColor: '#DDF5E8', color: '#17653F', padding: '6px 14px', borderRadius: '50px', fontSize: '12.5px', fontWeight: '800' }}>
-              최적 경로 적용됨 ✓
+              최적 경로 적용됨
             </span>
           ) : (
             <span style={{ backgroundColor: '#F3EEFA', color: '#3F3480', padding: '6px 14px', borderRadius: '50px', fontSize: '12.5px', fontWeight: '800' }}>
@@ -1087,25 +1055,37 @@ function MapPage() {
       )}
 
       {/* 지도 영역 + 장소 리스트 레이아웃 */}
-      <div style={{ display: 'grid', gridTemplateColumns: '360px 1fr', gap: '24px', alignItems: 'flex-start' }}>
+      <div className="route-r3 route-main-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(340px, 480px) 1fr', gap: '18px', alignItems: 'stretch' }}>
         
         {/* 카카오 지도 컨테이너 */}
         <div 
           ref={mapContainerRef} 
-          style={{ order: 2, width: '100%', height: '520px', borderRadius: '20px', border: '1.5px solid #EEE8F7', backgroundColor: '#F3EEFA', boxShadow: 'none', overflow: 'hidden' }}
+          style={{ order: 2, width: '100%', height: '100%', minHeight: '520px', borderRadius: '28px', border: '1.5px solid rgba(255,255,255,.95)', backgroundColor: '#E4EEFB', boxShadow: '0 10px 30px rgba(95,80,169,.07)', overflow: 'hidden' }}
         />
 
         {/* 장소 목록 사이드바 */}
-        <div style={{ order: 1, backgroundColor: '#ffffff', border: '1.5px solid #EEE8F7', borderRadius: '20px', padding: '20px', maxHeight: '520px', overflowY: 'auto', boxShadow: 'none' }}>
-          <div style={{ marginBottom: '14px', borderBottom: '1px solid #EEE8F7', paddingBottom: '10px' }}>
-            <h4 style={{ margin: '0 0 4px 0', fontSize: '16px', color: '#2B2540', fontWeight: 800 }}>
-              여행 동선 순서 변경
-            </h4>
-            <p style={{ margin: 0, fontSize: '12px', color: '#6A6480' }}>
-              카드를 꾹 누르고 드래그하여 순서를 변경해보세요
-            </p>
+        <div style={{ order: 1, backgroundColor: 'rgba(255,255,255,.82)', border: '1.5px solid rgba(255,255,255,.95)', borderRadius: '28px', padding: '22px', maxHeight: '620px', display: 'flex', flexDirection: 'column', gap: '12px', overflowY: 'auto', boxShadow: '0 10px 30px rgba(95,80,169,.07)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap', padding: '0 4px 4px' }}>
+            <div>
+              <b style={{ fontSize: '17px', color: '#2B2540' }}>{selectedSpots.length}곳 <span style={{ fontSize: '12px', color: '#6A6480', fontWeight: 600 }}>(2~8개 가능)</span></b>
+              <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#6A6480' }}>카드를 드래그하거나 화살표로 순서를 바꿔보세요</p>
+            </div>
+            <button
+              type="button"
+              className="map-brand-btn map-optimize-btn"
+              onClick={handleSuggestRoute}
+              disabled={isLoading || selectedSpots.length < 2}
+              style={{
+                minHeight: '44px', padding: '0 16px', border: 'none', borderRadius: '12px',
+                backgroundColor: selectedSpots.length >= 2 ? '#5F50A9' : '#EEE8F7',
+                color: selectedSpots.length >= 2 ? '#fff' : '#6A6480',
+                cursor: selectedSpots.length >= 2 ? 'pointer' : 'not-allowed',
+                fontWeight: '700', fontSize: '14px', whiteSpace: 'nowrap', boxShadow: 'none', transition: 'box-shadow 0.2s ease'
+              }}
+            >
+              {isLoading ? '동선 계산 중...' : '가까운 순서로 정렬'}
+            </button>
           </div>
-          
           {selectedSpots.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {selectedSpots.map((spot, index) => {
