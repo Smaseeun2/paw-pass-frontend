@@ -250,11 +250,13 @@ export default function FloatingGuideWidget() {
           right: 24px;
           z-index: 10026;
           width: 275px;
-          background-color: #ffffff;
-          border-radius: 20px;
-          box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14);
-          border: 1.5px solid #EEE8F7;
-          padding: 14px 16px 12px 16px;
+          background-color: rgba(255,255,255,.92);
+          -webkit-backdrop-filter: blur(18px);
+          backdrop-filter: blur(18px);
+          border-radius: 28px;
+          box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 10px 30px rgba(95, 80, 169, 0.14);
+          border: 1.5px solid rgba(255,255,255,.95);
+          padding: 18px 20px 14px 20px;
           box-sizing: border-box;
           transition: bottom 0.25s ease;
         }
@@ -340,6 +342,14 @@ export default function FloatingGuideWidget() {
         .mini-action-btn {
           transition: box-shadow 0.15s ease;
         }
+        .floating-guide-container button:focus-visible,
+        .floating-guide-bubble button:focus-visible {
+          outline: 3px solid #F79DC4 !important;
+          outline-offset: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .scroll-to-top-btn, .floating-guide-container, .floating-guide-bubble, .mini-guide-btn, .mini-nav-btn, .mini-guide-dot, .mini-action-btn { transition: none !important; }
+        }
         .mini-action-btn:hover {
           box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14);
         }
@@ -361,7 +371,7 @@ export default function FloatingGuideWidget() {
               height: 0,
               borderLeft: '8px solid transparent',
               borderRight: '8px solid transparent',
-              borderTop: '8px solid #ffffff'
+              borderTop: '8px solid rgba(255,255,255,.92)'
             }}
           />
 
@@ -535,8 +545,7 @@ export default function FloatingGuideWidget() {
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: 'none',
-              outline: 'none'
+              boxShadow: '0 10px 30px rgba(95, 80, 169, 0.12)'
             }}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5F50A9" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -566,8 +575,7 @@ export default function FloatingGuideWidget() {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: 'none',
-            outline: 'none'
+            boxShadow: '0 10px 30px rgba(95, 80, 169, 0.25)'
           }}
         >
           {isOpen ? (

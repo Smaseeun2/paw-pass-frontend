@@ -99,7 +99,6 @@ const categoryOptions = [
 ];
 
 function SupportPage() {
-  const [activeTab, setActiveTab] = useState('faq'); // 기본 FAQ 탭
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [openFaqId, setOpenFaqId] = useState(null);
@@ -112,143 +111,69 @@ function SupportPage() {
     const matchesCategory = selectedCategory === 'all' || faq.category === selectedCategory;
     const query = searchQuery.trim().toLowerCase();
     if (!query) return matchesCategory;
-    const matchesQuery = faq.question.toLowerCase().includes(query) || 
+    const matchesQuery = faq.question.toLowerCase().includes(query) ||
                          faq.answer.toLowerCase().includes(query);
     return matchesCategory && matchesQuery;
   });
 
   return (
     <>
-
-      <div className="pawpass-support-container" style={{ padding: '36px 20px 60px 20px', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+      <div className="pawpass-support-container" style={{ padding: '40px 28px 80px 28px', maxWidth: '1240px', margin: '0 auto', position: 'relative', zIndex: 1, boxSizing: 'border-box' }}>
         <style>{`
-          .support-card { 
-            transition: box-shadow 0.2s ease; 
-            border: 1.5px solid #EEE8F7 !important; 
-            box-shadow: none !important; 
-            border-radius: 20px !important; 
+          .support-tile {
+            background: rgba(255,255,255,.82);
+            border: 1.5px solid rgba(255,255,255,.95);
+            border-radius: 28px;
+            box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 10px 30px rgba(95,80,169,.07);
           }
-          .support-card:hover { 
-            box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14) !important; 
-          }
-          .support-pill-btn { 
-            transition: background-color 0.2s ease, border-color 0.2s ease; 
-            border-radius: 50px !important; 
-          }
-          .faq-accordion-item { 
-            transition: box-shadow 0.2s ease; 
-            border: 1.5px solid #EEE8F7 !important; 
-            border-radius: 20px !important; 
-            box-shadow: none !important; 
-            overflow: hidden;
-            background-color: #ffffff;
-          }
-          .faq-accordion-item:hover { 
-            box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14) !important; 
+          .support-pill-btn { transition: background-color .2s ease, border-color .2s ease; }
+          .support-pill-btn:hover { border-color: #5F50A9 !important; }
+          .support-contact-btn { transition: box-shadow .2s ease; }
+          .support-contact-btn:hover { box-shadow: 0 8px 20px rgba(95,80,169,.25); }
+          .support-page-rise button:focus-visible,
+          .support-page-rise a:focus-visible,
+          .support-page-rise input:focus-visible { outline: 3px solid #F79DC4; outline-offset: 2px; }
+          @keyframes supportRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+          .support-rise-1 { animation: supportRise .6s .05s both cubic-bezier(.2,.7,.2,1); }
+          .support-rise-2 { animation: supportRise .6s .15s both cubic-bezier(.2,.7,.2,1); }
+          @media (prefers-reduced-motion: reduce) {
+            .support-rise-1, .support-rise-2 { animation: none; }
+            .support-pill-btn, .support-contact-btn { transition: none; }
           }
         `}</style>
-      
-        {/* 상단 헤더 */}
-        <div 
-          className="support-header-banner"
-          style={{ 
-            textAlign: 'center', 
-            padding: '20px 20px 8px 20px', 
-            marginBottom: '20px',
-            position: 'relative',
-            boxSizing: 'border-box'
-          }}
-        >
-          <h1 
-            className="support-header-title"
-            style={{ fontSize: '32px', fontWeight: '800', color: '#2B2540', margin: '0 0 8px 0', letterSpacing: '-1px', wordBreak: 'keep-all', lineHeight: '1.3' }}
-          >
-            고객센터 & 공지사항
-          </h1>
-          <p 
-            className="support-header-desc"
-            style={{ fontSize: '15px', color: '#6A6480', margin: '0', wordBreak: 'keep-all', lineHeight: '1.55' }}
-          >
-            서비스 소식과 자주 묻는 질문을<br />한곳에서 편리하게 확인해보세요
-          </p>
-        </div>
 
-        {/* 모던 탭 네비게이션 */}
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '24px' }}>
-          <div style={{ 
-            display: 'flex', 
-            backgroundColor: '#ffffff', 
-            border: '1.5px solid #EEE8F7',
-            padding: '5px', 
-            borderRadius: '50px', 
-            boxShadow: 'none', 
-            width: '100%', 
-            maxWidth: '360px',
-            gap: '6px'
-          }}>
-            <button 
-              type="button"
-              onClick={() => setActiveTab('faq')}
-              style={{
-                flex: 1, 
-                padding: '11px 0', 
-                borderRadius: '50px', 
-                border: 'none', 
-                cursor: 'pointer',
-                fontWeight: '700', 
-                fontSize: '14px', 
-                minHeight: '44px',
-                transition: 'background-color 0.2s ease, color 0.2s ease',
-                backgroundColor: activeTab === 'faq' ? '#5F50A9' : 'transparent',
-                color: activeTab === 'faq' ? '#ffffff' : '#6A6480'
-              }}
+        <div className="support-page-rise">
+          {/* 상단 헤더 */}
+          <div
+            className="support-header-banner support-rise-1"
+            style={{ textAlign: 'left', marginBottom: '24px', position: 'relative', boxSizing: 'border-box' }}
+          >
+            <h1
+              className="support-header-title"
+              style={{ fontSize: '32px', fontWeight: '800', color: '#2B2540', margin: '0 0 6px 0', letterSpacing: '-1px', wordBreak: 'keep-all', lineHeight: '1.3' }}
             >
-              자주 묻는 질문
-            </button>
-            <button 
-              type="button"
-              onClick={() => setActiveTab('notice')}
-              style={{
-                flex: 1, 
-                padding: '11px 0', 
-                borderRadius: '50px', 
-                border: 'none', 
-                cursor: 'pointer',
-                fontWeight: '700', 
-                fontSize: '14px', 
-                minHeight: '44px',
-                transition: 'background-color 0.2s ease, color 0.2s ease',
-                backgroundColor: activeTab === 'notice' ? '#5F50A9' : 'transparent',
-                color: activeTab === 'notice' ? '#ffffff' : '#6A6480'
-              }}
+              고객센터 & 공지사항
+            </h1>
+            <p
+              className="support-header-desc"
+              style={{ fontSize: '15px', color: '#5A5470', fontWeight: '500', margin: '0', wordBreak: 'keep-all', lineHeight: '1.6' }}
             >
-              공지사항
-            </button>
+              서비스 소식과 자주 묻는 질문을 한곳에서 편리하게 확인해보세요
+            </p>
           </div>
-        </div>
 
-        {/* --- 1. FAQ 탭 (기본) --- */}
-        {activeTab === 'faq' && (
-          <div>
-            {/* 검색바 & 카테고리 필터 영역 */}
-            <div className="support-search-wrapper" style={{ marginBottom: '20px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {/* 캡슐 검색창 */}
-              <div style={{
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
-                backgroundColor: '#ffffff',
-                borderRadius: '14px',
-                border: '1.5px solid #E3DAF1',
-                padding: '2px 8px 2px 16px',
-                minHeight: '44px',
-                boxSizing: 'border-box',
-                boxShadow: 'none',
-                transition: 'border-color 0.2s, box-shadow 0.2s'
-              }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6A6480" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', flexShrink: 0 }}><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.5" y2="16.5" /></svg>
-                <input 
+          <div className="support-rise-2" style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', alignItems: 'flex-start' }}>
+            {/* --- FAQ 영역 --- */}
+            <section style={{ flex: '2 1 560px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              {/* 검색바 */}
+              <div
+                className="support-search-wrapper support-tile"
+                style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', gap: '12px' }}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6F6694" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true" style={{ flexShrink: 0 }}><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+                <input
                   type="text"
+                  aria-label="FAQ 검색"
                   placeholder="궁금한 내용을 검색해보세요"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -256,9 +181,11 @@ function SupportPage() {
                     flex: 1,
                     border: 'none',
                     outline: 'none',
-                    fontSize: '13.5px',
+                    fontSize: '15px',
+                    fontWeight: '600',
                     color: '#2B2540',
-                    padding: '9px 0',
+                    minHeight: '44px',
+                    padding: 0,
                     backgroundColor: 'transparent',
                     minWidth: 0
                   }}
@@ -266,6 +193,7 @@ function SupportPage() {
                 {searchQuery && (
                   <button
                     type="button"
+                    aria-label="검색어 지우기"
                     onClick={() => setSearchQuery('')}
                     style={{
                       border: 'none',
@@ -273,7 +201,8 @@ function SupportPage() {
                       color: '#6A6480',
                       cursor: 'pointer',
                       fontSize: '14px',
-                      padding: '6px 10px',
+                      minWidth: '44px',
+                      minHeight: '44px',
                       borderRadius: '50%'
                     }}
                   >
@@ -283,17 +212,9 @@ function SupportPage() {
               </div>
 
               {/* 카테고리 칩 필터 */}
-              <div 
+              <div
                 className="support-category-scroll"
-                style={{ 
-                  display: 'flex', 
-                  gap: '8px', 
-                  overflowX: 'auto', 
-                  paddingBottom: '2px', 
-                  scrollbarWidth: 'none',
-                  msOverflowStyle: 'none',
-                  WebkitOverflowScrolling: 'touch'
-                }}
+                style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}
               >
                 {categoryOptions.map(cat => {
                   const isSelected = selectedCategory === cat.value;
@@ -302,19 +223,19 @@ function SupportPage() {
                       key={cat.value}
                       type="button"
                       className="support-pill-btn"
+                      aria-pressed={isSelected}
                       onClick={() => setSelectedCategory(cat.value)}
                       style={{
-                        padding: '8px 18px',
-                        borderRadius: '50px',
-                        fontSize: '13px',
+                        minHeight: '44px',
+                        padding: '0 18px',
+                        borderRadius: '999px',
+                        fontSize: '14px',
+                        fontWeight: '700',
                         cursor: 'pointer',
                         whiteSpace: 'nowrap',
-                        flexShrink: 0,
                         backgroundColor: isSelected ? '#5F50A9' : '#ffffff',
-                        color: isSelected ? '#ffffff' : '#6A6480',
-                        border: isSelected ? '1.5px solid #5F50A9' : '1.5px solid #E3DAF1',
-                        boxShadow: 'none',
-                        fontWeight: isSelected ? '700' : '600'
+                        color: isSelected ? '#ffffff' : '#5A5470',
+                        border: isSelected ? '1.5px solid #5F50A9' : '1.5px solid #E3DAF1'
                       }}
                     >
                       {cat.label}
@@ -322,152 +243,144 @@ function SupportPage() {
                   );
                 })}
               </div>
-            </div>
 
-            {/* FAQ 아코디언 리스트 */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {filteredFaqs.length > 0 ? (
-                filteredFaqs.map((faq) => {
-                  const isOpen = openFaqId === faq.id;
-                  return (
-                    <div 
-                      key={faq.id} 
-                      className="faq-accordion-item"
-                    >
-                      <div 
-                        onClick={() => toggleFaq(faq.id)}
-                        style={{ 
-                          padding: '16px 20px', 
-                          display: 'flex', 
-                          justifyContent: 'space-between', 
-                          alignItems: 'center', 
-                          cursor: 'pointer', 
-                          backgroundColor: isOpen ? '#F3EEFA' : '#ffffff',
-                          transition: 'background-color 0.2s ease',
-                          userSelect: 'none'
-                        }}
+              {/* FAQ 아코디언 */}
+              <div className="support-tile" style={{ padding: '8px 24px' }}>
+                {filteredFaqs.length > 0 ? (
+                  filteredFaqs.map((faq, idx) => {
+                    const isOpen = openFaqId === faq.id;
+                    const isLast = idx === filteredFaqs.length - 1;
+                    return (
+                      <div
+                        key={faq.id}
+                        className="faq-accordion-item"
+                        style={{ borderBottom: isLast ? 'none' : '1px solid #EEE8F7' }}
                       >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, paddingRight: '12px' }}>
-                          <span style={{ 
-                            color: '#5F50A9', 
-                            fontWeight: '800', 
-                            fontSize: '16px',
-                            flexShrink: 0
-                          }}>
-                            Q.
+                        <button
+                          type="button"
+                          onClick={() => toggleFaq(faq.id)}
+                          aria-expanded={isOpen}
+                          style={{
+                            width: '100%',
+                            minHeight: '60px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '16px',
+                            border: 'none',
+                            background: 'transparent',
+                            cursor: 'pointer',
+                            textAlign: 'left',
+                            padding: 0,
+                            fontFamily: 'inherit'
+                          }}
+                        >
+                          <span style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1 }}>
+                            <span style={{ color: '#5F50A9', fontWeight: '800', fontSize: '16px', flexShrink: 0 }}>Q.</span>
+                            <span style={{ fontSize: '16px', fontWeight: '700', color: '#2B2540', lineHeight: '1.4', wordBreak: 'keep-all' }}>
+                              {faq.question}
+                            </span>
                           </span>
-                          <span style={{ 
-                            fontWeight: '700', 
-                            fontSize: '14.5px', 
-                            color: '#2B2540',
-                            lineHeight: '1.45',
-                            wordBreak: 'keep-all'
-                          }}>
-                            {faq.question}
+                          <span aria-hidden="true" style={{ flex: '0 0 auto', fontSize: '20px', color: '#5F50A9', fontWeight: '700' }}>
+                            {isOpen ? '−' : '+'}
                           </span>
-                        </div>
-                        <span style={{ 
-                          fontSize: '11px', 
-                          color: isOpen ? '#5F50A9' : '#6A6480', 
-                          transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', 
-                          transition: 'transform 0.25s ease, color 0.2s ease',
-                          flexShrink: 0,
-                          fontWeight: 'bold'
-                        }}>
-                          ▼
-                        </span>
-                      </div>
+                        </button>
 
-                      {isOpen && (
-                        <div style={{ 
-                          padding: '18px 22px 22px 22px', 
-                          backgroundColor: '#ffffff', 
-                          borderTop: '1px solid #EEE8F7', 
-                          fontSize: '13.5px', 
-                          color: '#5A5470', 
-                          lineHeight: '1.7',
-                          whiteSpace: 'pre-wrap',
-                          wordBreak: 'keep-all'
-                        }}>
-                          <div style={{ display: 'flex', gap: '8px' }}>
-                            <span style={{ color: '#5F50A9', fontWeight: '800', fontSize: '15px', flexShrink: 0 }}>A.</span>
-                            <div style={{ flex: 1 }}>{faq.answer}</div>
+                        {isOpen && (
+                          <div style={{
+                            margin: '0 0 18px 0',
+                            padding: '16px 18px',
+                            backgroundColor: '#F3EEFA',
+                            borderRadius: '16px',
+                            fontSize: '14px',
+                            color: '#5A5470',
+                            lineHeight: '1.7',
+                            whiteSpace: 'pre-wrap',
+                            wordBreak: 'keep-all',
+                            textAlign: 'left'
+                          }}>
+                            <div style={{ display: 'flex', gap: '8px' }}>
+                              <span style={{ color: '#5F50A9', fontWeight: '800', fontSize: '15px', flexShrink: 0 }}>A.</span>
+                              <div style={{ flex: 1 }}>{faq.answer}</div>
+                            </div>
                           </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })
-              ) : (
-                <div style={{ 
-                  textAlign: 'center', 
-                  padding: '50px 20px', 
-                  backgroundColor: '#ffffff', 
-                  borderRadius: '20px', 
-                  border: '1.5px solid #EEE8F7'
-                }}>
-                  <p style={{ fontSize: '15px', fontWeight: '700', color: '#2B2540', margin: '0 0 6px 0' }}>검색 결과가 없습니다.</p>
-                  <p style={{ fontSize: '13px', color: '#6A6480', margin: '0 0 16px 0' }}>다른 검색어를 입력하시거나 카테고리를 변경해 보세요.</p>
-                  <button
-                    type="button"
-                    onClick={() => { setSearchQuery(''); setSelectedCategory('all'); }}
-                    style={{
-                      padding: '8px 20px',
-                      minHeight: '44px',
-                      backgroundColor: '#5F50A9',
-                      color: '#ffffff',
-                      border: 'none',
-                      borderRadius: '12px',
-                      fontSize: '13px',
-                      fontWeight: '700',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    검색 초기화
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* --- 2. 공지사항 탭 --- */}
-        {activeTab === 'notice' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            {notices.map((notice) => (
-              <div 
-                key={notice.id} 
-                className="support-card"
-                style={{ 
-                  backgroundColor: '#ffffff', 
-                  padding: '24px 22px',
-                  borderRadius: '20px'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                  <span style={{ 
-                    fontSize: '11px', 
-                    fontWeight: '700', 
-                    padding: '3px 10px', 
-                    borderRadius: '50px',
-                    backgroundColor: notice.category === 'NOTICE' ? '#F3EEFA' : notice.category === 'UPDATE' ? '#DDF5E8' : '#F3EEFA',
-                    color: notice.category === 'NOTICE' ? '#3F3480' : notice.category === 'UPDATE' ? '#17653F' : '#3F3480'
-                  }}>
-                    {notice.category}
-                  </span>
-                  <span style={{ fontSize: '12.5px', color: '#6A6480', fontWeight: '500' }}>{notice.date}</span>
-                </div>
-                <h3 style={{ margin: '0 0 8px 0', color: '#2B2540', fontSize: '16.5px', fontWeight: '800', letterSpacing: '-0.3px', wordBreak: 'keep-all' }}>
-                  {notice.title}
-                </h3>
-                <p style={{ margin: 0, fontSize: '13.5px', color: '#5A5470', lineHeight: '1.65', wordBreak: 'keep-all' }}>
-                  {notice.content}
-                </p>
+                        )}
+                      </div>
+                    );
+                  })
+                ) : (
+                  <div style={{ textAlign: 'center', padding: '40px 20px' }}>
+                    <p style={{ fontSize: '15px', fontWeight: '700', color: '#2B2540', margin: '0 0 6px 0' }}>검색 결과가 없습니다.</p>
+                    <p style={{ fontSize: '14px', color: '#5A5470', margin: '0 0 16px 0' }}>다른 검색어를 입력하시거나 카테고리를 변경해 보세요.</p>
+                    <button
+                      type="button"
+                      onClick={() => { setSearchQuery(''); setSelectedCategory('all'); }}
+                      style={{
+                        padding: '8px 20px',
+                        minHeight: '44px',
+                        backgroundColor: '#5F50A9',
+                        color: '#ffffff',
+                        border: 'none',
+                        borderRadius: '12px',
+                        fontSize: '14px',
+                        fontWeight: '700',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      검색 초기화
+                    </button>
+                  </div>
+                )}
               </div>
-            ))}
-          </div>
-        )}
+            </section>
 
+            {/* --- 사이드: 공지사항 + 문의 --- */}
+            <aside style={{ flex: '1 1 300px', minWidth: '260px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
+              <div className="support-tile" style={{ padding: '24px', textAlign: 'left' }}>
+                <h2 style={{ margin: '0 0 14px 0', fontSize: '18px', fontWeight: '800', letterSpacing: '-0.4px', color: '#2B2540' }}>공지사항</h2>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                  {notices.map((notice) => (
+                    <div key={notice.id} className="support-card">
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                        <span style={{
+                          fontSize: '11px',
+                          fontWeight: '700',
+                          padding: '3px 10px',
+                          borderRadius: '999px',
+                          backgroundColor: notice.category === 'UPDATE' ? '#DDF5E8' : '#F3EEFA',
+                          color: notice.category === 'UPDATE' ? '#17653F' : '#3F3480'
+                        }}>
+                          {notice.category}
+                        </span>
+                        <span style={{ fontSize: '12px', color: '#6A6480', fontWeight: '600' }}>{notice.date}</span>
+                      </div>
+                      <h3 style={{ margin: '0 0 6px 0', color: '#2B2540', fontSize: '15px', fontWeight: '800', lineHeight: '1.45', wordBreak: 'keep-all' }}>
+                        {notice.title}
+                      </h3>
+                      <p style={{ margin: 0, fontSize: '13.5px', color: '#5A5470', lineHeight: '1.65', wordBreak: 'keep-all' }}>
+                        {notice.content}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="support-tile" style={{ padding: '24px', background: '#2B2540', borderColor: '#2B2540', color: '#ffffff', textAlign: 'left' }}>
+                <b style={{ fontSize: '17px', display: 'block', marginBottom: '6px' }}>장소 정보가 달라요</b>
+                <p style={{ margin: '0 0 14px 0', fontSize: '14px', lineHeight: '1.6', color: '#D9CCF5' }}>
+                  바뀐 영업시간이나 동반 규정을 알려주세요.
+                </p>
+                <a
+                  href="mailto:pawpaw@pawpass.com"
+                  className="support-contact-btn"
+                  style={{ display: 'inline-flex', alignItems: 'center', minHeight: '44px', padding: '0 18px', borderRadius: '12px', background: '#ffffff', color: '#2B2540', fontSize: '14px', fontWeight: '700', textDecoration: 'none' }}
+                >
+                  pawpaw@pawpass.com
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
       </div>
     </>
   );

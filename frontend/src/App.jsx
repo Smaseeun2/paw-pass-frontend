@@ -120,11 +120,12 @@ function AppNav() {
       <style>{`
         .nav-island-container {
           pointer-events: auto;
-          background-color: rgba(255, 255, 255, 0.96);
-          backdrop-filter: blur(12px);
-          border-radius: 20px;
-          border: 1.5px solid #EEE8F7;
-          box-shadow: 0 4px 16px rgba(95, 80, 169, 0.06);
+          background-color: rgba(255, 255, 255, 0.72);
+          backdrop-filter: blur(18px);
+          -webkit-backdrop-filter: blur(18px);
+          border-radius: 22px;
+          border: 1.5px solid rgba(255, 255, 255, 0.95);
+          box-shadow: 0 8px 28px rgba(95, 80, 169, 0.08);
           transition: box-shadow 0.2s ease;
         }
         .nav-link-btn {
@@ -217,7 +218,7 @@ function AppNav() {
             display: 'flex', 
             gap: '6px', 
             alignItems: 'center',
-            backgroundColor: '#F3EEFA',
+            backgroundColor: 'rgba(243, 238, 250, 0.8)',
             padding: '4px 8px',
             borderRadius: '50px',
             border: 'none'
@@ -258,11 +259,10 @@ function AppNav() {
               display: 'flex', 
               alignItems: 'center', 
               gap: '8px', 
-              backgroundColor: '#f8fafc', 
-              padding: '4px 10px 4px 6px', 
-              borderRadius: '50px', 
-              border: '1px solid #e2e8f0',
-              boxShadow: '0 2px 6px rgba(0,0,0,0.02)',
+              backgroundColor: '#ffffff',
+              padding: '4px 10px 4px 6px',
+              borderRadius: '50px',
+              border: '1.5px solid #E8DFF5',
               maxWidth: '100%',
               boxSizing: 'border-box'
             }}>
@@ -299,8 +299,8 @@ function AppNav() {
                 onClick={handleLogout}
                 style={{ 
                   padding: '4px 10px', 
-                  backgroundColor: '#fee2e2', 
-                  color: '#ef4444', 
+                  backgroundColor: '#F3EEFA',
+                  color: '#5F50A9',
                   border: 'none', 
                   borderRadius: '50px', 
                   cursor: 'pointer', 
@@ -309,8 +309,8 @@ function AppNav() {
                   flexShrink: 0,
                   transition: 'all 0.2s'
                 }}
-                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#fecaca'}
-                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#fee2e2'}
+                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#EAE1F7'}
+                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#F3EEFA'}
               >
                 로그아웃
               </button>
@@ -360,7 +360,6 @@ function AppNav() {
 }
 
 function MobileBottomNav() {
-  const { user } = useAuth();
   const location = useLocation();
 
   const bottomNavItems = [

@@ -55,16 +55,10 @@ function SpotChecklist() {
   let globalItemIdx = 0;
 
   return (
-    <div style={{ 
-      backgroundColor: '#ffffff', 
-      borderRadius: '20px', 
-      padding: '28px', 
-      border: '1.5px solid #EEE8F7',
-      marginTop: '28px'
-    }}>
+    <div className="pp-tile pp-s7 pp-r3" style={{ padding: '28px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
         <div>
-          <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#2B2540', margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#2B2540', margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
             헛걸음 방지 사전 체크리스트
           </h3>
           <p style={{ margin: 0, fontSize: '13px', color: '#6A6480' }}>
@@ -109,6 +103,7 @@ function SpotChecklist() {
               const isChecked = !!checkedItems[currentIndex];
               return (
                 <label 
+                  className="pp-chk"
                   key={currentIndex} 
                   onClick={() => toggleCheck(currentIndex)}
                   style={{ 
@@ -117,9 +112,9 @@ function SpotChecklist() {
                     gap: '12px', 
                     cursor: 'pointer', 
                     padding: '12px 16px', 
-                    backgroundColor: isChecked ? 'rgba(95, 80, 169, 0.06)' : '#F3EEFA', 
+                    backgroundColor: isChecked ? '#F3EEFA' : '#fff', 
                     borderRadius: '14px', 
-                    border: isChecked ? '1.5px solid #5F50A9' : '1px solid #E3DAF1', 
+                    border: isChecked ? '1.5px solid #5F50A9' : '1.5px solid #EEE8F7', 
                     transition: 'all 0.2s ease',
                     userSelect: 'none'
                   }}
@@ -217,7 +212,7 @@ function DetailPage() {
             let localSaved = [];
             try {
               localSaved = JSON.parse(localStorage.getItem(storageKey) || '[]');
-            } catch {}
+            } catch { localSaved = []; }
 
             const mapped = serverRoutes.map(item => {
               const cId = String(item.content_id ?? item.id ?? '');
@@ -554,7 +549,7 @@ function DetailPage() {
   return (
     <>
 
-      <div className="pawpass-detail-container" style={{ padding: '30px 20px 80px 20px', maxWidth: '1180px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+      <div className="pawpass-detail-container" style={{ padding: '24px 28px 80px', maxWidth: '1240px', boxSizing: 'border-box', margin: '0 auto', position: 'relative', zIndex: 1 }}>
         <style>{`
           .detail-top-btn {
             transition: box-shadow 0.2s ease;
@@ -562,14 +557,37 @@ function DetailPage() {
           .detail-top-btn:hover {
             box-shadow: 0 6px 20px rgba(95,80,169,.14);
           }
+          .pp-tile {
+            background: rgba(255,255,255,.82);
+            border: 1.5px solid rgba(255,255,255,.95);
+            border-radius: 28px;
+            box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 10px 30px rgba(95,80,169,.07);
+            box-sizing: border-box;
+            min-width: 0;
+            text-align: left;
+          }
+          .pp-s12 { grid-column: span 12; }
+          .pp-s8 { grid-column: span 8; }
+          .pp-s7 { grid-column: span 7; }
+          .pp-s5 { grid-column: span 5; }
+          .pp-s4 { grid-column: span 4; }
+          .pp-btn { transition: background-color .2s, box-shadow .2s; }
+          .pp-btn:hover { box-shadow: 0 8px 20px rgba(95,80,169,.25); }
+          .pp-chk:focus-within { outline: 3px solid #F79DC4; outline-offset: 2px; }
+          .detail-top-btn:focus-visible, .pp-btn:focus-visible, .pp-link:focus-visible { outline: 3px solid #F79DC4; outline-offset: 2px; }
+          @keyframes pp-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+          .pp-r1 { animation: pp-rise .6s .05s both cubic-bezier(.2,.7,.2,1); }
+          .pp-r2 { animation: pp-rise .6s .15s both cubic-bezier(.2,.7,.2,1); }
+          .pp-r3 { animation: pp-rise .6s .25s both cubic-bezier(.2,.7,.2,1); }
+          @media (prefers-reduced-motion: reduce) {
+            .pp-r1, .pp-r2, .pp-r3 { animation: none; }
+            .pp-btn, .detail-top-btn { transition: none; }
+          }
           @media (max-width: 900px) {
-            .detail-grid-layout {
-              grid-template-columns: 1fr !important;
-            }
-            .detail-sticky-sidebar {
-              position: static !important;
-              top: auto !important;
-            }
+            .detail-grid-layout { gap: 14px !important; }
+            .pp-s8, .pp-s7, .pp-s5, .pp-s4 { grid-column: span 12; }
+            .pp-tile { border-radius: 22px; }
+            .pp-photo { height: 280px !important; }
           }
         `}</style>
         
@@ -586,11 +604,12 @@ function DetailPage() {
               padding: '9px 18px', 
               backgroundColor: '#fff', 
               border: '1.5px solid #E3DAF1', 
-              borderRadius: '12px', 
+              borderRadius: '999px', 
+              minHeight: '44px',
               cursor: 'pointer', 
               fontWeight: '700', 
               color: '#2B2540', 
-              fontSize: '13.5px'
+              fontSize: '14px'
             }}
           >
             ← 뒤로 가기
@@ -642,75 +661,13 @@ function DetailPage() {
           </div>
         </div>
 
-        {/* 타이틀 및 메타 헤더 */}
-        <div className="detail-meta-header" style={{ marginBottom: '24px' }}>
-          <div className="detail-badge-action-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
-            <div className="detail-badges-left" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              {detail.rawCategory && (
-                <span className="detail-category-badge" style={{ fontSize: '12px', padding: '4px 10px', borderRadius: '50px', backgroundColor: '#F3EEFA', color: '#3F3480', fontWeight: '700' }}>
-                  {detail.rawCategory}
-                </span>
-              )}
-            </div>
+        {/* 12열 타일 그리드 */}
+        <div className="detail-grid-layout" style={{ display: 'grid', gridTemplateColumns: 'repeat(12, minmax(0, 1fr))', gap: '18px', alignItems: 'stretch' }}>
 
-            {/* 모바일에서 한국문화정보원 배지와 같은 선상에 놓이는 액션 버튼 그룹 */}
-            <div className="detail-mobile-action-group" style={{ display: 'none' }}>
-              <button 
-                type="button" 
-                className="detail-top-btn" 
-                onClick={handleShare}
-                style={{ 
-                  display: 'inline-flex', 
-                  alignItems: 'center', 
-                  gap: '4px', 
-                  padding: '6px 12px', 
-                  backgroundColor: '#fff', 
-                  color: '#2B2540', 
-                  border: '1.5px solid #E3DAF1', 
-                  borderRadius: '12px', 
-                  cursor: 'pointer', 
-                  fontWeight: '700', 
-                  fontSize: '12px'
-                }}
-              >
-                공유
-              </button>
-
-              <button 
-                type="button" 
-                className="detail-top-btn" 
-                onClick={() => toggleFavorite(detail)}
-                style={{ 
-                  display: 'inline-flex', 
-                  alignItems: 'center', 
-                  gap: '4px', 
-                  padding: '6px 13px', 
-                  backgroundColor: liked ? '#FDEAF4' : '#fff', 
-                  color: '#E0569A', 
-                  border: '1.5px solid #F472B6', 
-                  borderRadius: '12px', 
-                  cursor: 'pointer',
-                  fontWeight: '700',
-                  fontSize: '12px'
-                }}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill={liked ? '#F472B6' : 'none'} stroke="#E0569A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                {liked ? '찜완료' : '찜하기'}
-              </button>
-            </div>
-          </div>
-
-          <h1 className="detail-title" style={{ margin: '0 0 8px 0', fontSize: '32px', fontWeight: '700', color: '#2B2540', letterSpacing: '-1px' }}>
-            {detail.name}
-          </h1>
-          <p className="detail-address" style={{ margin: 0, fontSize: '15px', color: '#6A6480', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            {detail.address}
-          </p>
-        </div>
-
+          <div className="pp-tile pp-s8 pp-r1" style={{ padding: '12px' }}>
         {/* 📸 에어비앤비 스타일 메인 포토 갤러리 */}
         {imageList.length > 0 ? (
-          <div style={{ position: 'relative', width: '100%', height: '440px', marginBottom: '32px', borderRadius: '14px', overflow: 'hidden', backgroundColor: '#fff' }}>
+          <div className="pp-photo" style={{ position: 'relative', width: '100%', height: '420px', borderRadius: '20px', overflow: 'hidden', backgroundColor: '#E4EEFB' }}>
             <img 
               src={imageList[currentImageIdx]} 
               alt={`${detail.name} 대표 사진 ${currentImageIdx + 1}`} 
@@ -765,7 +722,7 @@ function DetailPage() {
             )}
           </div>
         ) : (
-          <div style={{ position: 'relative', width: '100%', height: '360px', marginBottom: '32px', borderRadius: '14px', overflow: 'hidden', backgroundColor: '#F3EEFA' }}>
+          <div className="pp-photo" style={{ position: 'relative', width: '100%', height: '420px', borderRadius: '20px', overflow: 'hidden', backgroundColor: '#F3EEFA' }}>
             <img 
               src={getDetailPlaceholder()} 
               alt={detail.name}
@@ -776,7 +733,7 @@ function DetailPage() {
 
         {/* 썸네일 스트립 */}
         {imageList.length > 1 && (
-          <div style={{ display: 'flex', gap: '10px', overflowX: 'auto', marginBottom: '32px', paddingBottom: '6px' }}>
+          <div style={{ display: 'flex', gap: '10px', overflowX: 'auto', marginTop: '12px', padding: '0 4px 4px' }}>
             {imageList.map((imgUrl, idx) => (
               <button key={idx} type="button" onClick={() => setCurrentImageIdx(idx)}
                 style={{
@@ -793,11 +750,93 @@ function DetailPage() {
           </div>
         )}
 
-        {/* 2열 그리드 메인 레이아웃 */}
-        <div className="detail-grid-layout" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.8fr) minmax(0, 1.2fr)', gap: '32px', alignItems: 'start' }}>
-          
-          {/* 👈 좌측 메인 정보 컬럼 */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          </div>
+
+          <div className="pp-tile pp-s4 pp-r1" style={{ padding: '28px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
+        {/* 타이틀 및 메타 헤더 */}
+        <div className="detail-meta-header">
+          <div className="detail-badge-action-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
+            <div className="detail-badges-left" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              {detail.rawCategory && (
+                <span className="detail-category-badge" style={{ fontSize: '12px', padding: 0, color: '#5F50A9', fontWeight: '700' }}>
+                  {detail.rawCategory}
+                </span>
+              )}
+            </div>
+
+            {/* 모바일에서 한국문화정보원 배지와 같은 선상에 놓이는 액션 버튼 그룹 */}
+            <div className="detail-mobile-action-group" style={{ display: 'none' }}>
+              <button 
+                type="button" 
+                className="detail-top-btn" 
+                onClick={handleShare}
+                style={{ 
+                  display: 'inline-flex', 
+                  alignItems: 'center', 
+                  gap: '4px', 
+                  padding: '6px 12px', 
+                  backgroundColor: '#fff', 
+                  color: '#2B2540', 
+                  border: '1.5px solid #E3DAF1', 
+                  borderRadius: '12px', 
+                  cursor: 'pointer', 
+                  fontWeight: '700', 
+                  fontSize: '12px'
+                }}
+              >
+                공유
+              </button>
+
+              <button 
+                type="button" 
+                className="detail-top-btn" 
+                onClick={() => toggleFavorite(detail)}
+                style={{ 
+                  display: 'inline-flex', 
+                  alignItems: 'center', 
+                  gap: '4px', 
+                  padding: '6px 13px', 
+                  backgroundColor: liked ? '#FDEAF4' : '#fff', 
+                  color: '#E0569A', 
+                  border: '1.5px solid #F472B6', 
+                  borderRadius: '12px', 
+                  cursor: 'pointer',
+                  fontWeight: '700',
+                  fontSize: '12px'
+                }}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill={liked ? '#F472B6' : 'none'} stroke="#E0569A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                {liked ? '찜완료' : '찜하기'}
+              </button>
+            </div>
+          </div>
+
+          <h1 className="detail-title" style={{ margin: '6px 0 0 0', fontSize: '30px', fontWeight: '800', color: '#2B2540', letterSpacing: '-1px', lineHeight: 1.25 }}>
+            {detail.name}
+          </h1>
+          <p className="detail-address" style={{ margin: '10px 0 0', fontSize: '14px', lineHeight: 1.6, color: '#5A5470', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            {detail.address}
+          </p>
+        </div>
+
+            <div style={{ marginTop: 'auto' }}>
+              <button
+                type="button"
+                className="pp-btn"
+                onClick={handleToggleRoute}
+                style={{
+                  width: '100%', minHeight: '52px', borderRadius: '14px', fontWeight: '700', fontSize: '15px', cursor: 'pointer',
+                  border: '1.5px solid #5F50A9',
+                  backgroundColor: isRouteAdded ? '#fff' : '#5F50A9',
+                  color: isRouteAdded ? '#5F50A9' : '#fff'
+                }}
+              >
+                {isRouteAdded ? '여행 동선에서 제거하기' : '여행 동선에 추가하기'}
+              </button>
+            </div>
+          </div>
+
+          <div style={{ display: 'contents' }}>
 
             {/* 1. 🐾 내 반려동물 맞춤 방문 판정 카드 */}
             {(() => {
@@ -820,14 +859,9 @@ function DetailPage() {
                 })();
 
                 return (
-                  <div style={{ 
-                    backgroundColor: '#ffffff', 
-                    borderRadius: '20px', 
-                    padding: '26px', 
-                    border: '1.5px solid #EEE8F7'
-                  }}>
+                  <div className="pp-tile pp-s12 pp-r2" style={{ padding: '28px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
-                      <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#2B2540', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#2B2540', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                         내 반려동물 맞춤 방문 판정
                       </h3>
                       <span style={{ 
@@ -955,14 +989,9 @@ function DetailPage() {
               }
 
               return (
-                <div style={{ 
-                  backgroundColor: '#ffffff', 
-                  borderRadius: '20px', 
-                  padding: '26px', 
-                  border: '1.5px solid #EEE8F7'
-                }}>
+                <div className="pp-tile pp-s12 pp-r2" style={{ padding: '28px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
-                    <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#2B2540', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#2B2540', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                       반려동물 방문 판정
                     </h3>
                     <span style={{ 
@@ -982,30 +1011,28 @@ function DetailPage() {
               );
             })()}
 
+            {/* 3. ✅ 헛걸음 방지 체크리스트 */}
+            <SpotChecklist />
+
             {/* 2. 🏛️ 장소 소개 및 상세 시설 정보 */}
-            <div style={{ 
-              backgroundColor: '#ffffff', 
-              borderRadius: '20px', 
-              padding: '28px', 
-              border: '1.5px solid #EEE8F7'
-            }}>
-              <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#2B2540', margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className="pp-tile pp-s5 pp-r3" style={{ padding: '28px' }}>
+              <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#2B2540', margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 장소 상세 정보
               </h3>
               
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px', marginBottom: '20px' }}>
-                <div style={{ backgroundColor: '#F3EEFA', padding: '14px 16px', borderRadius: '16px', border: '1px solid #E3DAF1' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px', marginBottom: '20px' }}>
+                <div style={{ backgroundColor: '#fff', padding: '14px 16px', borderRadius: '16px', border: '1.5px solid #EEE8F7' }}>
                   <div style={{ fontSize: '12px', fontWeight: '700', color: '#6A6480', marginBottom: '4px' }}>전화번호</div>
                   <div style={{ fontSize: '14px', fontWeight: '700', color: '#2B2540' }}>{detail.phone || '정보 미제공'}</div>
                 </div>
 
-                <div style={{ backgroundColor: '#F3EEFA', padding: '14px 16px', borderRadius: '16px', border: '1px solid #E3DAF1' }}>
+                <div style={{ backgroundColor: '#fff', padding: '14px 16px', borderRadius: '16px', border: '1.5px solid #EEE8F7' }}>
                   <div style={{ fontSize: '12px', fontWeight: '700', color: '#6A6480', marginBottom: '4px' }}>운영시간</div>
                   <div style={{ fontSize: '14px', fontWeight: '700', color: '#2B2540' }}>{detail.hours || '현장 또는 전화 문의'}</div>
                 </div>
 
                 {cond.parkingAvailable && (
-                  <div style={{ backgroundColor: '#F3EEFA', padding: '14px 16px', borderRadius: '16px', border: '1px solid #E3DAF1' }}>
+                  <div style={{ backgroundColor: '#fff', padding: '14px 16px', borderRadius: '16px', border: '1.5px solid #EEE8F7' }}>
                     <div style={{ fontSize: '12px', fontWeight: '700', color: '#6A6480', marginBottom: '4px' }}>주차 여부</div>
                     <div style={{ fontSize: '14px', fontWeight: '700', color: '#2B2540' }}>{cond.parkingAvailable}</div>
                   </div>
@@ -1022,23 +1049,15 @@ function DetailPage() {
               )}
             </div>
 
-            {/* 3. ✅ 헛걸음 방지 체크리스트 */}
-            <SpotChecklist />
-
           </div>
 
           {/* 👉 우측 스티키 사이드바 (지도 및 동선 관리) */}
-          <div className="detail-sticky-sidebar" style={{ position: 'sticky', top: '90px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div className="detail-sticky-sidebar" style={{ display: 'contents' }}>
             
             {/* 위치 및 지도 카드 */}
-            <div style={{ 
-              backgroundColor: '#ffffff', 
-              borderRadius: '20px', 
-              padding: '24px', 
-              border: '1.5px solid #EEE8F7'
-            }}>
+            <div className="pp-tile pp-s12 pp-r3" style={{ padding: '28px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-                <h3 style={{ fontSize: '17px', fontWeight: '700', color: '#2B2540', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#2B2540', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
                   위치 안내
                 </h3>
               </div>
@@ -1046,7 +1065,7 @@ function DetailPage() {
               {/* 카카오 지도 뷰어 */}
               <div 
                 ref={mapContainerRef} 
-                style={{ width: '100%', height: '240px', borderRadius: '18px', backgroundColor: '#F3EEFA', marginBottom: '16px', overflow: 'hidden' }}
+                style={{ width: '100%', height: '320px', borderRadius: '20px', backgroundColor: '#EDE6F8', marginBottom: '16px', overflow: 'hidden' }}
               />
 
               <p style={{ fontSize: '13px', color: '#6A6480', margin: '0 0 16px 0', lineHeight: '1.5' }}>
@@ -1054,8 +1073,9 @@ function DetailPage() {
               </p>
 
               {/* 지도 앱 바로가기 버튼 */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '16px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                 <a 
+                  className="pp-link"
                   href={mapSearchUrl} 
                   target="_blank" 
                   rel="noreferrer" 
@@ -1076,6 +1096,7 @@ function DetailPage() {
                   카카오맵 ↗
                 </a>
                 <a 
+                  className="pp-link"
                   href={naverMapUrl} 
                   target="_blank" 
                   rel="noreferrer" 
@@ -1096,41 +1117,10 @@ function DetailPage() {
                   네이버 지도 ↗
                 </a>
               </div>
-
-              {/* 동선 추가/제거 버튼 */}
-              <button 
-                type="button" 
-                onClick={handleToggleRoute}
-                style={{ 
-                  width: '100%', 
-                  padding: '14px', 
-                  backgroundColor: isRouteAdded ? '#fff' : '#5F50A9', 
-                  color: isRouteAdded ? '#5F50A9' : '#ffffff', 
-                  border: isRouteAdded ? '1.5px solid #E3DAF1' : 'none', 
-                  borderRadius: '14px', minHeight: '44px', 
-                  cursor: 'pointer', 
-                  fontWeight: '700', 
-                  fontSize: '14px', 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'center', 
-                  gap: '8px',
-                  transition: 'box-shadow 0.2s ease'
-                }}
-                onMouseOver={(e) => e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'}
-                onMouseOut={(e) => e.currentTarget.style.boxShadow = 'none'}
-              >
-                {isRouteAdded ? '여행 동선에서 제거하기' : '여행 동선에 추가하기'}
-              </button>
             </div>
 
             {/* 빠른 도움말 카드 */}
-            <div style={{ 
-              backgroundColor: '#ffffff', 
-              borderRadius: '20px', 
-              padding: '20px 24px', 
-              border: '1.5px solid #EEE8F7'
-            }}>
+            <div className="pp-tile pp-s12" style={{ padding: '20px 28px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                 <span style={{ fontSize: '14px', fontWeight: '700', color: '#2B2540' }}>PawPass 여행 TIP</span>
               </div>
