@@ -67,7 +67,7 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
   
   if (isLoading) {
     return (
-      <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 20px', color: '#64748b' }}>
+      <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 20px', color: '#6A6480' }}>
         <div style={{ fontSize: '36px', marginBottom: '12px' }}>🐾</div>
         <p style={{ fontSize: '15px', fontWeight: 'bold', margin: 0 }}>장소 정보를 불러오는 중입니다...</p>
       </div>
@@ -78,7 +78,7 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
     return (
       <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 20px', color: '#ef4444' }}>
         <p style={{ fontWeight: 'bold' }}>{error}</p>
-        <button onClick={onClose} style={{ marginTop: '16px', padding: '10px 24px', background: '#f1f5f9', color: '#475569', border: 'none', borderRadius: '50px', cursor: 'pointer', fontWeight: 'bold' }}>닫기</button>
+        <button onClick={onClose} style={{ marginTop: '16px', padding: '10px 24px', background: '#F3EEFA', color: '#475569', border: 'none', borderRadius: '50px', cursor: 'pointer', fontWeight: 'bold' }}>닫기</button>
       </div>
     );
   }
@@ -149,9 +149,9 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
             aria-label="닫기"
             className="drawer-close-circle-btn"
             style={{ 
-              background: '#f1f5f9', 
+              background: '#F3EEFA', 
               border: 'none', 
-              color: '#334155', 
+              color: '#4A4560', 
               cursor: 'pointer', 
               width: '36px', 
               height: '36px', 
@@ -164,12 +164,11 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
               display: 'flex', 
               alignItems: 'center', 
               justifyContent: 'center', 
-              boxShadow: '0 2px 6px rgba(0,0,0,0.06)',
-              transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+              transition: 'background-color 0.2s ease',
               flexShrink: 0
             }}
-            onMouseOver={(e) => { e.currentTarget.style.backgroundColor = '#e2e8f0'; e.currentTarget.style.transform = 'scale(1.08)'; }}
-            onMouseOut={(e) => { e.currentTarget.style.backgroundColor = '#f1f5f9'; e.currentTarget.style.transform = 'none'; }}
+            onMouseOver={(e) => { e.currentTarget.style.backgroundColor = '#EEE8F7'; }}
+            onMouseOut={(e) => { e.currentTarget.style.backgroundColor = '#F3EEFA'; }}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475569" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -182,7 +181,7 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
         <div style={{ 
           width: '100%', 
           height: '240px', 
-          backgroundColor: '#f1f5f9', 
+          backgroundColor: '#F3EEFA', 
           borderRadius: '24px', 
           overflow: 'hidden', 
           position: 'relative',
@@ -192,7 +191,7 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
           <LazyImage 
             spot={d.image ? d : spot} 
             categoryHint={categoryHint}
-            fallback={<div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8', fontSize: '14px', fontWeight: 'bold' }}>🖼️ 대표 이미지 준비중</div>} 
+            fallback={<div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6A6480', fontSize: '14px', fontWeight: 'bold' }}>🖼️ 대표 이미지 준비중</div>} 
           />
           
           {/* 플로팅 글래스 출입 판정 뱃지 */}
@@ -203,7 +202,7 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
             backdropFilter: 'blur(10px)', 
             WebkitBackdropFilter: 'blur(10px)',
             backgroundColor: isMatchPossible ? 'rgba(220, 252, 231, 0.92)' : isMatchConditional ? 'rgba(254, 249, 195, 0.92)' : 'rgba(241, 245, 249, 0.92)',
-            color: isMatchPossible ? '#15803d' : isMatchConditional ? '#a16207' : '#334155',
+            color: isMatchPossible ? '#15803d' : isMatchConditional ? '#a16207' : '#4A4560',
             border: isMatchPossible ? '1px solid rgba(187, 247, 208, 0.8)' : isMatchConditional ? '1px solid rgba(253, 230, 138, 0.8)' : '1px solid rgba(226, 232, 240, 0.8)',
             padding: '6px 14px',
             borderRadius: '50px',
@@ -221,10 +220,10 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
 
         {/* 타이틀 및 주소 */}
         <div>
-          <h3 style={{ margin: '0 0 6px 0', fontSize: '24px', fontWeight: '800', color: '#1e293b', lineHeight: '1.3', letterSpacing: '-0.3px', wordBreak: 'keep-all' }}>
+          <h3 style={{ margin: '0 0 6px 0', fontSize: '24px', fontWeight: '800', color: '#2B2540', lineHeight: '1.3', letterSpacing: '-0.3px', wordBreak: 'keep-all' }}>
             {spotName}
           </h3>
-          <p style={{ margin: 0, fontSize: '13px', color: '#64748b', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <p style={{ margin: 0, fontSize: '13px', color: '#6A6480', display: 'flex', alignItems: 'center', gap: '4px' }}>
             <span>📍</span>
             <span>{spotAddress}</span>
           </p>
@@ -233,14 +232,14 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
         {/* AI 맞춤 판정 결과 카드 */}
         <div style={{ 
           padding: '20px', 
-          backgroundColor: isMatchPossible ? '#f0fdf4' : isMatchConditional ? '#fffbeb' : '#f8fafc', 
+          backgroundColor: isMatchPossible ? '#f0fdf4' : isMatchConditional ? '#fffbeb' : '#FCFAFF', 
           borderRadius: '24px', 
-          border: isMatchPossible ? '1.5px solid #bbf7d0' : isMatchConditional ? '1.5px solid #fde68a' : '1.5px solid #e2e8f0',
+          border: isMatchPossible ? '1.5px solid #bbf7d0' : isMatchConditional ? '1.5px solid #fde68a' : '1.5px solid #EEE8F7',
           boxShadow: '0 6px 20px rgba(0,0,0,0.03)'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
             <span style={{ fontSize: '16px' }}>🐾</span>
-            <span style={{ fontWeight: '800', fontSize: '14px', color: '#1e293b' }}>
+            <span style={{ fontWeight: '800', fontSize: '14px', color: '#2B2540' }}>
               내 반려동물 맞춤 판정 사유
             </span>
           </div>
@@ -250,7 +249,7 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
               {spot.matchReason}
             </p>
           ) : (
-            <p style={{ margin: 0, fontSize: '13px', color: '#64748b', lineHeight: '1.6' }}>
+            <p style={{ margin: 0, fontSize: '13px', color: '#6A6480', lineHeight: '1.6' }}>
               현장 방문 시 시설의 동반 수칙을 준수해주세요.
             </p>
           )}
@@ -263,16 +262,15 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
                 padding: '12px 16px', 
                 backgroundColor: '#ffffff', 
                 borderRadius: '16px', 
-                border: '1px solid #bae6fd', 
+                border: '1.5px solid #EEE8F7', 
                 cursor: 'pointer',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.03)',
-                transition: 'transform 0.2s'
+                transition: 'box-shadow 0.2s'
               }}
-              onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-1px)'}
-              onMouseOut={(e) => e.currentTarget.style.transform = 'none'}
+              onMouseOver={(e) => e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'}
+              onMouseOut={(e) => e.currentTarget.style.boxShadow = 'none'}
             >
-              <p style={{ margin: 0, fontSize: '12px', color: '#0369a1', lineHeight: '1.5', fontWeight: 'bold' }}>
-                💡 펫 프로필을 등록하면 아이 맞춤 출입 조건을 AI가 실시간으로 분석해드립니다! 🚀
+              <p style={{ margin: 0, fontSize: '12px', color: '#3F3480', lineHeight: '1.5', fontWeight: '700' }}>
+                펫 프로필을 등록하면 아이 맞춤 출입 조건을 AI가 실시간으로 분석해드립니다.
               </p>
             </div>
           )}
@@ -283,44 +281,44 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
           backgroundColor: '#ffffff', 
           borderRadius: '24px', 
           padding: '20px', 
-          border: '1px solid #e2e8f0', 
+          border: '1px solid #EEE8F7', 
           boxShadow: '0 6px 20px rgba(0,0,0,0.03)',
           display: 'flex',
           flexDirection: 'column',
           gap: '12px'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', flexShrink: 0 }}>
+            <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#F3EEFA', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', flexShrink: 0 }}>
               📞
             </div>
             <div style={{ flex: 1 }}>
-              <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 'bold' }}>전화번호</span>
-              <span style={{ fontSize: '13px', color: '#1e293b', fontWeight: '600' }}>{d.phone || spot.tel || '정보 미제공'}</span>
+              <span style={{ fontSize: '11px', color: '#6A6480', display: 'block', fontWeight: 'bold' }}>전화번호</span>
+              <span style={{ fontSize: '13px', color: '#2B2540', fontWeight: '600' }}>{d.phone || spot.tel || '정보 미제공'}</span>
             </div>
           </div>
 
-          <div style={{ height: '1px', backgroundColor: '#f1f5f9' }}></div>
+          <div style={{ height: '1px', backgroundColor: '#F3EEFA' }}></div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', flexShrink: 0 }}>
+            <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#F3EEFA', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', flexShrink: 0 }}>
               ⏰
             </div>
             <div style={{ flex: 1 }}>
-              <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 'bold' }}>운영시간</span>
-              <span style={{ fontSize: '13px', color: '#1e293b', fontWeight: '600' }}>{d.hours || '현장 또는 전화 문의'}</span>
+              <span style={{ fontSize: '11px', color: '#6A6480', display: 'block', fontWeight: 'bold' }}>운영시간</span>
+              <span style={{ fontSize: '13px', color: '#2B2540', fontWeight: '600' }}>{d.hours || '현장 또는 전화 문의'}</span>
             </div>
           </div>
 
           {cond.parkingAvailable && (
             <>
-              <div style={{ height: '1px', backgroundColor: '#f1f5f9' }}></div>
+              <div style={{ height: '1px', backgroundColor: '#F3EEFA' }}></div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', flexShrink: 0 }}>
+                <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#F3EEFA', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', flexShrink: 0 }}>
                   🚗
                 </div>
                 <div style={{ flex: 1 }}>
-                  <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 'bold' }}>주차 정보</span>
-                  <span style={{ fontSize: '13px', color: '#1e293b', fontWeight: '600' }}>{cond.parkingAvailable}</span>
+                  <span style={{ fontSize: '11px', color: '#6A6480', display: 'block', fontWeight: 'bold' }}>주차 정보</span>
+                  <span style={{ fontSize: '13px', color: '#2B2540', fontWeight: '600' }}>{cond.parkingAvailable}</span>
                 </div>
               </div>
             </>
@@ -333,10 +331,10 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
             backgroundColor: '#ffffff', 
             borderRadius: '24px', 
             padding: '20px', 
-            border: '1px solid #e2e8f0', 
+            border: '1px solid #EEE8F7', 
             boxShadow: '0 6px 20px rgba(0,0,0,0.03)'
           }}>
-            <h4 style={{ margin: '0 0 12px 0', color: '#1e293b', fontSize: '14px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <h4 style={{ margin: '0 0 12px 0', color: '#2B2540', fontSize: '14px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <span>🐶</span>
               <span>상세 동반 규정 및 안내</span>
             </h4>
@@ -353,11 +351,11 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
           backgroundColor: '#ffffff', 
           borderRadius: '24px', 
           padding: '20px', 
-          border: '1px solid #e2e8f0', 
+          border: '1px solid #EEE8F7', 
           boxShadow: '0 6px 20px rgba(0,0,0,0.03)' 
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-            <h4 style={{ margin: 0, color: '#1e293b', fontSize: '14px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <h4 style={{ margin: 0, color: '#2B2540', fontSize: '14px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <span>📍</span>
               <span>위치 & 길찾기</span>
             </h4>
@@ -399,7 +397,7 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
 
           <div 
             ref={mapRef} 
-            style={{ width: '100%', height: '180px', borderRadius: '16px', border: '1px solid #e2e8f0', backgroundColor: '#f8fafc', overflow: 'hidden' }}
+            style={{ width: '100%', height: '180px', borderRadius: '16px', border: '1px solid #EEE8F7', backgroundColor: '#FCFAFF', overflow: 'hidden' }}
           />
         </div>
       </div>
@@ -427,7 +425,7 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
             backgroundColor: '#ffffff',
             border: '1.5px solid rgba(95, 80, 169, 0.25)',
             color: '#5F50A9',
-            boxShadow: '0 6px 18px rgba(95, 80, 169, 0.22), 0 2px 6px rgba(0, 0, 0, 0.04)',
+            boxShadow: 'none',
             cursor: 'pointer',
             display: 'flex',
             flexDirection: 'column',
@@ -435,21 +433,19 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
             justifyContent: 'center',
             zIndex: 30,
             outline: 'none',
-            transition: 'transform 0.18s ease, box-shadow 0.18s ease'
+            transition: 'box-shadow 0.2s ease'
           }}
           onMouseOver={(e) => {
-            e.currentTarget.style.transform = 'translateY(-2px) scale(1.05)';
-            e.currentTarget.style.boxShadow = '0 8px 22px rgba(95, 80, 169, 0.32)';
+            e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)';
           }}
           onMouseOut={(e) => {
-            e.currentTarget.style.transform = 'none';
-            e.currentTarget.style.boxShadow = '0 6px 18px rgba(95, 80, 169, 0.22)';
+            e.currentTarget.style.boxShadow = 'none';
           }}
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5F50A9" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="18 15 12 9 6 15"></polyline>
           </svg>
-          <span style={{ fontSize: '9px', fontWeight: '900', letterSpacing: '-0.3px', marginTop: '1px', color: '#5F50A9', lineHeight: 1 }}>
+          <span style={{ fontSize: '9px', fontWeight: '800', letterSpacing: '-0.3px', marginTop: '1px', color: '#5F50A9', lineHeight: 1 }}>
             TOP
           </span>
         </button>
@@ -461,8 +457,8 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
         style={{ 
           padding: '14px 24px 20px 24px', 
           backgroundColor: '#ffffff', 
-          borderTop: '1px solid #f1f5f9', 
-          boxShadow: '0 -8px 24px rgba(0,0,0,0.06)',
+          borderTop: '1px solid #F3EEFA', 
+          
           zIndex: 20,
           flexShrink: 0
         }}
@@ -480,19 +476,18 @@ function DrawerContent({ spot, onClose, navigate, user, myPets, selectedPetIds =
             backgroundColor: '#5F50A9', 
             color: 'white', 
             border: 'none', 
-            borderRadius: '50px', 
+            borderRadius: '14px', 
             cursor: 'pointer', 
             fontWeight: '800', 
             fontSize: '15px', 
-            boxShadow: '0 8px 24px rgba(95, 80, 169, 0.35)', 
-            transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+            transition: 'box-shadow 0.2s ease',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             gap: '8px'
           }}
-          onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 28px rgba(95, 80, 169, 0.45)'; }}
-          onMouseOut={(e) => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(95, 80, 169, 0.35)'; }}
+          onMouseOver={(e) => { e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'; }}
+          onMouseOut={(e) => { e.currentTarget.style.boxShadow = 'none'; }}
         >
           <span>장소 상세정보 보기</span>
           <span>→</span>
@@ -964,7 +959,7 @@ function SearchMapView({
           borderRadius: '24px',
           overflow: 'hidden',
           boxShadow: '0 10px 30px rgba(0,0,0,0.06)',
-          border: '1px solid #e2e8f0',
+          border: '1px solid #EEE8F7',
           position: 'relative'
         }}
       >
@@ -982,18 +977,18 @@ function SearchMapView({
           minWidth: '260px',
           height: '100%',
           overflowY: 'auto',
-          borderRight: '1px solid #f1f5f9',
+          borderRight: '1px solid #F3EEFA',
           backgroundColor: '#fafbfc',
           display: 'flex',
           flexDirection: 'column',
           boxSizing: 'border-box'
         }}
       >
-        <div style={{ padding: '14px 16px', backgroundColor: '#ffffff', borderBottom: '1px solid #f1f5f9', position: 'sticky', top: 0, zIndex: 5 }}>
-          <span style={{ fontSize: '13px', fontWeight: '800', color: '#1e293b', display: 'block', marginBottom: '4px' }}>
+        <div style={{ padding: '14px 16px', backgroundColor: '#ffffff', borderBottom: '1px solid #F3EEFA', position: 'sticky', top: 0, zIndex: 5 }}>
+          <span style={{ fontSize: '13px', fontWeight: '800', color: '#2B2540', display: 'block', marginBottom: '4px' }}>
             📍 지도 표시 장소 ({spots.length}개)
           </span>
-          <p style={{ margin: 0, fontSize: '11px', color: '#64748b', lineHeight: '1.5' }}>
+          <p style={{ margin: 0, fontSize: '11px', color: '#6A6480', lineHeight: '1.5' }}>
             장소 클릭 시 해당 위치로 이동하며,<br />
             목록을 아래로 스크롤하면 장소가 더 추가됩니다.
           </p>
@@ -1013,7 +1008,7 @@ function SearchMapView({
                   onClick={() => handleSpotSelection(spot)}
                   style={{
                     backgroundColor: isSelected ? '#F3EEFA' : '#ffffff',
-                    border: isSelected ? '1.5px solid #5F50A9' : '1px solid #f1f5f9',
+                    border: isSelected ? '1.5px solid #5F50A9' : '1px solid #F3EEFA',
                     borderRadius: '16px',
                     padding: '10px 12px',
                     cursor: 'pointer',
@@ -1023,10 +1018,10 @@ function SearchMapView({
                     boxShadow: isSelected ? '0 4px 14px rgba(95, 80, 169, 0.15)' : '0 2px 6px rgba(0,0,0,0.02)',
                     transition: 'all 0.15s ease'
                   }}
-                  onMouseOver={(e) => { if (!isSelected) e.currentTarget.style.backgroundColor = '#f8fafc'; }}
+                  onMouseOver={(e) => { if (!isSelected) e.currentTarget.style.backgroundColor = '#FCFAFF'; }}
                   onMouseOut={(e) => { if (!isSelected) e.currentTarget.style.backgroundColor = '#ffffff'; }}
                 >
-                  <div style={{ width: '48px', height: '48px', borderRadius: '10px', backgroundColor: '#f1f5f9', overflow: 'hidden', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '48px', height: '48px', borderRadius: '10px', backgroundColor: '#F3EEFA', overflow: 'hidden', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     {spotImg ? (
                       <img src={spotImg} alt={spot.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     ) : (
@@ -1035,7 +1030,7 @@ function SearchMapView({
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2px' }}>
-                      <strong style={{ fontSize: '13px', color: '#1e293b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <strong style={{ fontSize: '13px', color: '#2B2540', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {spot.name}
                       </strong>
                       <span style={{
@@ -1043,14 +1038,14 @@ function SearchMapView({
                         padding: '1px 5px',
                         borderRadius: '4px',
                         fontWeight: 'bold',
-                        backgroundColor: isPossible ? '#dcfce7' : isConditional ? '#fef9c3' : '#f1f5f9',
-                        color: isPossible ? '#15803d' : isConditional ? '#a16207' : '#64748b',
+                        backgroundColor: isPossible ? '#dcfce7' : isConditional ? '#fef9c3' : '#F3EEFA',
+                        color: isPossible ? '#15803d' : isConditional ? '#a16207' : '#6A6480',
                         flexShrink: 0
                       }}>
                         {spot.matchStatus}
                       </span>
                     </div>
-                    <p style={{ margin: 0, fontSize: '11px', color: '#64748b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <p style={{ margin: 0, fontSize: '11px', color: '#6A6480', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       📍 {spot.address}
                     </p>
                   </div>
@@ -1058,13 +1053,13 @@ function SearchMapView({
               );
             })
           ) : (
-            <div style={{ textAlign: 'center', padding: '40px 10px', color: '#94a3b8', fontSize: '12px' }}>
+            <div style={{ textAlign: 'center', padding: '40px 10px', color: '#6A6480', fontSize: '12px' }}>
               검색된 장소가 없습니다.
             </div>
           )}
 
           {spots.length > 0 && (
-            <div ref={mapObserverTarget} style={{ textAlign: 'center', padding: '14px 8px', color: '#94a3b8', fontSize: '11.5px', borderTop: '1px dashed #f1f5f9' }}>
+            <div ref={mapObserverTarget} style={{ textAlign: 'center', padding: '14px 8px', color: '#6A6480', fontSize: '11.5px', borderTop: '1px dashed #F3EEFA' }}>
               {isFetchingMore ? (
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', color: '#5F50A9', fontWeight: 'bold' }}>
                   <span>⏳</span>
@@ -1127,8 +1122,8 @@ function SearchMapView({
                   fontWeight: 'bold',
                   padding: '2px 7px',
                   borderRadius: '6px',
-                  backgroundColor: activeSpot.matchStatus === '가능' ? '#dcfce7' : activeSpot.matchStatus === '조건부 가능' || activeSpot.matchStatus === '조건부' ? '#fef9c3' : '#f1f5f9',
-                  color: activeSpot.matchStatus === '가능' ? '#15803d' : activeSpot.matchStatus === '조건부 가능' || activeSpot.matchStatus === '조건부' ? '#a16207' : '#64748b'
+                  backgroundColor: activeSpot.matchStatus === '가능' ? '#dcfce7' : activeSpot.matchStatus === '조건부 가능' || activeSpot.matchStatus === '조건부' ? '#fef9c3' : '#F3EEFA',
+                  color: activeSpot.matchStatus === '가능' ? '#15803d' : activeSpot.matchStatus === '조건부 가능' || activeSpot.matchStatus === '조건부' ? '#a16207' : '#6A6480'
                 }}>
                   {activeSpot.matchStatus}
                 </span>
@@ -1136,7 +1131,7 @@ function SearchMapView({
 
               <button
                 onClick={() => setActiveSpot(null)}
-                style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', fontSize: '13px', padding: '2px' }}
+                style={{ background: 'none', border: 'none', color: '#6A6480', cursor: 'pointer', fontSize: '13px', padding: '2px' }}
                 title="닫기"
               >
                 ✕
@@ -1152,10 +1147,10 @@ function SearchMapView({
                 />
               )}
               <div style={{ flex: 1, minWidth: 0 }}>
-                <h4 style={{ margin: '0 0 4px 0', fontSize: '15px', fontWeight: '800', color: '#1e293b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <h4 style={{ margin: '0 0 4px 0', fontSize: '15px', fontWeight: '800', color: '#2B2540', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {activeSpot.name}
                 </h4>
-                <p style={{ margin: 0, fontSize: '11.5px', color: '#64748b', lineHeight: '1.4', overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+                <p style={{ margin: 0, fontSize: '11.5px', color: '#6A6480', lineHeight: '1.4', overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
                   📍 {activeSpot.address}
                 </p>
               </div>
@@ -1178,15 +1173,14 @@ function SearchMapView({
                   fontSize: '13px',
                   fontWeight: 'bold',
                   cursor: 'pointer',
-                  boxShadow: '0 4px 12px rgba(95, 80, 169, 0.25)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '6px',
-                  transition: 'all 0.2s ease'
+                  transition: 'box-shadow 0.2s ease'
                 }}
-                onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-1px)'}
-                onMouseOut={(e) => e.currentTarget.style.transform = 'none'}
+                onMouseOver={(e) => e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'}
+                onMouseOut={(e) => e.currentTarget.style.boxShadow = 'none'}
               >
                 <span>장소 상세정보 보기</span>
                 <span>→</span>
@@ -1202,7 +1196,7 @@ function SearchMapView({
       padding: '12px 20px',
       backgroundColor: '#ffffff',
       borderRadius: '18px',
-      border: '1px solid #e2e8f0',
+      border: '1px solid #EEE8F7',
       boxShadow: '0 4px 14px rgba(0,0,0,0.03)',
       display: 'flex',
       alignItems: 'center',
@@ -1211,8 +1205,8 @@ function SearchMapView({
       gap: '12px'
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <span style={{ fontSize: '13px', fontWeight: '800', color: '#1e293b' }}>📍 핀 색상 가이드</span>
-        <span style={{ fontSize: '11px', color: '#94a3b8' }}>| 판정 결과 및 상태별 마커 안내</span>
+        <span style={{ fontSize: '13px', fontWeight: '800', color: '#2B2540' }}>📍 핀 색상 가이드</span>
+        <span style={{ fontSize: '11px', color: '#6A6480' }}>| 판정 결과 및 상태별 마커 안내</span>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
@@ -1227,7 +1221,7 @@ function SearchMapView({
             boxShadow: '0 0 0 1.5px #16A34A',
             display: 'inline-block'
           }} />
-          <span style={{ fontSize: '12px', fontWeight: '700', color: '#334155' }}>동반 가능</span>
+          <span style={{ fontSize: '12px', fontWeight: '700', color: '#4A4560' }}>동반 가능</span>
         </div>
 
         {/* 🟡 조건부 가능 */}
@@ -1241,7 +1235,7 @@ function SearchMapView({
             boxShadow: '0 0 0 1.5px #EAB308',
             display: 'inline-block'
           }} />
-          <span style={{ fontSize: '12px', fontWeight: '700', color: '#334155' }}>조건부 가능</span>
+          <span style={{ fontSize: '12px', fontWeight: '700', color: '#4A4560' }}>조건부 가능</span>
         </div>
 
         {/* 🔴 방문 불가 */}
@@ -1255,7 +1249,7 @@ function SearchMapView({
             boxShadow: '0 0 0 1.5px #DC2626',
             display: 'inline-block'
           }} />
-          <span style={{ fontSize: '12px', fontWeight: '700', color: '#334155' }}>방문 불가</span>
+          <span style={{ fontSize: '12px', fontWeight: '700', color: '#4A4560' }}>방문 불가</span>
         </div>
 
         {/* 🟣 기본 / 동반 확인 필요 */}
@@ -1269,7 +1263,7 @@ function SearchMapView({
             boxShadow: '0 0 0 1.5px #5F50A9',
             display: 'inline-block'
           }} />
-          <span style={{ fontSize: '12px', fontWeight: '700', color: '#334155' }}>동반 확인 필요</span>
+          <span style={{ fontSize: '12px', fontWeight: '700', color: '#4A4560' }}>동반 확인 필요</span>
         </div>
 
         {/* 🔵 내 현재 위치 */}
@@ -1283,7 +1277,7 @@ function SearchMapView({
             boxShadow: '0 0 0 1.5px #3B82F6',
             display: 'inline-block'
           }} />
-          <span style={{ fontSize: '12px', fontWeight: '700', color: '#334155' }}>내 현재 위치</span>
+          <span style={{ fontSize: '12px', fontWeight: '700', color: '#4A4560' }}>내 현재 위치</span>
         </div>
       </div>
     </div>
@@ -1890,14 +1884,6 @@ function SearchPage() {
 
   return (
     <>
-      <div style={{
-        position: 'fixed',
-        top: 0, left: 0, right: 0, bottom: 0,
-        background: 'linear-gradient(135deg, #C9B6D7 0%, #F6CADD 35%, #C5E0FB 70%, #AED2F9 100%)',
-        zIndex: 0,
-        opacity: 0.35,
-        pointerEvents: 'none'
-      }} />
       <div className="pawpass-search-container" style={{ padding: '36px 20px 60px 20px', minHeight: 'calc(100vh - 120px)', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
       {/* 반응형 스타일 처리 (3-4 상세 패널 모바일 바텀시트 화) */}
       <style>{`
@@ -1915,7 +1901,7 @@ function SearchPage() {
             width: 100%;
             margin: 0;
             border-radius: 20px 20px 0 0 !important;
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.15) !important;
+            box-shadow: 0 -4px 20px rgba(95,80,169,0.14) !important;
             z-index: 1000;
             max-height: 40vh;
             overflow-y: auto;
@@ -1939,30 +1925,22 @@ function SearchPage() {
         className="search-header-banner"
         style={{ 
           textAlign: 'center', 
-          padding: '34px 20px 28px 20px', 
-          background: 'linear-gradient(135deg, rgba(201, 182, 215, 0.45) 0%, rgba(246, 202, 221, 0.35) 35%, rgba(197, 224, 251, 0.45) 70%, rgba(174, 210, 249, 0.4) 100%)',
-          borderRadius: '28px',
-          boxShadow: '0 12px 35px rgba(201, 182, 215, 0.22)',
+          padding: '28px 20px 24px 20px', 
           marginBottom: '24px',
           position: 'relative',
           zIndex: activeDropdown ? 200 : 50,
-          backdropFilter: 'blur(12px)',
-          border: '1px solid rgba(255, 255, 255, 0.7)',
           boxSizing: 'border-box'
         }}
       >
-        <span style={{ fontSize: '12px', fontWeight: '800', letterSpacing: '1.5px', color: '#5F50A9', textTransform: 'uppercase', display: 'inline-block', marginBottom: '10px', backgroundColor: 'rgba(255, 255, 255, 0.85)', padding: '5px 16px', borderRadius: '50px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-          Explore Destinations
-        </span>
         <h1 
           className="search-header-title"
-          style={{ fontSize: '32px', fontWeight: '800', color: '#1e293b', margin: '0 0 8px 0', letterSpacing: '-0.5px', wordBreak: 'keep-all', lineHeight: '1.3' }}
+          style={{ fontSize: '32px', fontWeight: '800', color: '#2B2540', margin: '0 0 8px 0', letterSpacing: '-1px', wordBreak: 'keep-all', lineHeight: '1.3' }}
         >
           우리 아이 맞춤 관광지 탐색
         </h1>
         <p 
           className="search-header-desc"
-          style={{ fontSize: '15px', color: '#64748b', margin: '0 0 28px 0', wordBreak: 'keep-all', lineHeight: '1.55' }}
+          style={{ fontSize: '15px', color: '#5A5470', margin: '0 0 28px 0', wordBreak: 'keep-all', lineHeight: '1.55' }}
         >
           아이와 딱 맞는 관광지를 찾아보세요
         </p>
@@ -1976,16 +1954,16 @@ function SearchPage() {
           className="modern-search-pill"
           style={{ 
             backgroundColor: '#ffffff', 
-            borderRadius: '50px', 
+            borderRadius: '20px', 
             padding: '6px 8px 6px 20px', 
             display: 'flex', 
             alignItems: 'center', 
-            boxShadow: '0 20px 40px -10px rgba(95, 80, 169, 0.16), 0 4px 12px rgba(0, 0, 0, 0.05)', 
+            boxShadow: 'none', 
             width: '100%', 
             maxWidth: '960px', 
             margin: '0 auto',
-            color: '#333',
-            border: '1px solid rgba(226, 232, 240, 0.9)',
+            color: '#2B2540',
+            border: '1.5px solid #E3DAF1',
             boxSizing: 'border-box',
             position: 'relative',
             zIndex: activeDropdown ? 300 : 60
@@ -2000,19 +1978,20 @@ function SearchPage() {
               text-align: left;
             }
             .search-segment-btn:hover {
-              background-color: #f8fafc;
+              background-color: #F3EEFA;
             }
             .search-dropdown-option {
               padding: 7px 4px;
               font-size: 12.5px;
-              border-radius: 8px;
+              border-radius: 999px;
+              border: 1.5px solid #E3DAF1;
               cursor: pointer;
               text-align: center;
               transition: all 0.15s ease;
               user-select: none;
-              background-color: transparent;
-              color: #334155;
-              font-weight: 600;
+              background-color: #fff;
+              color: #4A4560;
+              font-weight: 700;
               display: flex;
               align-items: center;
               justify-content: center;
@@ -2027,24 +2006,25 @@ function SearchPage() {
             .search-dropdown-option.selected {
               background-color: #5F50A9 !important;
               color: #ffffff !important;
-              font-weight: bold !important;
+              font-weight: 700 !important;
             }
             .search-dropdown-option.selected:hover {
-              background-color: #4f4291 !important;
+              background-color: #4A3E8E !important;
               color: #ffffff !important;
             }
             .search-dropdown-all-btn {
               grid-column: 1 / -1;
               padding: 7px 8px;
               font-size: 12.5px;
-              border-radius: 8px;
+              border-radius: 999px;
+              border: 1.5px solid #E3DAF1;
               cursor: pointer;
               text-align: center;
               transition: all 0.15s ease;
               user-select: none;
-              background-color: #f8fafc;
-              color: #334155;
-              font-weight: 600;
+              background-color: #fff;
+              color: #4A4560;
+              font-weight: 700;
               display: flex;
               align-items: center;
               justify-content: center;
@@ -2059,10 +2039,10 @@ function SearchPage() {
             .search-dropdown-all-btn.selected {
               background-color: #5F50A9 !important;
               color: #ffffff !important;
-              font-weight: bold !important;
+              font-weight: 700 !important;
             }
             .search-dropdown-all-btn.selected:hover {
-              background-color: #4f4291 !important;
+              background-color: #4A3E8E !important;
               color: #ffffff !important;
             }
           `}</style>
@@ -2072,7 +2052,7 @@ function SearchPage() {
             className="search-segment-btn"
             style={{ flex: 1.4, display: 'flex', flexDirection: 'column', justifyContent: 'center', textAlign: 'left', padding: '6px 12px' }}
           >
-            <span style={{ fontSize: '11px', fontWeight: '800', color: '#64748b', letterSpacing: '0.4px', textTransform: 'uppercase', marginBottom: '2px' }}>
+            <span style={{ fontSize: '11px', fontWeight: '800', color: '#6A6480', letterSpacing: '0.4px', textTransform: 'uppercase', marginBottom: '2px' }}>
               여행지
             </span>
               <input 
@@ -2086,11 +2066,11 @@ function SearchPage() {
                   } 
                 }} 
                 placeholder={randomPlaceholder} 
-                style={{ fontSize: '14px', fontWeight: '600', border: 'none', background: 'transparent', width: '100%', padding: '2px 0', color: '#1e293b', outline: 'none', boxSizing: 'border-box' }} 
+                style={{ fontSize: '14px', fontWeight: '600', border: 'none', background: 'transparent', width: '100%', padding: '2px 0', color: '#2B2540', outline: 'none', boxSizing: 'border-box' }} 
               />
           </div>
 
-          <div style={{ width: '1px', height: '32px', backgroundColor: '#e2e8f0', margin: '0 4px' }}></div>
+          <div style={{ width: '1px', height: '32px', backgroundColor: '#EEE8F7', margin: '0 4px' }}></div>
 
           {/* 2. 지역 */}
           <div 
@@ -2098,20 +2078,20 @@ function SearchPage() {
             style={{ flex: 1, position: 'relative', zIndex: activeDropdown === 'region' ? 100 : 1 }} 
             onClick={() => setActiveDropdown(activeDropdown === 'region' ? null : 'region')}
           >
-            <span style={{ fontSize: '11px', fontWeight: '800', color: '#64748b', letterSpacing: '0.4px', textTransform: 'uppercase', marginBottom: '2px', display: 'block' }}>
+            <span style={{ fontSize: '11px', fontWeight: '800', color: '#6A6480', letterSpacing: '0.4px', textTransform: 'uppercase', marginBottom: '2px', display: 'block' }}>
               지역
             </span>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
-              <span style={{ fontSize: '14px', fontWeight: '600', color: selectedRegionCode ? '#1e293b' : '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <span style={{ fontSize: '14px', fontWeight: '600', color: selectedRegionCode ? '#2B2540' : '#6A6480', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {selectedRegionName || '전체 지역'}
               </span>
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#6A6480" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M6 9l6 6 6-6"/>
               </svg>
             </div>
             
             {activeDropdown === 'region' && (
-              <div style={{ position: 'absolute', top: '56px', left: 0, width: '280px', background: '#fff', border: '1px solid #e2e8f0', borderRadius: '20px', boxShadow: '0 16px 36px rgba(0,0,0,0.12)', zIndex: 1000, padding: '12px', boxSizing: 'border-box' }}>
+              <div style={{ position: 'absolute', top: '56px', left: 0, width: '280px', background: '#fff', border: '1.5px solid #EEE8F7', borderRadius: '20px', boxShadow: '0 6px 20px rgba(95,80,169,.14)', zIndex: 1000, padding: '12px', boxSizing: 'border-box' }}>
                 {/* 📍 현재 내 위치 GPS 버튼 */}
                 <button
                   type="button"
@@ -2136,18 +2116,16 @@ function SearchPage() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '6px',
-                    boxShadow: '0 2px 8px rgba(95, 80, 169, 0.1)',
-                    transition: 'all 0.2s ease',
+                    transition: 'background-color 0.2s ease',
                     opacity: isLocating ? 0.7 : 1
                   }}
-                  onMouseOver={(e) => { if (!isLocating) { e.currentTarget.style.backgroundColor = '#EAE1F7'; e.currentTarget.style.transform = 'translateY(-1px)'; } }}
-                  onMouseOut={(e) => { if (!isLocating) { e.currentTarget.style.backgroundColor = '#F3EEFA'; e.currentTarget.style.transform = 'none'; } }}
+                  onMouseOver={(e) => { if (!isLocating) { e.currentTarget.style.backgroundColor = '#EAE1F7'; } }}
+                  onMouseOut={(e) => { if (!isLocating) { e.currentTarget.style.backgroundColor = '#F3EEFA'; } }}
                 >
-                  <span style={{ fontSize: '15px' }}>📍</span>
                   <span>{isLocating ? '현재 위치 확인 중...' : '현재 내 위치로 검색'}</span>
                 </button>
 
-                <div style={{ height: '1px', backgroundColor: '#f1f5f9', marginBottom: '10px' }} />
+                <div style={{ height: '1px', backgroundColor: '#F3EEFA', marginBottom: '10px' }} />
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '4px' }}>
                   {REGION_OPTIONS.map(r => {
@@ -2170,7 +2148,7 @@ function SearchPage() {
             )}
           </div>
 
-          <div style={{ width: '1px', height: '32px', backgroundColor: '#e2e8f0', margin: '0 4px' }}></div>
+          <div style={{ width: '1px', height: '32px', backgroundColor: '#EEE8F7', margin: '0 4px' }}></div>
 
           {/* 3. 카테고리 */}
           <div 
@@ -2178,20 +2156,20 @@ function SearchPage() {
             style={{ flex: 1, position: 'relative', zIndex: activeDropdown === 'category' ? 100 : 1 }} 
             onClick={() => setActiveDropdown(activeDropdown === 'category' ? null : 'category')}
           >
-            <span style={{ fontSize: '11px', fontWeight: '800', color: '#64748b', letterSpacing: '0.4px', textTransform: 'uppercase', marginBottom: '2px', display: 'block' }}>
+            <span style={{ fontSize: '11px', fontWeight: '800', color: '#6A6480', letterSpacing: '0.4px', textTransform: 'uppercase', marginBottom: '2px', display: 'block' }}>
               테마
             </span>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
-              <span style={{ fontSize: '14px', fontWeight: '600', color: selectedCategory ? '#1e293b' : '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <span style={{ fontSize: '14px', fontWeight: '600', color: selectedCategory ? '#2B2540' : '#6A6480', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {selectedCategoryName || '모든 테마'}
               </span>
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#6A6480" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M6 9l6 6 6-6"/>
               </svg>
             </div>
             
             {activeDropdown === 'category' && (
-              <div style={{ position: 'absolute', top: '56px', left: 0, width: '220px', background: '#fff', border: '1px solid #e2e8f0', borderRadius: '16px', boxShadow: '0 12px 30px rgba(0,0,0,0.12)', zIndex: 1000, padding: '8px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px' }}>
+              <div style={{ position: 'absolute', top: '56px', left: 0, width: '220px', background: '#fff', border: '1.5px solid #EEE8F7', borderRadius: '20px', boxShadow: '0 6px 20px rgba(95,80,169,.14)', zIndex: 1000, padding: '8px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px' }}>
                 <div 
                   onClick={(e) => { 
                     e.stopPropagation(); 
@@ -2220,7 +2198,7 @@ function SearchPage() {
             )}
           </div>
 
-          <div style={{ width: '1px', height: '32px', backgroundColor: '#e2e8f0', margin: '0 4px' }}></div>
+          <div style={{ width: '1px', height: '32px', backgroundColor: '#EEE8F7', margin: '0 4px' }}></div>
 
           {/* 4. 반려동물 */}
           <div 
@@ -2228,27 +2206,27 @@ function SearchPage() {
             style={{ flex: 1.2, position: 'relative', zIndex: activeDropdown === 'pet' ? 100 : 1 }} 
             onClick={() => setActiveDropdown(activeDropdown === 'pet' ? null : 'pet')}
           >
-            <span style={{ fontSize: '11px', fontWeight: '800', color: '#64748b', letterSpacing: '0.4px', textTransform: 'uppercase', marginBottom: '2px', display: 'block' }}>
+            <span style={{ fontSize: '11px', fontWeight: '800', color: '#6A6480', letterSpacing: '0.4px', textTransform: 'uppercase', marginBottom: '2px', display: 'block' }}>
               반려동물
             </span>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
-              <span style={{ fontSize: '14px', fontWeight: '600', color: (selectedPetIds.length > 0 || petCounts.small > 0 || petCounts.medium > 0 || petCounts.large > 0) ? '#1e293b' : '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <span style={{ fontSize: '14px', fontWeight: '600', color: (selectedPetIds.length > 0 || petCounts.small > 0 || petCounts.medium > 0 || petCounts.large > 0) ? '#2B2540' : '#6A6480', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {getPetFilterLabel()}
               </span>
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#6A6480" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M6 9l6 6 6-6"/>
               </svg>
             </div>
             
             {activeDropdown === 'pet' && (
-              <div style={{ position: 'absolute', top: '56px', right: 0, width: '260px', background: '#fff', border: '1px solid #e2e8f0', borderRadius: '18px', boxShadow: '0 12px 30px rgba(0,0,0,0.12)', zIndex: 100, padding: '12px' }}>
-                <div onClick={(e) => { e.stopPropagation(); navigate('/profile'); }} style={{ padding: '8px 10px', cursor: 'pointer', borderRadius: '10px', color: '#fff', backgroundColor: '#5F50A9', fontWeight: 'bold', textAlign: 'center', marginBottom: '12px', fontSize: '12px', boxShadow: '0 3px 10px rgba(95, 80, 169, 0.2)' }}>
+              <div style={{ position: 'absolute', top: '56px', right: 0, width: '260px', background: '#fff', border: '1.5px solid #EEE8F7', borderRadius: '20px', boxShadow: '0 6px 20px rgba(95,80,169,.14)', zIndex: 100, padding: '12px' }}>
+                <div onClick={(e) => { e.stopPropagation(); navigate('/profile'); }} style={{ padding: '10px 10px', cursor: 'pointer', borderRadius: '12px', color: '#fff', backgroundColor: '#5F50A9', fontWeight: '700', textAlign: 'center', marginBottom: '12px', fontSize: '12px' }}>
                   + 내 반려동물 프로필 등록
                 </div>
 
                 {myPets.length > 0 && (
                   <div style={{ marginBottom: '12px' }}>
-                    <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#64748b', marginBottom: '6px' }}>등록된 우리 아이</div>
+                    <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#6A6480', marginBottom: '6px' }}>등록된 우리 아이</div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', maxHeight: '140px', overflowY: 'auto' }}>
                         {myPets.map((pet) => {
                           const petImg = pet.profile_image || pet.imageUrl || pet.image || pet.photo;
@@ -2257,14 +2235,14 @@ function SearchPage() {
                             <div 
                               key={pet.id} 
                               onClick={(e) => handlePetToggle(pet.id, e)}
-                              style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 10px', borderRadius: '8px', cursor: 'pointer', backgroundColor: isSelected ? 'rgba(95, 80, 169, 0.1)' : '#f8fafc', border: isSelected ? '1px solid #5F50A9' : '1px solid #e2e8f0' }}
+                              style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 10px', borderRadius: '8px', cursor: 'pointer', backgroundColor: isSelected ? 'rgba(95, 80, 169, 0.1)' : '#FCFAFF', border: isSelected ? '1px solid #5F50A9' : '1px solid #EEE8F7' }}
                             >
                               {petImg ? (
                                 <img 
                                   src={petImg} 
                                   alt={pet.name} 
                                   onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                                  style={{ width: '26px', height: '26px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: '1px solid #e2e8f0' }} 
+                                  style={{ width: '26px', height: '26px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: '1px solid #EEE8F7' }} 
                                 />
                               ) : (
                                 <div style={{ width: '26px', height: '26px', borderRadius: '50%', backgroundColor: '#F3EEFA', color: '#5F50A9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', flexShrink: 0 }}>
@@ -2274,7 +2252,7 @@ function SearchPage() {
                               <div style={{ flex: 1, minWidth: 0 }}>
                                 <p style={{ margin: 0, fontWeight: 'bold', fontSize: '12px', color: isSelected ? '#5F50A9' : '#333', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                   {pet.name}
-                                  {pet.breed && <span style={{ fontSize: '10.5px', color: '#64748b', fontWeight: 'normal', marginLeft: '4px' }}>({pet.breed})</span>}
+                                  {pet.breed && <span style={{ fontSize: '10.5px', color: '#6A6480', fontWeight: 'normal', marginLeft: '4px' }}>({pet.breed})</span>}
                                 </p>
                               </div>
                               <span style={{ color: '#5F50A9', fontWeight: 'bold', fontSize: '12px' }}>{isSelected ? '✓' : ''}</span>
@@ -2286,7 +2264,7 @@ function SearchPage() {
                 )}
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px', color: '#333' }}>
-                  <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#64748b' }}>다른 반려동물 친구</div>
+                  <div style={{ fontSize: '11px', fontWeight: 'bold', color: '#6A6480' }}>다른 반려동물 친구</div>
                   {[["소형 (10kg 미만)", 'small'], ["중형 (10~25kg)", 'medium'], ["대형 (25kg 이상)", 'large']].map(([title, key]) => (
                     <div key={key} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span>{title}</span>
@@ -2313,19 +2291,19 @@ function SearchPage() {
               backgroundColor: '#5F50A9', 
               color: 'white', 
               border: 'none', 
-              borderRadius: '50px', 
+              borderRadius: '14px', 
               cursor: 'pointer', 
               display: 'flex', 
               alignItems: 'center', 
               justifyContent: 'center',
               gap: '6px',
               marginLeft: '6px', 
-              boxShadow: '0 4px 14px rgba(95, 80, 169, 0.35)',
-              transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+              boxShadow: 'none',
+              transition: 'box-shadow 0.2s ease',
               flexShrink: 0
             }}
-            onMouseOver={(e) => { e.currentTarget.style.transform = 'scale(1.04)'; e.currentTarget.style.boxShadow = '0 6px 18px rgba(95, 80, 169, 0.45)'; }}
-            onMouseOut={(e) => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.boxShadow = '0 4px 14px rgba(95, 80, 169, 0.35)'; }}
+            onMouseOver={(e) => { e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'; }}
+            onMouseOut={(e) => { e.currentTarget.style.boxShadow = 'none'; }}
           >
             <span style={{ fontSize: '14px', fontWeight: '800', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
               관광지 찾기
@@ -2370,18 +2348,18 @@ function SearchPage() {
                 pointerEvents: 'auto',
                 width: '100%',
                 backgroundColor: '#ffffff',
-                borderRadius: '50px',
+                borderRadius: '16px',
                 padding: '6px 10px 6px 20px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                boxShadow: '0 12px 35px rgba(95, 80, 169, 0.22), 0 4px 12px rgba(0, 0, 0, 0.08)',
-                border: '1.5px solid rgba(201, 182, 215, 0.85)',
+                boxShadow: '0 6px 20px rgba(95,80,169,.14)',
+                border: '1.5px solid #E3DAF1',
                 boxSizing: 'border-box'
               }}
             >
               <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-                <span style={{ fontSize: '15px' }}>🔍</span>
+                <span style={{ display: 'inline-flex', color: '#5F50A9' }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
                 <input
                   type="text"
                   value={keyword}
@@ -2399,7 +2377,7 @@ function SearchPage() {
                     outline: 'none',
                     fontSize: '14px',
                     fontWeight: '700',
-                    color: '#1e293b',
+                    color: '#2B2540',
                     background: 'transparent',
                     minWidth: '100px'
                   }}
@@ -2430,11 +2408,10 @@ function SearchPage() {
                     backgroundColor: '#5F50A9',
                     color: '#ffffff',
                     border: 'none',
-                    borderRadius: '50px',
+                    borderRadius: '12px',
                     fontSize: '13px',
                     fontWeight: '800',
                     cursor: 'pointer',
-                    boxShadow: '0 2px 8px rgba(95, 80, 169, 0.3)',
                     whiteSpace: 'nowrap'
                   }}
                 >
@@ -2455,11 +2432,10 @@ function SearchPage() {
                 marginTop: '-1px',
                 padding: '3px 22px',
                 backgroundColor: '#ffffff',
-                color: '#64748b',
-                border: '1.5px solid rgba(201, 182, 215, 0.85)',
+                color: '#6A6480',
+                border: '1.5px solid #E3DAF1',
                 borderTop: 'none',
                 borderRadius: '0 0 14px 14px',
-                boxShadow: '0 4px 12px rgba(95, 80, 169, 0.12)',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -2472,12 +2448,10 @@ function SearchPage() {
               onMouseOver={(e) => { 
                 e.currentTarget.style.backgroundColor = '#F3EEFA'; 
                 e.currentTarget.style.color = '#5F50A9';
-                e.currentTarget.style.transform = 'translateY(1px)'; 
               }}
               onMouseOut={(e) => { 
                 e.currentTarget.style.backgroundColor = '#ffffff'; 
-                e.currentTarget.style.color = '#64748b';
-                e.currentTarget.style.transform = 'none'; 
+                e.currentTarget.style.color = '#6A6480';
               }}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
@@ -2507,13 +2481,12 @@ function SearchPage() {
               style={{
                 backgroundColor: '#ffffff',
                 color: '#5F50A9',
-                border: '1.5px solid rgba(201, 182, 215, 0.85)',
+                border: '1.5px solid #E3DAF1',
                 borderRadius: '0 0 16px 16px',
                 padding: '5px 18px',
                 fontSize: '12px',
                 fontWeight: '800',
                 cursor: 'pointer',
-                boxShadow: '0 6px 18px rgba(95, 80, 169, 0.18)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '6px',
@@ -2522,14 +2495,12 @@ function SearchPage() {
               }}
               onMouseOver={(e) => { 
                 e.currentTarget.style.backgroundColor = '#F3EEFA'; 
-                e.currentTarget.style.transform = 'translateY(2px)'; 
               }}
               onMouseOut={(e) => { 
                 e.currentTarget.style.backgroundColor = '#ffffff'; 
-                e.currentTarget.style.transform = 'none'; 
               }}
             >
-              <span>🔍 관광지 검색창 열기</span>
+              <span>관광지 검색창 열기</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
@@ -2568,21 +2539,21 @@ function SearchPage() {
               alignItems: 'center',
               gap: '6px',
               padding: '8px 14px',
-              borderRadius: '50px',
-              border: selectedMatchStatus ? '1.5px solid #5F50A9' : '1.5px solid #e2e8f0',
+              borderRadius: '999px',
+              border: selectedMatchStatus ? '1.5px solid #5F50A9' : '1.5px solid #E3DAF1',
               backgroundColor: selectedMatchStatus ? '#F3EEFA' : '#ffffff',
-              color: selectedMatchStatus ? '#5F50A9' : '#334155',
-              fontWeight: '800',
+              color: selectedMatchStatus ? '#3F3480' : '#4A4560',
+              fontWeight: '700',
               fontSize: '13px',
               cursor: 'pointer',
-              boxShadow: selectedMatchStatus ? '0 3px 12px rgba(95, 80, 169, 0.18)' : '0 2px 8px rgba(0, 0, 0, 0.03)',
+              boxShadow: 'none',
               transition: 'all 0.2s ease',
               whiteSpace: 'nowrap'
             }}
           >
             <span style={{ 
-              color: selectedMatchStatus === '가능' ? '#16a34a' : selectedMatchStatus === '조건부' ? '#d97706' : selectedMatchStatus === '불가' ? '#dc2626' : '#5F50A9',
-              fontWeight: '800',
+              color: selectedMatchStatus === '가능' ? '#17653F' : selectedMatchStatus === '조건부' ? '#7A4E00' : selectedMatchStatus === '불가' ? '#A32222' : '#4A4560',
+              fontWeight: '700',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '4px'
@@ -2590,7 +2561,7 @@ function SearchPage() {
               {selectedMatchStatus ? (
                 MATCH_STATUS_BUTTONS.find(b => b.value === selectedMatchStatus)?.label || selectedMatchStatus
               ) : (
-                '💡 방문 판정: 전체'
+                '방문 판정: 전체'
               )}
             </span>
             <svg 
@@ -2598,7 +2569,7 @@ function SearchPage() {
               height="12" 
               viewBox="0 0 24 24" 
               fill="none" 
-              stroke={selectedMatchStatus ? '#5F50A9' : '#64748b'} 
+              stroke={selectedMatchStatus ? '#5F50A9' : '#6A6480'} 
               strokeWidth="2.5" 
               strokeLinecap="round" 
               strokeLinejoin="round" 
@@ -2623,8 +2594,8 @@ function SearchPage() {
                 backgroundColor: '#ffffff',
                 borderRadius: '16px',
                 padding: '6px',
-                boxShadow: '0 12px 35px rgba(0, 0, 0, 0.15)',
-                border: '1px solid #e2e8f0',
+                boxShadow: '0 6px 20px rgba(95,80,169,.14)',
+                border: '1.5px solid #EEE8F7',
                 zIndex: 200,
                 display: 'flex',
                 flexDirection: 'column',
@@ -2660,17 +2631,17 @@ function SearchPage() {
                       fontSize: '13px',
                       fontWeight: isSelected ? '800' : '600',
                       backgroundColor: isSelected ? '#F3EEFA' : 'transparent',
-                      color: isSelected ? '#5F50A9' : '#334155',
+                      color: isSelected ? '#3F3480' : '#4A4560',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       transition: 'background-color 0.15s ease'
                     }}
-                    onMouseOver={(e) => { if (!isSelected) e.currentTarget.style.backgroundColor = '#f8fafc'; }}
+                    onMouseOver={(e) => { if (!isSelected) e.currentTarget.style.backgroundColor = '#FCFAFF'; }}
                     onMouseOut={(e) => { if (!isSelected) e.currentTarget.style.backgroundColor = 'transparent'; }}
                   >
                     <span>{btn.label}</span>
-                    {isSelected && <span style={{ color: '#5F50A9', fontWeight: '900', fontSize: '13px' }}>✓</span>}
+                    {isSelected && <span style={{ color: '#5F50A9', fontWeight: '800', fontSize: '13px' }}>✓</span>}
                   </button>
                 );
               })}
@@ -2685,9 +2656,8 @@ function SearchPage() {
             display: 'flex', 
             backgroundColor: '#ffffff', 
             padding: '4px', 
-            borderRadius: '50px', 
-            boxShadow: '0 2px 10px rgba(0,0,0,0.04)',
-            border: '1.5px solid #e2e8f0',
+            borderRadius: '999px', 
+            border: '1.5px solid #E3DAF1',
             flexShrink: 0
           }}
         >
@@ -2699,19 +2669,17 @@ function SearchPage() {
               alignItems: 'center',
               gap: '6px',
               padding: '6px 14px',
-              borderRadius: '50px',
+              borderRadius: '999px',
               border: 'none',
               backgroundColor: viewMode === 'card' ? '#5F50A9' : 'transparent',
-              color: viewMode === 'card' ? '#ffffff' : '#64748b',
-              fontWeight: viewMode === 'card' ? 'bold' : '600',
+              color: viewMode === 'card' ? '#ffffff' : '#4A4560',
+              fontWeight: '700',
               fontSize: '12.5px',
               cursor: 'pointer',
-              boxShadow: viewMode === 'card' ? '0 2px 8px rgba(95, 80, 169, 0.3)' : 'none',
               transition: 'all 0.2s ease',
               whiteSpace: 'nowrap'
             }}
           >
-            <span>🔲</span>
             <span>카드형</span>
           </button>
           <button
@@ -2722,19 +2690,17 @@ function SearchPage() {
               alignItems: 'center',
               gap: '6px',
               padding: '6px 14px',
-              borderRadius: '50px',
+              borderRadius: '999px',
               border: 'none',
               backgroundColor: viewMode === 'map' ? '#5F50A9' : 'transparent',
-              color: viewMode === 'map' ? '#ffffff' : '#64748b',
-              fontWeight: viewMode === 'map' ? 'bold' : '600',
+              color: viewMode === 'map' ? '#ffffff' : '#4A4560',
+              fontWeight: '700',
               fontSize: '12.5px',
               cursor: 'pointer',
-              boxShadow: viewMode === 'map' ? '0 2px 8px rgba(95, 80, 169, 0.3)' : 'none',
               transition: 'all 0.2s ease',
               whiteSpace: 'nowrap'
             }}
           >
-            <span>🗺️</span>
             <span>지도형</span>
           </button>
         </div>
@@ -2764,9 +2730,9 @@ function SearchPage() {
                 0% { background-position: -400px 0; }
                 100% { background-position: 400px 0; }
               }
-              .skeleton-card { border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; }
+              .skeleton-card { border-radius: 20px; overflow: hidden; border: 1.5px solid #EEE8F7; }
               .skeleton-block {
-                background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+                background: linear-gradient(90deg, #F3EEFA 25%, #EEE8F7 50%, #F3EEFA 75%);
                 background-size: 800px 100%;
                 animation: skeleton-pulse 1.4s infinite linear;
               }
@@ -2774,7 +2740,7 @@ function SearchPage() {
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="skeleton-card" style={{ padding: '18px', backgroundColor: '#fff', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
-                  <div className="skeleton-block" style={{ width: '100%', height: '182px', borderRadius: '16px', marginBottom: '14px' }} />
+                  <div className="skeleton-block" style={{ width: '100%', height: '182px', borderRadius: '14px', marginBottom: '14px' }} />
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', width: '60%' }}>
                       <div className="skeleton-block" style={{ height: '22px', borderRadius: '4px', width: '100%' }} />
@@ -2825,33 +2791,31 @@ function SearchPage() {
                       navigate(`/detail/${spot.id}?source=${spot.source}${petIdsQuery}`);
                     }}
                     style={{ 
-                      borderRadius: '24px', 
+                      borderRadius: '20px', 
                       backgroundColor: '#fff', 
                       padding: '16px', 
                       cursor: 'pointer', 
-                      transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease', 
+                      transition: 'box-shadow 0.2s ease, border-color 0.2s ease', 
                       display: 'flex', 
                       flexDirection: 'column', 
                       justifyContent: 'space-between',
-                      border: isSelected ? '2.5px solid #C9B6D7' : 'none',
-                      boxShadow: isSelected ? '0 12px 35px rgba(201, 182, 215, 0.45)' : '0 10px 30px rgba(0, 0, 0, 0.06)'
+                      border: isSelected ? '1.5px solid #5F50A9' : '1.5px solid #EEE8F7',
+                      boxShadow: 'none'
                     }}
                     onMouseOver={(e) => { 
-                      e.currentTarget.style.transform = 'translateY(-4px)'; 
-                      e.currentTarget.style.boxShadow = isSelected ? '0 16px 40px rgba(201, 182, 215, 0.55)' : '0 14px 30px rgba(0, 0, 0, 0.12)'; 
+                      e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'; 
                     }}
                     onMouseOut={(e) => { 
-                      e.currentTarget.style.transform = 'none'; 
-                      e.currentTarget.style.boxShadow = isSelected ? '0 12px 35px rgba(201, 182, 215, 0.45)' : '0 10px 30px rgba(0, 0, 0, 0.06)'; 
+                      e.currentTarget.style.boxShadow = 'none'; 
                     }}
                     title="클릭하여 요약 보기, 더블 클릭하여 상세 페이지로 이동"
                   >
                     <div>
-                      <div style={{ position: 'relative', width: '100%', height: '208px', backgroundColor: spot.source === 'kcisa' ? '#C5E0FB' : '#fef3c7', borderRadius: '18px', marginBottom: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                      <div style={{ position: 'relative', width: '100%', height: '208px', backgroundColor: '#F3EEFA', borderRadius: '14px', marginBottom: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                         <LazyImage 
                           spot={spot} 
                           categoryHint={selectedCategory}
-                          fallback={<div style={{ color: '#94a3b8', fontSize: '13px', fontWeight: 'bold', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}><span style={{ fontSize: '24px' }}>🖼️</span><span>대표 이미지 준비중</span></div>}
+                          fallback={<div style={{ color: '#6A6480', fontSize: '13px', fontWeight: '700', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}><span>대표 이미지 준비중</span></div>}
                         />
 
                         <button
@@ -2867,7 +2831,7 @@ function SearchPage() {
                             backgroundColor: 'rgba(255, 255, 255, 0.92)', 
                             backdropFilter: 'blur(4px)',
                             WebkitBackdropFilter: 'blur(4px)',
-                            border: 'none', 
+                            border: '1.5px solid #EEE8F7', 
                             borderRadius: '50%', 
                             width: '36px', 
                             height: '36px', 
@@ -2883,31 +2847,28 @@ function SearchPage() {
                             justifyContent: 'center', 
                             fontSize: '18px',
                             lineHeight: '1',
-                            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)', 
-                            transition: 'transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1)' 
+                            boxShadow: 'none'
                           }}
-                          onMouseOver={(e) => { e.currentTarget.style.transform = 'scale(1.15)'; }}
-                          onMouseOut={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
                         >
-                          {liked ? '❤️' : '🤍'}
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill={liked ? '#F472B6' : 'none'} stroke={liked ? '#E0569A' : '#6A6480'} strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.8 6.2 4.8c2 0 3.4 1.1 4.3 2.4.4.5.6.8 1.5.8.9 0 1.1-.3 1.5-.8.9-1.3 2.3-2.4 4.3-2.4 3.5 0 5.3 3.6 3.8 7C19.5 16.4 12 21 12 21z"/></svg>
                         </button>
                       </div>
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '4px' }}>
                         <div style={{ flex: 1, minWidth: 0, paddingRight: '6px' }}>
-                          <h4 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: '#1f2937', marginBottom: '4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{spot.name}</h4>
+                          <h4 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: '#2B2540', marginBottom: '4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{spot.name}</h4>
                         </div>
                         <span style={{ 
-                          fontSize: '12.5px', padding: '4px 8px', borderRadius: '6px', fontWeight: '800', 
-                          backgroundColor: spot.matchStatus === '가능' ? '#dcfce7' : spot.matchStatus === '조건부 가능' || spot.matchStatus === '조건부' ? '#fef9c3' : '#f1f5f9', 
-                          color: spot.matchStatus === '가능' ? '#15803d' : spot.matchStatus === '조건부 가능' || spot.matchStatus === '조건부' ? '#a16207' : '#64748b',
+                          fontSize: '12.5px', padding: '4px 8px', borderRadius: '999px', fontWeight: '700', 
+                          backgroundColor: spot.matchStatus === '가능' ? '#DDF5E8' : spot.matchStatus === '조건부 가능' || spot.matchStatus === '조건부' ? '#FFF1C9' : '#FDE3E3', 
+                          color: spot.matchStatus === '가능' ? '#17653F' : spot.matchStatus === '조건부 가능' || spot.matchStatus === '조건부' ? '#7A4E00' : '#A32222',
                           flexShrink: 0
                         }}>
                           {spot.matchStatus}
                         </span>
                       </div>
 
-                      <p style={{ margin: '0 0 12px 0', fontSize: '13.5px', color: '#6b7280' }}>📍 {spot.address}</p>
+                      <p style={{ margin: '0 0 12px 0', fontSize: '13.5px', color: '#6A6480' }}>{spot.address}</p>
                     </div>
 
                     {/* 💡 카드 하단 지도 연동 버튼 그룹 (파란색 카카오맵 + 초록색 네이버 지도) */}
@@ -2919,8 +2880,8 @@ function SearchPage() {
                         onClick={(e) => e.stopPropagation()}
                         style={{ 
                           display: 'inline-block', padding: '6px 12px', 
-                          backgroundColor: '#A2B9EE', color: '#1e3a8a', borderRadius: '20px', 
-                          fontSize: '12.5px', fontWeight: '800', textDecoration: 'none', 
+                          backgroundColor: '#fff', border: '1.5px solid #E3DAF1', color: '#4A4560', borderRadius: '12px', 
+                          fontSize: '12.5px', fontWeight: '700', textDecoration: 'none', 
                           boxSizing: 'border-box' 
                         }}
                       >
@@ -2933,8 +2894,8 @@ function SearchPage() {
                         onClick={(e) => e.stopPropagation()}
                         style={{ 
                           display: 'inline-block', padding: '6px 12px', 
-                          backgroundColor: '#bbf7d0', color: '#15803d', borderRadius: '20px', 
-                          fontSize: '12.5px', fontWeight: '800', textDecoration: 'none', 
+                          backgroundColor: '#fff', border: '1.5px solid #E3DAF1', color: '#4A4560', borderRadius: '12px', 
+                          fontSize: '12.5px', fontWeight: '700', textDecoration: 'none', 
                           boxSizing: 'border-box' 
                         }}
                       >
@@ -2945,13 +2906,13 @@ function SearchPage() {
                 );
               })
             ) : (
-              <p style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#6b7280', padding: '40px' }}>검색 조건에 일치하는 장소가 없습니다.</p>
+              <p style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#6A6480', padding: '40px' }}>검색 조건에 일치하는 장소가 없습니다.</p>
             );
           })()}
 
             {spots.length > 0 && (
-              <div ref={observerTarget} style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '28px 0', color: '#94a3b8', fontSize: '14px' }}>
-                {isFetchingMore ? <span>⏳ 추가 장소를 불러오는 중...</span> : !hasMore ? <span>✨ 모든 장소를 다 확인하셨습니다!</span> : null}
+              <div ref={observerTarget} style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '28px 0', color: '#6A6480', fontSize: '14px' }}>
+                {isFetchingMore ? <span>추가 장소를 불러오는 중...</span> : !hasMore ? <span>모든 장소를 다 확인하셨습니다</span> : null}
               </div>
             )}
           </div>
@@ -3010,9 +2971,9 @@ function SearchPage() {
               position: 'fixed', top: 0, right: selectedSpotDetail ? 0 : '-620px', 
               width: '540px', maxWidth: '92vw', height: '100vh', 
               backgroundColor: '#ffffff', 
-              borderRadius: '28px 0 0 28px',
-              borderLeft: '1px solid rgba(226, 232, 240, 0.8)',
-              boxShadow: '-15px 0 45px rgba(95, 80, 169, 0.15)', 
+              borderRadius: '20px 0 0 20px',
+              borderLeft: '1.5px solid #EEE8F7',
+              boxShadow: '-6px 0 20px rgba(95,80,169,.10)', 
               zIndex: 100, 
               transition: 'right 0.35s cubic-bezier(0.4, 0, 0.2, 1)', 
               boxSizing: 'border-box', 
@@ -3060,12 +3021,13 @@ function SearchPage() {
           <div
             style={{
               backgroundColor: '#ffffff',
-              borderRadius: '28px',
+              borderRadius: '20px',
               maxWidth: '420px',
               width: '100%',
               padding: '34px 26px',
               textAlign: 'center',
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+              border: '1.5px solid #EEE8F7',
+              boxShadow: '0 6px 20px rgba(95,80,169,.14)',
               position: 'relative',
               animation: 'locModalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1)'
             }}
@@ -3073,8 +3035,8 @@ function SearchPage() {
           >
             <style>{`
               @keyframes locModalFadeIn {
-                from { opacity: 0; transform: scale(0.92) translateY(10px); }
-                to { opacity: 1; transform: scale(1) translateY(0); }
+                from { opacity: 0; }
+                to { opacity: 1; }
               }
               @keyframes pulseIconRing {
                 0% { transform: scale(0.95); opacity: 0.8; }
@@ -3093,25 +3055,16 @@ function SearchPage() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              position: 'relative',
-              boxShadow: '0 8px 20px rgba(95, 80, 169, 0.15)'
+              position: 'relative'
             }}>
-              <span style={{ fontSize: '32px' }}>📍</span>
-              <div style={{
-                position: 'absolute',
-                width: '100%',
-                height: '100%',
-                borderRadius: '50%',
-                border: '2px dashed #5F50A9',
-                animation: 'pulseIconRing 3s infinite ease-in-out'
-              }} />
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5F50A9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
             </div>
 
-            <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#1e293b', margin: '0 0 10px 0', letterSpacing: '-0.3px' }}>
+            <h3 style={{ fontSize: '20px', fontWeight: '800', color: '#2B2540', margin: '0 0 10px 0', letterSpacing: '-0.3px' }}>
               현재 위치로 관광지 탐색
             </h3>
 
-            <p style={{ fontSize: '13.5px', color: '#64748b', lineHeight: '1.65', margin: '0 0 26px 0', wordBreak: 'keep-all' }}>
+            <p style={{ fontSize: '13.5px', color: '#5A5470', lineHeight: '1.65', margin: '0 0 26px 0', wordBreak: 'keep-all' }}>
               현재 계신 위치를 기반으로 <strong style={{ color: '#5F50A9' }}>가장 가까운 반려동물 동반 장소</strong>를 추천해 드립니다.<br/>
               위치 정보 제공을 허용하시겠습니까?
             </p>
@@ -3125,17 +3078,18 @@ function SearchPage() {
                 style={{
                   flex: 1,
                   padding: '13px 0',
-                  backgroundColor: '#f1f5f9',
-                  color: '#64748b',
-                  border: 'none',
-                  borderRadius: '50px',
+                  minHeight: '44px',
+                  backgroundColor: '#fff',
+                  color: '#4A4560',
+                  border: '1.5px solid #E3DAF1',
+                  borderRadius: '12px',
                   fontSize: '14px',
                   fontWeight: '700',
                   cursor: isLocating ? 'not-allowed' : 'pointer',
                   transition: 'all 0.2s ease'
                 }}
-                onMouseOver={(e) => !isLocating && (e.currentTarget.style.backgroundColor = '#e2e8f0')}
-                onMouseOut={(e) => !isLocating && (e.currentTarget.style.backgroundColor = '#f1f5f9')}
+                onMouseOver={(e) => !isLocating && (e.currentTarget.style.backgroundColor = '#F3EEFA')}
+                onMouseOut={(e) => !isLocating && (e.currentTarget.style.backgroundColor = '#fff')}
               >
                 취소
               </button>
@@ -3146,32 +3100,30 @@ function SearchPage() {
                 style={{
                   flex: 1.5,
                   padding: '13px 0',
+                  minHeight: '44px',
                   backgroundColor: '#5F50A9',
                   color: '#ffffff',
                   border: 'none',
-                  borderRadius: '50px',
+                  borderRadius: '12px',
                   fontSize: '14px',
                   fontWeight: '700',
                   cursor: isLocating ? 'wait' : 'pointer',
-                  boxShadow: '0 6px 18px rgba(95, 80, 169, 0.35)',
-                  transition: 'all 0.2s ease',
+                  transition: 'box-shadow 0.2s ease',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '6px'
                 }}
-                onMouseOver={(e) => !isLocating && (e.currentTarget.style.transform = 'translateY(-2px)', e.currentTarget.style.boxShadow = '0 8px 22px rgba(95, 80, 169, 0.45)')}
-                onMouseOut={(e) => !isLocating && (e.currentTarget.style.transform = 'none', e.currentTarget.style.boxShadow = '0 6px 18px rgba(95, 80, 169, 0.35)')}
+                onMouseOver={(e) => !isLocating && (e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)')}
+                onMouseOut={(e) => !isLocating && (e.currentTarget.style.boxShadow = 'none')}
               >
                 {isLocating ? (
                   <>
-                    <span>⏳</span>
                     <span>위치 확인 중...</span>
                   </>
                 ) : (
                   <>
                     <span>위치 공유 및 검색</span>
-                    <span>🐾</span>
                   </>
                 )}
               </button>

@@ -529,68 +529,84 @@ function ProfilePage() {
     }
   };
 
+  const labelStyle = { display: 'block', fontSize: '13px', fontWeight: '700', color: '#2B2540', marginBottom: '8px' };
+  const reqStyle = { color: '#C2410C' };
+  const inputBase = {
+    width: '100%',
+    minHeight: '50px',
+    padding: '0 16px',
+    borderRadius: '14px',
+    border: '1.5px solid #E3DAF1',
+    backgroundColor: '#ffffff',
+    fontSize: '14px',
+    color: '#2B2540',
+    boxSizing: 'border-box',
+    outline: 'none',
+    transition: 'border-color 0.15s, box-shadow 0.15s'
+  };
+  const focusOn = (e) => { e.target.style.borderColor = '#5F50A9'; e.target.style.boxShadow = '0 0 0 4px rgba(95,80,169,.12)'; };
+  const focusOff = (e) => { e.target.style.borderColor = '#E3DAF1'; e.target.style.boxShadow = 'none'; };
+  const selectStyle = (disabled) => ({
+    ...inputBase,
+    width: 'auto',
+    padding: '0 14px',
+    backgroundColor: disabled ? '#F3EEFA' : '#ffffff',
+    color: disabled ? '#6A6480' : '#2B2540',
+    cursor: disabled ? 'not-allowed' : 'pointer'
+  });
+
   return (
-    
-        <>
-      <div style={{
-        position: 'fixed',
-        top: 0, left: 0, right: 0, bottom: 0,
-        background: 'linear-gradient(135deg, #C9B6D7 0%, #F6CADD 35%, #C5E0FB 70%, #AED2F9 100%)',
-        zIndex: 0,
-        opacity: 0.35,
-        pointerEvents: 'none'
-      }} />
+    <>
       <div className="pawpass-profile-container" style={{ padding: '36px 20px 60px 20px', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
       <style>{`
-        .pet-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .pet-card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(0,0,0,0.1) !important; }
-        
+        .pet-card { transition: box-shadow 0.2s ease, border-color 0.2s ease; }
+        .pet-card:hover { box-shadow: 0 6px 20px rgba(95,80,169,.14) !important; }
+
         .form-input {
-          border: none !important;
-          background-color: #f8fafc !important;
-          border-radius: 16px !important;
+          border: 1.5px solid #E3DAF1 !important;
+          background-color: #ffffff !important;
+          border-radius: 14px !important;
           padding: 14px 16px !important;
-          transition: background-color 0.2s ease, box-shadow 0.2s ease;
-          box-shadow: inset 0 2px 4px rgba(0,0,0,0.02) !important;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
         .form-input:focus {
           outline: none;
-          background-color: #fff !important;
-          box-shadow: 0 0 0 2px #C9B6D7 !important;
+          border-color: #5F50A9 !important;
+          box-shadow: 0 0 0 4px rgba(95,80,169,.12) !important;
         }
-        
-        .brand-btn { transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease; }
-        .brand-btn:hover { transform: translateY(-2px); filter: brightness(0.95); box-shadow: 0 8px 20px rgba(0,0,0,0.1) !important; }
+
+        .brand-btn { transition: box-shadow 0.2s ease, background-color 0.2s ease; }
+        .brand-btn:hover { box-shadow: 0 6px 20px rgba(95,80,169,.14) !important; }
+
+        .pawpass-profile-container button:focus-visible,
+        .pawpass-profile-container select:focus-visible,
+        .pawpass-profile-container input:focus-visible,
+        .pawpass-profile-container label:focus-within {
+          outline: 3px solid #F79DC4;
+          outline-offset: 2px;
+        }
       `}</style>
-      
-      {/* 상단 모던 히어로 카드 배너 */}
-      <div 
+
+      {/* 상단 헤더 */}
+      <div
         className="profile-header-banner"
-        style={{ 
-          textAlign: 'center', 
-          padding: '34px 20px 28px 20px', 
-          background: 'linear-gradient(135deg, rgba(201, 182, 215, 0.45) 0%, rgba(246, 202, 221, 0.35) 35%, rgba(197, 224, 251, 0.45) 70%, rgba(174, 210, 249, 0.4) 100%)',
-          borderRadius: '28px',
-          boxShadow: '0 12px 35px rgba(201, 182, 215, 0.22)',
-          marginBottom: '24px',
+        style={{
+          textAlign: 'left',
+          padding: '12px 4px 24px 4px',
+          marginBottom: '8px',
           position: 'relative',
-          backdropFilter: 'blur(12px)',
-          border: '1px solid rgba(255, 255, 255, 0.7)',
           boxSizing: 'border-box'
         }}
       >
-        <span style={{ fontSize: '12px', fontWeight: '800', letterSpacing: '1.5px', color: '#5F50A9', textTransform: 'uppercase', display: 'inline-block', marginBottom: '10px', backgroundColor: 'rgba(255, 255, 255, 0.85)', padding: '5px 16px', borderRadius: '50px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-          Pet Management
-        </span>
-        <h1 
+        <h1
           className="profile-header-title"
-          style={{ fontSize: '32px', fontWeight: '800', color: '#1e293b', margin: '0 0 8px 0', letterSpacing: '-0.5px', wordBreak: 'keep-all', lineHeight: '1.3' }}
+          style={{ fontSize: '32px', fontWeight: '800', color: '#2B2540', margin: '0 0 10px 0', letterSpacing: '-1px', wordBreak: 'keep-all', lineHeight: '1.3' }}
         >
-          🐾 반려동물 프로필 관리
+          반려동물 프로필 관리
         </h1>
-        <p 
+        <p
           className="profile-header-desc"
-          style={{ fontSize: '15px', color: '#64748b', margin: '0', wordBreak: 'keep-all', lineHeight: '1.55' }}
+          style={{ fontSize: '15px', color: '#5A5470', margin: '0', wordBreak: 'keep-all', lineHeight: '1.6' }}
         >
           {user ? `${user.name}님의 반려동물 정보를 등록하고` : '반려동물 정보를 등록하고'}
           <br />
@@ -599,61 +615,59 @@ function ProfilePage() {
       </div>
 
       {!user ? (
-        <div style={{ backgroundColor: '#f0f9ff', border: '1px solid #bae6fd', borderRadius: '12px', padding: '14px 18px', marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+        <div style={{ backgroundColor: '#F3EEFA', border: '1.5px solid #EEE8F7', borderRadius: '16px', padding: '14px 18px', marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
           <div>
-            <strong style={{ color: '#0369a1', display: 'block', fontSize: '14px', marginBottom: '2px' }}>🐾 현재 체험 모드(비로그인) 이용 중</strong>
-            <span style={{ fontSize: '13px', color: '#0c4a6e' }}>정보 입력 후 바로 로그인하시면 해당 구글 계정으로 프로필이 저장됩니다.</span>
+            <strong style={{ color: '#3F3480', display: 'block', fontSize: '14px', marginBottom: '2px' }}>현재 체험 모드(비로그인) 이용 중</strong>
+            <span style={{ fontSize: '13px', color: '#5A5470' }}>정보 입력 후 바로 로그인하시면 해당 구글 계정으로 프로필이 저장됩니다.</span>
           </div>
         </div>
       ) : (
-        <div style={{ 
-          background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(243, 238, 250, 0.9) 100%)', 
-          borderRadius: '20px', 
-          padding: '14px 20px', 
-          border: '1px solid rgba(95, 80, 169, 0.18)',
-          boxShadow: '0 4px 18px rgba(95, 80, 169, 0.06)', 
-          marginBottom: '24px', 
-          display: 'flex', 
-          alignItems: 'center', 
+        <div style={{
+          backgroundColor: '#ffffff',
+          borderRadius: '16px',
+          padding: '14px 20px',
+          border: '1.5px solid #EEE8F7',
+          marginBottom: '24px',
+          display: 'flex',
+          alignItems: 'center',
           justifyContent: 'space-between',
           flexWrap: 'wrap',
-          gap: '12px' 
+          gap: '12px'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <div style={{ position: 'relative', flexShrink: 0 }}>
               {user.picture ? (
-                <img src={user.picture} alt="프로필" style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #5F50A9' }} />
+                <img src={user.picture} alt="프로필" style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid #EEE8F7' }} />
               ) : (
-                <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: '#F3EEFA', border: '2px solid #5F50A9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px' }}>👤</div>
+                <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: '#F3EEFA', border: '1.5px solid #EEE8F7', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px' }}>👤</div>
               )}
-              <label style={{ position: 'absolute', bottom: -2, right: -2, backgroundColor: '#5F50A9', color: 'white', borderRadius: '50%', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 2px 4px rgba(0,0,0,0.2)', fontSize: '10px' }}>
+              <label style={{ position: 'absolute', bottom: -2, right: -2, backgroundColor: '#5F50A9', color: 'white', borderRadius: '50%', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: '10px' }}>
                 📷
                 <input type="file" accept="image/jpeg, image/png, image/webp" style={{ display: 'none' }} onChange={handleUserProfileImageUpload} />
               </label>
             </div>
             <div style={{ textAlign: 'left' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2px', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '11px', fontWeight: '800', color: '#5F50A9', backgroundColor: '#ffffff', padding: '2px 8px', borderRadius: '20px', border: '1px solid rgba(95, 80, 169, 0.2)' }}>
+                <span style={{ fontSize: '11px', fontWeight: '700', color: '#5F50A9', backgroundColor: '#F3EEFA', padding: '2px 10px', borderRadius: '20px' }}>
                   보호자 계정
                 </span>
-                <span style={{ fontSize: '15px', fontWeight: '800', color: '#1e293b' }}>{user.name}님, 반가워요! 👋</span>
+                <span style={{ fontSize: '15px', fontWeight: '700', color: '#2B2540' }}>{user.name}님, 반가워요!</span>
               </div>
-              <p style={{ margin: 0, fontSize: '12px', color: '#64748b' }}>{user.email}</p>
+              <p style={{ margin: 0, fontSize: '12px', color: '#6A6480' }}>{user.email}</p>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ 
-              fontSize: '12px', 
-              fontWeight: '700', 
-              color: '#475569', 
-              backgroundColor: '#ffffff', 
-              padding: '6px 14px', 
-              borderRadius: '50px', 
-              border: '1px solid #e2e8f0',
-              boxShadow: '0 2px 6px rgba(0,0,0,0.02)'
+            <span style={{
+              fontSize: '12px',
+              fontWeight: '700',
+              color: '#5A5470',
+              backgroundColor: '#ffffff',
+              padding: '6px 14px',
+              borderRadius: '50px',
+              border: '1.5px solid #EEE8F7'
             }}>
-              🐾 등록 아이: <strong style={{ color: '#5F50A9' }}>{pets.length}마리</strong>
+              등록 아이: <strong style={{ color: '#5F50A9' }}>{pets.length}마리</strong>
             </span>
           </div>
         </div>
@@ -662,9 +676,8 @@ function ProfilePage() {
       {/* 등록된 카드 목록 */}
       <div style={{ marginBottom: '36px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ width: '4px', height: '18px', backgroundColor: '#5F50A9', borderRadius: '4px', display: 'inline-block' }}></span>
-            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '800', color: '#1e293b' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '800', color: '#2B2540', letterSpacing: '-0.3px' }}>
               등록된 반려동물 목록
             </h3>
             <span style={{ fontSize: '12px', fontWeight: '700', backgroundColor: '#F3EEFA', color: '#5F50A9', padding: '2px 10px', borderRadius: '20px' }}>
@@ -673,7 +686,7 @@ function ProfilePage() {
           </div>
         </div>
         {pets.length === 0 ? (
-          <p style={{ color: '#888', marginTop: '15px' }}>등록된 아이가 없습니다. 아래 폼에서 첫 프로필을 등록해보세요!</p>
+          <p style={{ color: '#6A6480', marginTop: '15px' }}>등록된 아이가 없습니다. 아래 폼에서 첫 프로필을 등록해보세요!</p>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '15px', marginTop: '15px' }}>
             {pets.map((pet) => {
@@ -682,19 +695,18 @@ function ProfilePage() {
               const isPrimary = Boolean(pet.isPrimary);
 
               return (
-                <div key={pet.id} className="pet-card" style={{ 
-                    border: 'none', 
-                    padding: '15px', 
-                    borderRadius: '24px', 
-                    backgroundColor: isCurrentEditing ? '#f8faff' : (isPrimary ? '#FDF5C9' : '#fff'), 
-                    display: 'flex', 
-                    gap: '15px', 
-                    alignItems: 'flex-start', 
-                    position: 'relative', 
-                    boxShadow: '0 10px 30px rgba(0,0,0,0.06)' 
+                <div key={pet.id} className="pet-card" style={{
+                    border: (isPrimary || isCurrentEditing) ? '1.5px solid #5F50A9' : '1.5px solid #EEE8F7',
+                    padding: '16px',
+                    borderRadius: '16px',
+                    backgroundColor: isCurrentEditing ? '#FCFAFF' : '#ffffff',
+                    display: 'flex',
+                    gap: '14px',
+                    alignItems: 'flex-start',
+                    position: 'relative'
                   }}
                 >
-                  <div style={{ width: '55px', height: '55px', borderRadius: '50%', backgroundColor: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', overflow: 'hidden', flexShrink: 0 }}>
+                  <div style={{ width: '55px', height: '55px', borderRadius: '50%', backgroundColor: '#F3EEFA', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', overflow: 'hidden', flexShrink: 0 }}>
                     {isImageFile ? (
                       <img src={pet.image} alt="pet" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     ) : (
@@ -703,40 +715,39 @@ function ProfilePage() {
                   </div>
                   <div style={{ flex: 1 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                      <h4 style={{ margin: 0, color: '#243D66', fontSize: '16px', fontWeight: '800' }}>{pet.name}</h4>
+                      <h4 style={{ margin: 0, color: '#2B2540', fontSize: '16px', fontWeight: '800' }}>{pet.name}</h4>
                       {isPrimary ? (
-                        <span style={{ 
-                          backgroundColor: '#243D66', 
-                          color: '#ffffff', 
-                          padding: '3px 10px', 
-                          borderRadius: '20px', 
-                          fontSize: '11px', 
-                          fontWeight: 'bold',
-                          letterSpacing: '-0.2px',
-                          boxShadow: '0 2px 6px rgba(36, 61, 102, 0.25)' 
+                        <span style={{
+                          backgroundColor: '#F3EEFA',
+                          color: '#5F50A9',
+                          padding: '3px 10px',
+                          borderRadius: '20px',
+                          fontSize: '11px',
+                          fontWeight: '700',
+                          letterSpacing: '-0.2px'
                         }}>
-                          ⭐ 대표
+                          대표
                         </span>
                       ) : (
-                        <button 
+                        <button
                           type="button"
                           onClick={(e) => handleSetPrimary(pet.id, e)}
-                          style={{ padding: '3px 8px', backgroundColor: '#fff', border: 'none', borderRadius: '20px', boxShadow: '0 2px 4px rgba(0,0,0,0.05)', cursor: 'pointer', fontSize: '11px', color: '#475569', fontWeight: 'bold' }}
+                          style={{ padding: '3px 10px', backgroundColor: '#fff', border: '1.5px solid #E3DAF1', borderRadius: '20px', cursor: 'pointer', fontSize: '11px', color: '#5A5470', fontWeight: '700' }}
                         >
                           대표로 설정
                         </button>
                       )}
                     </div>
 
-                    <p style={{ margin: '2px 0', fontSize: '13px', color: '#555' }}>
+                    <p style={{ margin: '2px 0', fontSize: '13px', color: '#5A5470' }}>
                       {pet.breed} ({pet.size}{pet.species === 'CAT' ? '묘' : '견'}, {pet.weight}kg)
                     </p>
-                    <p style={{ margin: '2px 0', fontSize: '13px', color: '#777' }}>생일: {pet.birthDate}</p>
-                    
+                    <p style={{ margin: '2px 0', fontSize: '13px', color: '#6A6480' }}>생일: {pet.birthDate}</p>
+
                     {pet.supplies && pet.supplies.length > 0 && (
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '8px' }}>
                         {pet.supplies.map((sup, idx) => (
-                          <span key={idx} style={{ fontSize: '11px', backgroundColor: '#f1f5f9', color: '#475569', padding: '2px 6px', borderRadius: '4px', border: '1px solid #e2e8f0' }}>
+                          <span key={idx} style={{ fontSize: '11px', backgroundColor: '#F3EEFA', color: '#3F3480', padding: '2px 8px', borderRadius: '20px' }}>
                             ✓ {sup}
                           </span>
                         ))}
@@ -746,19 +757,19 @@ function ProfilePage() {
 
                   {/* 카드 우측 상단 수정/삭제 버튼 */}
                   <div style={{ position: 'absolute', top: '10px', right: '10px', display: 'flex', gap: '4px' }}>
-                    <button 
+                    <button
                       type="button"
                       onClick={(e) => handleStartEdit(pet, e)}
                       title="프로필 수정"
-                      style={{ background: 'none', border: 'none', color: '#1976d2', cursor: 'pointer', fontSize: '13px', padding: '2px 4px' }}
+                      style={{ background: 'none', border: 'none', color: '#5F50A9', cursor: 'pointer', fontSize: '12px', fontWeight: '700', padding: '2px 4px' }}
                     >
-                      ✏️
+                      수정
                     </button>
-                    <button 
+                    <button
                       type="button"
                       onClick={(e) => handleDeleteClick(pet, e)}
                       title="프로필 삭제"
-                      style={{ background: 'none', border: 'none', color: '#ff5252', cursor: 'pointer', fontWeight: 'bold', fontSize: '14px', padding: '2px 4px' }}
+                      style={{ background: 'none', border: 'none', color: '#6A6480', cursor: 'pointer', fontWeight: '700', fontSize: '14px', padding: '2px 4px' }}
                     >
                       ✕
                     </button>
@@ -770,89 +781,73 @@ function ProfilePage() {
         )}
       </div>
 
-      <hr style={{ borderColor: '#eee', marginBottom: '30px' }} />
+      <hr style={{ border: 'none', borderTop: '1.5px solid #EEE8F7', marginBottom: '30px' }} />
 
       {/* 등록 및 수정 폼 */}
-      <div id="pet-form-section" style={{ 
-        backgroundColor: '#ffffff', 
-        border: '1px solid rgba(226, 232, 240, 0.8)', 
-        padding: '36px 32px', 
-        borderRadius: '32px', 
-        boxShadow: '0 20px 45px rgba(95, 80, 169, 0.07)',
+      <div id="pet-form-section" style={{
+        backgroundColor: '#ffffff',
+        border: '1.5px solid #EEE8F7',
+        padding: '36px',
+        borderRadius: '24px',
         position: 'relative'
       }}>
         {/* 헤더 영역 */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '22px', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
           <div>
-            <span style={{ 
-              display: 'inline-block', 
-              backgroundColor: '#F3EEFA', 
-              color: '#5F50A9', 
-              padding: '3px 12px', 
-              borderRadius: '50px', 
-              fontSize: '11px', 
-              fontWeight: '800', 
-              letterSpacing: '0.8px',
-              marginBottom: '6px'
-            }}>
-              {editingPetId ? 'EDIT PROFILE' : 'NEW PROFILE'}
-            </span>
-            <h3 style={{ margin: '0 0 6px 0', fontSize: '20px', fontWeight: '800', color: '#1e293b', letterSpacing: '-0.4px', wordBreak: 'keep-all' }}>
-              {editingPetId ? `🐾 ${form.name || '반려동물'} 정보 수정` : '새 반려동물 프로필 등록'}
+            <h3 style={{ margin: '0 0 6px 0', fontSize: '20px', fontWeight: '800', color: '#2B2540', letterSpacing: '-0.4px', wordBreak: 'keep-all' }}>
+              {editingPetId ? `${form.name || '반려동물'} 정보 수정` : '새 반려동물 프로필 등록'}
             </h3>
-            <p style={{ margin: 0, fontSize: '13.5px', color: '#64748b', wordBreak: 'keep-all', lineHeight: 1.5, letterSpacing: '-0.3px' }}>
+            <p style={{ margin: 0, fontSize: '13.5px', color: '#5A5470', wordBreak: 'keep-all', lineHeight: 1.5, letterSpacing: '-0.3px' }}>
               {editingPetId ? '반려동물의 최신 정보와 출입 조건을 업데이트하세요.' : '아이의 체형과 특성에 맞춘 여행지 출입 조건을 똑똑하게 분석해드려요.'}
             </p>
           </div>
           {editingPetId && (
-            <button 
-              type="button" 
+            <button
+              type="button"
               onClick={handleCancelEdit}
-              style={{ 
-                padding: '8px 16px', 
-                backgroundColor: '#f1f5f9', 
-                color: '#475569', 
-                border: '1px solid #e2e8f0', 
-                borderRadius: '50px', 
-                cursor: 'pointer', 
-                fontSize: '13px', 
-                fontWeight: '700',
-                transition: 'all 0.2s'
+              style={{
+                padding: '8px 16px',
+                backgroundColor: '#ffffff',
+                color: '#5A5470',
+                border: '1.5px solid #E3DAF1',
+                borderRadius: '50px',
+                cursor: 'pointer',
+                fontSize: '13px',
+                fontWeight: '700'
               }}
             >
               ✕ 수정 취소
             </button>
           )}
         </div>
-        
+
         <form onSubmit={handleAddPet} style={{ display: 'flex', flexDirection: 'column', gap: '26px' }}>
-          
-          {/* 1. 프로필 아바타 / 사진 선택 카드 (가운데 정렬) */}
-          <div style={{ 
-            backgroundColor: '#f8fafc', 
-            borderRadius: '24px', 
-            padding: '24px 20px', 
-            border: '1px solid #e2e8f0', 
-            display: 'flex', 
+
+          {/* 1. 프로필 아바타 / 사진 선택 */}
+          <div style={{
+            backgroundColor: '#FCFAFF',
+            borderRadius: '16px',
+            padding: '24px 20px',
+            border: '1.5px solid #EEE8F7',
+            display: 'flex',
             flexDirection: 'column',
-            gap: '16px', 
-            alignItems: 'center', 
+            gap: '16px',
+            alignItems: 'center',
             justifyContent: 'center',
             textAlign: 'center'
           }}>
             <div style={{ position: 'relative', width: '84px', height: '84px' }}>
-              <div style={{ 
-                width: '100%', 
-                height: '100%', 
-                borderRadius: '50%', 
-                backgroundColor: '#ffffff', 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center', 
-                fontSize: '34px', 
-                overflow: 'hidden', 
-                border: '3px solid #F3EEFA',
-                boxShadow: '0 4px 14px rgba(95, 80, 169, 0.12)'
+              <div style={{
+                width: '100%',
+                height: '100%',
+                borderRadius: '50%',
+                backgroundColor: '#ffffff',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '34px',
+                overflow: 'hidden',
+                border: '1.5px solid #E3DAF1'
               }}>
                 {typeof form.image === 'string' && (form.image.startsWith('data:') || form.image.startsWith('http') || form.image.startsWith('blob:')) ? (
                   <img src={form.image} alt="preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -860,22 +855,21 @@ function ProfilePage() {
                   <span>{form.image || '🐶'}</span>
                 )}
               </div>
-              <label 
+              <label
                 title="사진 변경"
-                style={{ 
-                  position: 'absolute', 
-                  bottom: 0, 
-                  right: 0, 
-                  backgroundColor: '#5F50A9', 
-                  color: 'white', 
-                  borderRadius: '50%', 
-                  width: '28px', 
-                  height: '28px', 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  justifyContent: 'center', 
-                  cursor: 'pointer', 
-                  boxShadow: '0 2px 6px rgba(95,80,169,0.3)',
+                style={{
+                  position: 'absolute',
+                  bottom: 0,
+                  right: 0,
+                  backgroundColor: '#5F50A9',
+                  color: 'white',
+                  borderRadius: '50%',
+                  width: '28px',
+                  height: '28px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
                   fontSize: '13px'
                 }}
               >
@@ -886,7 +880,7 @@ function ProfilePage() {
 
             <div>
               <div style={{ marginBottom: '10px' }}>
-                <span style={{ fontSize: '13px', fontWeight: '700', color: '#334155' }}>
+                <span style={{ fontSize: '13px', fontWeight: '700', color: '#2B2540' }}>
                   캐릭터 아이콘 또는 사진 업로드
                 </span>
               </div>
@@ -903,19 +897,17 @@ function ProfilePage() {
                         setImageFile(null);
                       }}
                       style={{
-                        width: '42px', 
-                        height: '42px', 
-                        borderRadius: '50%', 
-                        border: isSelected ? '2px solid #5F50A9' : '1.5px solid #e2e8f0',
+                        width: '44px',
+                        height: '44px',
+                        borderRadius: '50%',
+                        border: isSelected ? '1.5px solid #5F50A9' : '1.5px solid #E3DAF1',
                         backgroundColor: isSelected ? '#F3EEFA' : '#ffffff',
-                        fontSize: '20px', 
-                        cursor: 'pointer', 
-                        display: 'flex', 
-                        alignItems: 'center', 
+                        fontSize: '20px',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
                         justifyContent: 'center',
-                        transform: isSelected ? 'scale(1.08)' : 'scale(1)',
-                        boxShadow: isSelected ? '0 4px 10px rgba(95, 80, 169, 0.2)' : '0 2px 4px rgba(0,0,0,0.02)',
-                        transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)'
+                        transition: 'border-color 0.15s, background-color 0.15s'
                       }}
                     >
                       {icon}
@@ -928,119 +920,75 @@ function ProfilePage() {
 
           {/* 2. 동물 종류 세그먼트 버튼 (반려견 vs 반려묘) */}
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#334155', marginBottom: '8px' }}>
-              동물 종류 <span style={{ color: '#ef4444' }}>*</span>
+            <label style={labelStyle}>
+              동물 종류 <span style={reqStyle}>*</span>
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-              <button
-                type="button"
-                onClick={() => setForm(prev => ({ ...prev, species: 'DOG' }))}
-                style={{
-                  padding: '12px 10px',
-                  borderRadius: '16px',
-                  border: form.species === 'DOG' ? '2px solid #5F50A9' : '1.5px solid #e2e8f0',
-                  backgroundColor: form.species === 'DOG' ? '#5F50A9' : '#f8fafc',
-                  color: form.species === 'DOG' ? '#ffffff' : '#475569',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '2px',
-                  boxShadow: form.species === 'DOG' ? '0 4px 12px rgba(95, 80, 169, 0.25)' : 'none',
-                  transition: 'all 0.2s ease'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <span style={{ fontSize: '18px' }}>🐶</span>
-                  <span style={{ fontSize: '15px', fontWeight: '800' }}>반려견</span>
-                </div>
-                <span style={{ fontSize: '12px', fontWeight: '600', opacity: form.species === 'DOG' ? 0.9 : 0.7 }}>(강아지)</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setForm(prev => ({ ...prev, species: 'CAT' }))}
-                style={{
-                  padding: '12px 10px',
-                  borderRadius: '16px',
-                  border: form.species === 'CAT' ? '2px solid #5F50A9' : '1.5px solid #e2e8f0',
-                  backgroundColor: form.species === 'CAT' ? '#5F50A9' : '#f8fafc',
-                  color: form.species === 'CAT' ? '#ffffff' : '#475569',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '2px',
-                  boxShadow: form.species === 'CAT' ? '0 4px 12px rgba(95, 80, 169, 0.25)' : 'none',
-                  transition: 'all 0.2s ease'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <span style={{ fontSize: '18px' }}>🐱</span>
-                  <span style={{ fontSize: '15px', fontWeight: '800' }}>반려묘</span>
-                </div>
-                <span style={{ fontSize: '12px', fontWeight: '600', opacity: form.species === 'CAT' ? 0.9 : 0.7 }}>(고양이)</span>
-              </button>
+              {[
+                { key: 'DOG', title: '반려견', sub: '(강아지)' },
+                { key: 'CAT', title: '반려묘', sub: '(고양이)' }
+              ].map((sp) => {
+                const active = form.species === sp.key;
+                return (
+                  <button
+                    key={sp.key}
+                    type="button"
+                    onClick={() => setForm(prev => ({ ...prev, species: sp.key }))}
+                    style={{
+                      minHeight: '52px',
+                      padding: '10px',
+                      borderRadius: '14px',
+                      border: active ? '1.5px solid #5F50A9' : '1.5px solid #E3DAF1',
+                      backgroundColor: active ? '#F3EEFA' : '#ffffff',
+                      color: active ? '#3F3480' : '#5A5470',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '2px',
+                      transition: 'border-color 0.15s, background-color 0.15s'
+                    }}
+                  >
+                    <span style={{ fontSize: '15px', fontWeight: '700' }}>{sp.title}</span>
+                    <span style={{ fontSize: '12px', fontWeight: '500', opacity: 0.8 }}>{sp.sub}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           {/* 3. 이름 & 품종 (2열 그리드) */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#334155', marginBottom: '8px' }}>
-                반려동물 이름 <span style={{ color: '#ef4444' }}>*</span>
+              <label style={labelStyle}>
+                반려동물 이름 <span style={reqStyle}>*</span>
               </label>
-              <input 
-                type="text" 
-                name="name" 
-                value={form.name} 
-                onChange={handleChange} 
-                placeholder="예: 초코, 콩이, 구름이" 
-                style={{ 
-                  width: '100%', 
-                  height: '48px', 
-                  padding: '0 16px', 
-                  borderRadius: '16px', 
-                  border: '1.5px solid #e2e8f0', 
-                  backgroundColor: '#f8fafc', 
-                  fontSize: '14px', 
-                  color: '#1e293b', 
-                  boxSizing: 'border-box',
-                  outline: 'none',
-                  transition: 'border-color 0.2s, background-color 0.2s'
-                }}
-                onFocus={(e) => { e.target.style.borderColor = '#5F50A9'; e.target.style.backgroundColor = '#ffffff'; }}
-                onBlur={(e) => { e.target.style.borderColor = '#e2e8f0'; e.target.style.backgroundColor = '#f8fafc'; }}
+              <input
+                type="text"
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                placeholder="예: 초코, 콩이, 구름이"
+                style={inputBase}
+                onFocus={focusOn}
+                onBlur={focusOff}
               />
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#334155', marginBottom: '8px' }}>
-                품종 <span style={{ color: '#ef4444' }}>*</span>
+              <label style={labelStyle}>
+                품종 <span style={reqStyle}>*</span>
               </label>
-              <input 
-                type="text" 
-                name="breed" 
-                value={form.breed} 
-                onChange={handleChange} 
-                placeholder="예: 말티즈, 포메라니안 (모를 경우 믹스)" 
-                style={{ 
-                  width: '100%', 
-                  height: '48px', 
-                  padding: '0 16px', 
-                  borderRadius: '16px', 
-                  border: '1.5px solid #e2e8f0', 
-                  backgroundColor: '#f8fafc', 
-                  fontSize: '14px', 
-                  color: '#1e293b', 
-                  boxSizing: 'border-box',
-                  outline: 'none',
-                  transition: 'border-color 0.2s, background-color 0.2s'
-                }}
-                onFocus={(e) => { e.target.style.borderColor = '#5F50A9'; e.target.style.backgroundColor = '#ffffff'; }}
-                onBlur={(e) => { e.target.style.borderColor = '#e2e8f0'; e.target.style.backgroundColor = '#f8fafc'; }}
+              <input
+                type="text"
+                name="breed"
+                value={form.breed}
+                onChange={handleChange}
+                placeholder="예: 말티즈, 포메라니안 (모를 경우 믹스)"
+                style={inputBase}
+                onFocus={focusOn}
+                onBlur={focusOff}
               />
             </div>
           </div>
@@ -1048,94 +996,70 @@ function ProfilePage() {
           {/* 4. 생년월일 & 생일을 몰라요 */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <label style={{ fontSize: '13px', fontWeight: '700', color: '#334155' }}>
-                생년월일 <span style={{ color: '#ef4444' }}>*</span>
+              <label style={{ fontSize: '13px', fontWeight: '700', color: '#2B2540' }}>
+                생년월일 <span style={reqStyle}>*</span>
               </label>
-              <label style={{ 
-                display: 'inline-flex', 
-                alignItems: 'center', 
-                gap: '6px', 
-                padding: '4px 12px', 
-                borderRadius: '50px', 
-                backgroundColor: form.unknownBirth ? '#F3EEFA' : '#f1f5f9', 
-                color: form.unknownBirth ? '#5F50A9' : '#64748b', 
-                border: form.unknownBirth ? '1px solid #5F50A9' : '1px solid #e2e8f0',
-                fontSize: '12px', 
-                fontWeight: '700', 
+              <label style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '4px 12px',
+                borderRadius: '50px',
+                backgroundColor: form.unknownBirth ? '#F3EEFA' : '#ffffff',
+                color: form.unknownBirth ? '#3F3480' : '#5A5470',
+                border: form.unknownBirth ? '1.5px solid #5F50A9' : '1.5px solid #E3DAF1',
+                fontSize: '12px',
+                fontWeight: '700',
                 cursor: 'pointer',
-                transition: 'all 0.2s'
+                transition: 'all 0.15s'
               }}>
-                <input 
-                  type="checkbox" 
-                  checked={form.unknownBirth} 
-                  onChange={(e) => setForm((prev) => ({ ...prev, unknownBirth: e.target.checked }))} 
+                <input
+                  type="checkbox"
+                  checked={form.unknownBirth}
+                  onChange={(e) => setForm((prev) => ({ ...prev, unknownBirth: e.target.checked }))}
                   style={{ accentColor: '#5F50A9', cursor: 'pointer' }}
                 />
-                🎂 생일을 몰라요
+                생일을 몰라요
               </label>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: '10px' }}>
-              <select 
-                name="birthYear" 
-                value={form.birthYear} 
-                onChange={handleChange} 
+              <select
+                name="birthYear"
+                value={form.birthYear}
+                onChange={handleChange}
                 disabled={form.unknownBirth}
-                style={{ 
-                  height: '48px', 
-                  borderRadius: '16px', 
-                  border: '1.5px solid #e2e8f0', 
-                  backgroundColor: form.unknownBirth ? '#f1f5f9' : '#f8fafc', 
-                  padding: '0 14px', 
-                  fontSize: '14px', 
-                  color: form.unknownBirth ? '#94a3b8' : '#1e293b',
-                  outline: 'none',
-                  cursor: form.unknownBirth ? 'not-allowed' : 'pointer'
-                }}
+                style={selectStyle(form.unknownBirth)}
+                onFocus={focusOn}
+                onBlur={focusOff}
               >
                 {years.map((y) => (
                   <option key={y} value={y}>{y}년</option>
                 ))}
               </select>
 
-              <select 
-                name="birthMonth" 
-                value={form.birthMonth} 
-                onChange={handleChange} 
+              <select
+                name="birthMonth"
+                value={form.birthMonth}
+                onChange={handleChange}
                 disabled={form.unknownBirth}
-                style={{ 
-                  height: '48px', 
-                  borderRadius: '16px', 
-                  border: '1.5px solid #e2e8f0', 
-                  backgroundColor: form.unknownBirth ? '#f1f5f9' : '#f8fafc', 
-                  padding: '0 14px', 
-                  fontSize: '14px', 
-                  color: form.unknownBirth ? '#94a3b8' : '#1e293b',
-                  outline: 'none',
-                  cursor: form.unknownBirth ? 'not-allowed' : 'pointer'
-                }}
+                style={selectStyle(form.unknownBirth)}
+                onFocus={focusOn}
+                onBlur={focusOff}
               >
                 {months.map((m) => (
                   <option key={m} value={m}>{m}월</option>
                 ))}
               </select>
 
-              <select 
-                name="birthDay" 
-                value={form.birthDay} 
-                onChange={handleChange} 
+              <select
+                name="birthDay"
+                value={form.birthDay}
+                onChange={handleChange}
                 disabled={form.unknownBirth}
-                style={{ 
-                  height: '48px', 
-                  borderRadius: '16px', 
-                  border: '1.5px solid #e2e8f0', 
-                  backgroundColor: form.unknownBirth ? '#f1f5f9' : '#f8fafc', 
-                  padding: '0 14px', 
-                  fontSize: '14px', 
-                  color: form.unknownBirth ? '#94a3b8' : '#1e293b',
-                  outline: 'none',
-                  cursor: form.unknownBirth ? 'not-allowed' : 'pointer'
-                }}
+                style={selectStyle(form.unknownBirth)}
+                onFocus={focusOn}
+                onBlur={focusOff}
               >
                 {days.map((d) => (
                   <option key={d} value={d}>{d}일</option>
@@ -1146,38 +1070,27 @@ function ProfilePage() {
 
           {/* 5. 체중 및 체형 크기 분류 */}
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#334155', marginBottom: '8px' }}>
-              체중 (kg) 및 크기 분류 <span style={{ color: '#ef4444' }}>*</span>
+            <label style={labelStyle}>
+              체중 (kg) 및 크기 분류 <span style={reqStyle}>*</span>
             </label>
             <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
               <div style={{ position: 'relative', flex: 1, minWidth: '160px' }}>
-                <input 
-                  type="number" 
-                  step="0.1" 
-                  name="weight" 
-                  value={form.weight} 
-                  onChange={handleWeightChange} 
-                  placeholder="예: 4.5" 
-                  style={{ 
-                    width: '100%', 
-                    height: '48px', 
-                    padding: '0 45px 0 16px', 
-                    borderRadius: '16px', 
-                    border: '1.5px solid #e2e8f0', 
-                    backgroundColor: '#f8fafc', 
-                    fontSize: '14px', 
-                    color: '#1e293b', 
-                    boxSizing: 'border-box',
-                    outline: 'none'
-                  }}
-                  onFocus={(e) => { e.target.style.borderColor = '#5F50A9'; e.target.style.backgroundColor = '#ffffff'; }}
-                  onBlur={(e) => { e.target.style.borderColor = '#e2e8f0'; e.target.style.backgroundColor = '#f8fafc'; }}
+                <input
+                  type="number"
+                  step="0.1"
+                  name="weight"
+                  value={form.weight}
+                  onChange={handleWeightChange}
+                  placeholder="예: 4.5"
+                  style={{ ...inputBase, padding: '0 45px 0 16px' }}
+                  onFocus={focusOn}
+                  onBlur={focusOff}
                 />
-                <span style={{ position: 'absolute', right: '16px', top: '50%', transform: 'translateY(-50%)', fontSize: '13px', color: '#64748b', fontWeight: '700' }}>
+                <span style={{ position: 'absolute', right: '16px', top: '50%', transform: 'translateY(-50%)', fontSize: '13px', color: '#6A6480', fontWeight: '700' }}>
                   kg
                 </span>
               </div>
-              
+
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 {[
                   { label: '소형', desc: '10kg 미만' },
@@ -1191,24 +1104,25 @@ function ProfilePage() {
                       type="button"
                       onClick={() => handleSizeClick(item.label)}
                       style={{
-                        padding: '10px 16px',
-                        borderRadius: '14px',
-                        border: isActive ? '1.5px solid #5F50A9' : '1.5px solid #e2e8f0',
-                        backgroundColor: isActive ? '#5F50A9' : '#f8fafc',
-                        color: isActive ? '#ffffff' : '#475569',
+                        minHeight: '52px',
+                        padding: '8px 16px',
+                        borderRadius: '12px',
+                        border: isActive ? '1.5px solid #5F50A9' : '1.5px solid #E3DAF1',
+                        backgroundColor: isActive ? '#5F50A9' : '#ffffff',
+                        color: isActive ? '#ffffff' : '#5A5470',
                         fontWeight: '700',
                         cursor: 'pointer',
                         fontSize: '13px',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
+                        justifyContent: 'center',
                         gap: '2px',
-                        boxShadow: isActive ? '0 3px 10px rgba(95, 80, 169, 0.2)' : 'none',
-                        transition: 'all 0.2s'
+                        transition: 'border-color 0.15s, background-color 0.15s'
                       }}
                     >
                       <span>{item.label}</span>
-                      <span style={{ fontSize: '10px', opacity: isActive ? 0.9 : 0.6, fontWeight: 'normal' }}>
+                      <span style={{ fontSize: '10px', opacity: isActive ? 0.9 : 0.7, fontWeight: '500' }}>
                         {item.desc}
                       </span>
                     </button>
@@ -1216,24 +1130,20 @@ function ProfilePage() {
                 })}
               </div>
             </div>
-            <p style={{ margin: '6px 0 0 0', fontSize: '12px', color: '#94a3b8' }}>
-              💡 체중을 입력하면 크기가 자동 판별되며, 직접 버튼을 눌러 지정할 수도 있습니다.
+            <p style={{ margin: '8px 0 0 0', fontSize: '12px', color: '#6A6480' }}>
+              체중을 입력하면 크기가 자동 판별되며, 직접 버튼을 눌러 지정할 수도 있습니다.
             </p>
           </div>
 
-          {/* 6. 동반 시 구비 가능한 용품 (인터랙티브 태그 칩) */}
+          {/* 6. 동반 시 구비 가능한 용품 */}
           <div>
-            <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#334155', marginBottom: '8px' }}>
-              동반 시 구비 가능한 용품 선택 <span style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 'normal' }}>(선택)</span>
+            <label style={labelStyle}>
+              동반 시 구비 가능한 용품 선택 <span style={{ fontSize: '12px', color: '#6A6480', fontWeight: '500' }}>(선택)</span>
             </label>
-            <div style={{ 
-              display: 'flex', 
-              flexWrap: 'wrap', 
-              gap: '10px', 
-              backgroundColor: '#f8fafc', 
-              padding: '16px', 
-              borderRadius: '20px', 
-              border: '1px solid #e2e8f0' 
+            <div style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '10px'
             }}>
               {availableSupplies.map((item) => {
                 const checked = form.supplies.includes(item);
@@ -1246,104 +1156,97 @@ function ProfilePage() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '6px',
-                      padding: '8px 16px',
+                      minHeight: '44px',
+                      padding: '0 18px',
                       borderRadius: '50px',
                       fontSize: '13px',
-                      fontWeight: checked ? '800' : '600',
+                      fontWeight: checked ? '700' : '600',
                       cursor: 'pointer',
-                      border: checked ? '1.5px solid #5F50A9' : '1.5px solid #e2e8f0',
-                      backgroundColor: checked ? '#5F50A9' : '#ffffff',
-                      color: checked ? '#ffffff' : '#475569',
-                      boxShadow: checked ? '0 3px 8px rgba(95, 80, 169, 0.25)' : '0 1px 3px rgba(0,0,0,0.03)',
-                      transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)'
+                      border: checked ? '1.5px solid #5F50A9' : '1.5px solid #E3DAF1',
+                      backgroundColor: checked ? '#F3EEFA' : '#ffffff',
+                      color: checked ? '#3F3480' : '#5A5470',
+                      transition: 'border-color 0.15s, background-color 0.15s'
                     }}
                   >
-                    <span>{checked ? '✓' : '+'}</span>
+                    {checked && <span>✓</span>}
                     <span>{item}</span>
                   </button>
                 );
               })}
             </div>
-            <p style={{ margin: '6px 0 0 0', fontSize: '12px', color: '#94a3b8' }}>
-              💡 장소별 출입 조건(입마개, 케이지, 이동장 필수 등)을 판별할 때 활용됩니다.
+            <p style={{ margin: '8px 0 0 0', fontSize: '12px', color: '#6A6480' }}>
+              장소별 출입 조건(입마개, 케이지, 이동장 필수 등)을 판별할 때 활용됩니다.
             </p>
           </div>
 
           {/* 7. 액션 버튼 영역 */}
           <div style={{ display: 'flex', gap: '12px', marginTop: '10px', flexWrap: 'wrap' }}>
-            <button 
-              type="submit" 
-              className="brand-btn" 
-              style={{ 
-                flex: 1, 
-                minWidth: '200px', 
-                height: '52px',
-                padding: '0 24px', 
-                backgroundColor: '#5F50A9', 
-                color: '#ffffff', 
-                border: 'none', 
-                borderRadius: '50px', 
-                fontSize: '15px', 
-                cursor: 'pointer', 
-                fontWeight: '800',
+            <button
+              type="submit"
+              className="brand-btn"
+              style={{
+                flex: 1,
+                minWidth: '200px',
+                minHeight: '56px',
+                padding: '0 24px',
+                backgroundColor: '#5F50A9',
+                color: '#ffffff',
+                border: 'none',
+                borderRadius: '14px',
+                fontSize: '15px',
+                cursor: 'pointer',
+                fontWeight: '700',
                 letterSpacing: '-0.2px',
-                boxShadow: '0 8px 24px rgba(95, 80, 169, 0.3)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '8px',
-                transition: 'all 0.2s ease'
+                gap: '8px'
               }}
             >
-              <span>🐾</span>
               <span>{editingPetId ? '프로필 수정 완료하기' : (user ? '새 프로필 등록 완료하기' : '체험용 프로필 등록하기 (임시)')}</span>
             </button>
 
             {!user && !editingPetId && (
-              <button 
-                type="button" 
-                className="brand-btn" 
-                onClick={handleLoginAndSave} 
-                style={{ 
-                  flex: 1, 
-                  minWidth: '220px', 
-                  height: '52px',
-                  padding: '0 24px', 
-                  backgroundColor: '#4285F4', 
-                  color: 'white', 
-                  border: 'none', 
-                  borderRadius: '50px', 
-                  fontSize: '15px', 
-                  cursor: 'pointer', 
-                  fontWeight: '800',
-                  boxShadow: '0 6px 18px rgba(66, 133, 244, 0.3)',
+              <button
+                type="button"
+                className="brand-btn"
+                onClick={handleLoginAndSave}
+                style={{
+                  flex: 1,
+                  minWidth: '220px',
+                  minHeight: '56px',
+                  padding: '0 24px',
+                  backgroundColor: '#ffffff',
+                  color: '#5F50A9',
+                  border: '1.5px solid #5F50A9',
+                  borderRadius: '14px',
+                  fontSize: '15px',
+                  cursor: 'pointer',
+                  fontWeight: '700',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '8px',
-                  transition: 'all 0.2s ease'
+                  gap: '8px'
                 }}
               >
-                <span>🔑</span>
                 <span>구글 로그인하고 프로필 저장하기</span>
               </button>
             )}
 
             {editingPetId && (
-              <button 
+              <button
                 type="button"
                 onClick={handleCancelEdit}
-                style={{ 
-                  height: '52px',
-                  padding: '0 24px', 
-                  backgroundColor: '#f1f5f9', 
-                  color: '#475569', 
-                  border: '1.5px solid #e2e8f0', 
-                  borderRadius: '50px', 
-                  fontSize: '14px', 
-                  cursor: 'pointer', 
-                  fontWeight: '700',
-                  transition: 'all 0.2s ease'
+                style={{
+                  minHeight: '56px',
+                  padding: '0 24px',
+                  backgroundColor: '#ffffff',
+                  color: '#5A5470',
+                  border: '1.5px solid #E3DAF1',
+                  borderRadius: '14px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  fontWeight: '700'
                 }}
               >
                 수정 취소
@@ -1357,61 +1260,59 @@ function ProfilePage() {
       {showModal && (
         <div style={{
           position: 'fixed', top: 0, left: 0, width: '100%', height: '100%',
-          backgroundColor: 'rgba(0, 0, 0, 0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000
+          backgroundColor: 'rgba(43, 37, 64, 0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000
         }}>
           <div style={{
-            backgroundColor: '#fff', width: '90%', maxWidth: '420px', padding: '30px',
-            borderRadius: '16px', boxShadow: '0 10px 25px rgba(0,0,0,0.2)', position: 'relative', textAlign: 'center'
+            backgroundColor: '#fff', width: '90%', maxWidth: '420px', padding: '32px 30px 30px',
+            borderRadius: '24px', border: '1.5px solid #EEE8F7', position: 'relative', textAlign: 'center'
           }}>
-            <button 
+            <button
               onClick={() => setShowModal(false)}
-              style={{ position: 'absolute', top: '15px', right: '15px', background: 'none', border: 'none', fontSize: '18px', cursor: 'pointer', color: '#888' }}
+              style={{ position: 'absolute', top: '15px', right: '15px', background: 'none', border: 'none', fontSize: '18px', cursor: 'pointer', color: '#6A6480' }}
             >
               ✕
             </button>
 
-            <div style={{ fontSize: '48px', marginBottom: '10px' }}>🐶</div>
+            <h3 style={{ marginTop: 0, color: '#2B2540', fontSize: '20px', fontWeight: '800', marginBottom: '10px' }}>프로필 등록 완료</h3>
 
-            <h3 style={{ marginTop: 0, color: '#1e293b', fontSize: '20px', marginBottom: '8px' }}>프로필 등록 완료!</h3>
-            
             {modalType === 'selectPrimary' ? (
               <div style={{ marginBottom: '20px' }}>
-                <p style={{ fontSize: '14px', color: '#64748b', margin: '0 0 14px 0' }}>
+                <p style={{ fontSize: '14px', color: '#5A5470', margin: '0 0 14px 0' }}>
                   이미 등록된 반려동물이 있습니다.<br />방문 판정에 사용할 <strong>대표 반려동물</strong>을 선택해주세요.
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '150px', overflowY: 'auto' }}>
                   {pets.map((p) => (
-                    <div 
+                    <div
                       key={p.id}
                       onClick={(e) => handleSetPrimary(p.id, e)}
                       style={{
-                        padding: '10px', borderRadius: '8px', cursor: 'pointer',
-                        backgroundColor: p.isPrimary ? '#f0fdf4' : '#f8fafc',
-                        border: p.isPrimary ? '1.5px solid #16a34a' : '1px solid #e2e8f0',
+                        padding: '10px 12px', borderRadius: '12px', cursor: 'pointer',
+                        backgroundColor: p.isPrimary ? '#F3EEFA' : '#ffffff',
+                        border: p.isPrimary ? '1.5px solid #5F50A9' : '1.5px solid #E3DAF1',
                         display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '14px'
                       }}
                     >
-                      <span style={{ fontWeight: 'bold', color: '#1e293b' }}>{p.name} ({p.breed})</span>
-                      <span style={{ color: p.isPrimary ? '#16a34a' : '#94a3b8', fontWeight: 'bold' }}>
-                        {p.isPrimary ? '⭐ 대표 설정됨' : '선택하기'}
+                      <span style={{ fontWeight: '700', color: '#2B2540' }}>{p.name} ({p.breed})</span>
+                      <span style={{ color: p.isPrimary ? '#5F50A9' : '#6A6480', fontWeight: '700' }}>
+                        {p.isPrimary ? '대표 설정됨' : '선택하기'}
                       </span>
                     </div>
                   ))}
                 </div>
               </div>
             ) : (
-              <p style={{ fontSize: '14px', color: '#16a34a', fontWeight: 'bold', marginBottom: '24px' }}>
-                ✨ {registeredPetName}이(가) 대표 반려동물로 설정되었습니다!
+              <p style={{ fontSize: '14px', color: '#5F50A9', fontWeight: '700', marginBottom: '24px' }}>
+                {registeredPetName}이(가) 대표 반려동물로 설정되었습니다!
               </p>
             )}
 
-            <button 
+            <button
               type="button"
               onClick={() => {
                 setShowModal(false);
                 navigate('/search');
               }}
-              style={{ width: '100%', padding: '12px', backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '24px', fontWeight: 'bold', fontSize: '15px', cursor: 'pointer', boxShadow: '0 4px 10px rgba(37,99,235,0.2)' }}
+              style={{ width: '100%', minHeight: '52px', padding: '12px', backgroundColor: '#5F50A9', color: 'white', border: 'none', borderRadius: '14px', fontWeight: '700', fontSize: '15px', cursor: 'pointer' }}
             >
               같이 갈 수 있는 관광지 탐색 페이지로 이동 →
             </button>
@@ -1419,17 +1320,16 @@ function ProfilePage() {
         </div>
       )}
 
-      {/* 🐾 반려동물 삭제 확인 팝업 모달 */}
+      {/* 반려동물 삭제 확인 팝업 모달 */}
       {petToDelete && (
-        <div 
+        <div
           style={{
             position: 'fixed',
             top: 0,
             left: 0,
             width: '100%',
             height: '100%',
-            backgroundColor: 'rgba(15, 23, 42, 0.6)',
-            backdropFilter: 'blur(4px)',
+            backgroundColor: 'rgba(43, 37, 64, 0.5)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -1439,81 +1339,62 @@ function ProfilePage() {
           }}
           onClick={() => !isDeleting && setPetToDelete(null)}
         >
-          <div 
+          <div
             style={{
               backgroundColor: '#ffffff',
               width: '100%',
               maxWidth: '380px',
               padding: '28px 24px 24px 24px',
               borderRadius: '24px',
-              boxShadow: '0 20px 40px rgba(0, 0, 0, 0.2)',
+              border: '1.5px solid #EEE8F7',
               position: 'relative',
               textAlign: 'center',
               boxSizing: 'border-box'
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ 
-              width: '56px', 
-              height: '56px', 
-              borderRadius: '50%', 
-              backgroundColor: '#fee2e2', 
-              color: '#ef4444', 
-              fontSize: '26px', 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center', 
-              margin: '0 auto 16px auto',
-              boxShadow: '0 4px 12px rgba(239, 68, 68, 0.18)'
-            }}>
-              🗑️
-            </div>
-
-            <h3 style={{ margin: '0 0 8px 0', color: '#1e293b', fontSize: '19px', fontWeight: '800', letterSpacing: '-0.3px' }}>
+            <h3 style={{ margin: '0 0 8px 0', color: '#2B2540', fontSize: '19px', fontWeight: '800', letterSpacing: '-0.3px' }}>
               반려동물 프로필 삭제
             </h3>
 
-            <p style={{ margin: '0 0 24px 0', fontSize: '14px', color: '#64748b', lineHeight: '1.55', wordBreak: 'keep-all' }}>
-              정말로 <strong style={{ color: '#1e293b' }}>"{petToDelete.name}"</strong>의 프로필을 삭제하시겠습니까?<br />
-              <span style={{ fontSize: '12.5px', color: '#ef4444' }}>삭제된 정보는 다시 복구할 수 없습니다.</span>
+            <p style={{ margin: '0 0 24px 0', fontSize: '14px', color: '#5A5470', lineHeight: '1.55', wordBreak: 'keep-all' }}>
+              정말로 <strong style={{ color: '#2B2540' }}>"{petToDelete.name}"</strong>의 프로필을 삭제하시겠습니까?<br />
+              <span style={{ fontSize: '12.5px', color: '#C2410C' }}>삭제된 정보는 다시 복구할 수 없습니다.</span>
             </p>
 
             <div style={{ display: 'flex', gap: '10px' }}>
-              <button 
+              <button
                 type="button"
                 disabled={isDeleting}
                 onClick={() => setPetToDelete(null)}
-                style={{ 
-                  flex: 1, 
-                  height: '46px', 
-                  backgroundColor: '#f1f5f9', 
-                  color: '#475569', 
-                  border: '1.5px solid #e2e8f0', 
-                  borderRadius: '14px', 
-                  fontSize: '14px', 
-                  fontWeight: '700', 
-                  cursor: isDeleting ? 'not-allowed' : 'pointer',
-                  transition: 'all 0.15s ease'
+                style={{
+                  flex: 1,
+                  minHeight: '48px',
+                  backgroundColor: '#ffffff',
+                  color: '#5A5470',
+                  border: '1.5px solid #E3DAF1',
+                  borderRadius: '14px',
+                  fontSize: '14px',
+                  fontWeight: '700',
+                  cursor: isDeleting ? 'not-allowed' : 'pointer'
                 }}
               >
                 취소
               </button>
-              <button 
+              <button
                 type="button"
                 disabled={isDeleting}
                 onClick={handleConfirmDelete}
-                style={{ 
-                  flex: 1, 
-                  height: '46px', 
-                  backgroundColor: '#ef4444', 
-                  color: '#ffffff', 
-                  border: 'none', 
-                  borderRadius: '14px', 
-                  fontSize: '14px', 
-                  fontWeight: '800', 
-                  cursor: isDeleting ? 'not-allowed' : 'pointer',
-                  boxShadow: '0 4px 14px rgba(239, 68, 68, 0.35)',
-                  transition: 'all 0.15s ease'
+                style={{
+                  flex: 1,
+                  minHeight: '48px',
+                  backgroundColor: '#C2410C',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '14px',
+                  fontSize: '14px',
+                  fontWeight: '700',
+                  cursor: isDeleting ? 'not-allowed' : 'pointer'
                 }}
               >
                 {isDeleting ? '삭제 중...' : '삭제하기'}

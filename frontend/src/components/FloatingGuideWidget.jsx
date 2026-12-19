@@ -12,9 +12,9 @@ const guideSteps = [
     desc: '다양한 카테고리와 인기 관광지를 바로 확인하고, 원하는 키워드로 검색해보세요.',
     path: '/',
     btnText: '홈으로 이동하기',
-    textColor: '#6B589C',
-    tagBg: '#F3EFFF',
-    btnBg: 'linear-gradient(135deg, #9F8BD0 0%, #7E69B8 100%)'
+    textColor: '#3F3480',
+    tagBg: '#F3EEFA',
+    btnBg: '#5F50A9'
   },
   {
     id: 'profile',
@@ -24,9 +24,9 @@ const guideSteps = [
     desc: '반려동물 프로필을 등록하면, 관광지별 동반 출입 가능 여부를 바로 확인할 수 있어요.',
     path: '/profile',
     btnText: '프로필 등록하러 가기',
-    textColor: '#C26D45',
-    tagBg: '#FFF2EB',
-    btnBg: 'linear-gradient(135deg, #F6A57E 0%, #E37B50 100%)'
+    textColor: '#3F3480',
+    tagBg: '#F3EEFA',
+    btnBg: '#5F50A9'
   },
   {
     id: 'search',
@@ -36,9 +36,9 @@ const guideSteps = [
     desc: '반려동물 동반 출입 판정을 확인하고, 관광지를 누르면 관광지별 상세페이지를 볼 수 있어요.',
     path: '/search',
     btnText: '관광지 탐색하기',
-    textColor: '#3A7EC4',
-    tagBg: '#EEF6FF',
-    btnBg: 'linear-gradient(135deg, #7CB6F2 0%, #4D96E4 100%)'
+    textColor: '#3F3480',
+    tagBg: '#F3EEFA',
+    btnBg: '#5F50A9'
   },
   {
     id: 'map',
@@ -48,9 +48,9 @@ const guideSteps = [
     desc: '가고 싶은 장소들을 담아 지도 위 선으로 잇고 최적 이동 동선을 완성하세요.',
     path: '/map',
     btnText: '동선 플래너 가기',
-    textColor: '#2E8F67',
-    tagBg: '#EAF8F1',
-    btnBg: 'linear-gradient(135deg, #6ECBA1 0%, #40A87C 100%)'
+    textColor: '#3F3480',
+    tagBg: '#F3EEFA',
+    btnBg: '#5F50A9'
   },
   {
     id: 'favorites',
@@ -60,9 +60,9 @@ const guideSteps = [
     desc: '마음에 드는 장소에 핑크 하트를 눌러 보관하고 언제든 모아보세요.',
     path: '/favorites',
     btnText: '즐겨찾기 보러가기',
-    textColor: '#C44E7E',
-    tagBg: '#FFF0F6',
-    btnBg: 'linear-gradient(135deg, #F89BBF 0%, #E26895 100%)'
+    textColor: '#3F3480',
+    tagBg: '#F3EEFA',
+    btnBg: '#5F50A9'
   },
   {
     id: 'support',
@@ -72,9 +72,9 @@ const guideSteps = [
     desc: '서비스 업데이트 소식과 대표 펫 설정 기준 등 자주 묻는 질문을 확인하세요.',
     path: '/support',
     btnText: '고객센터 바로가기',
-    textColor: '#725AA6',
-    tagBg: '#F5EFFF',
-    btnBg: 'linear-gradient(135deg, #B59DE4 0%, #8E73C8 100%)'
+    textColor: '#3F3480',
+    tagBg: '#F3EEFA',
+    btnBg: '#5F50A9'
   }
 ];
 
@@ -226,22 +226,12 @@ export default function FloatingGuideWidget() {
   return (
     <>
       <style>{`
-        @keyframes miniBubbleIn {
-          from { opacity: 0; transform: translateY(8px) scale(0.95); }
-          to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes scrollTopFadeIn {
-          from { opacity: 0; transform: translateY(12px) scale(0.9); }
-          to { opacity: 1; transform: translateY(0) scale(1); }
-        }
         .scroll-to-top-btn {
-          transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, background-color 0.18s ease;
+          transition: box-shadow 0.18s ease, background-color 0.18s ease;
         }
         .scroll-to-top-btn:hover {
-          transform: translateY(-3px) scale(1.06);
-          background-color: #FBF9FD !important;
-          box-shadow: 0 10px 24px rgba(95, 80, 169, 0.32), 0 3px 8px rgba(0, 0, 0, 0.06) !important;
-          border-color: rgba(95, 80, 169, 0.5) !important;
+          background-color: #F3EEFA !important;
+          box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14) !important;
         }
         .floating-guide-container {
           position: fixed;
@@ -262,10 +252,9 @@ export default function FloatingGuideWidget() {
           width: 275px;
           background-color: #ffffff;
           border-radius: 20px;
-          box-shadow: 0 15px 35px -8px rgba(126, 105, 184, 0.22), 0 4px 12px rgba(0, 0, 0, 0.05);
-          border: 1px solid rgba(226, 232, 240, 0.85);
+          box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14);
+          border: 1.5px solid #EEE8F7;
           padding: 14px 16px 12px 16px;
-          animation: miniBubbleIn 0.2s ease-out forwards;
           box-sizing: border-box;
           transition: bottom 0.25s ease;
         }
@@ -297,8 +286,8 @@ export default function FloatingGuideWidget() {
             bottom: calc(184px + env(safe-area-inset-bottom, 8px)) !important;
           }
           .mini-guide-btn {
-            width: 48px !important;
-            height: 48px !important;
+            width: 52px !important;
+            height: 52px !important;
             padding: 0 !important;
           }
           .mini-guide-paw {
@@ -306,8 +295,8 @@ export default function FloatingGuideWidget() {
             line-height: 1 !important;
           }
           .mini-guide-text {
-            font-size: 9px !important;
-            font-weight: 900 !important;
+            font-size: 11px !important;
+            font-weight: 700 !important;
             letter-spacing: -0.4px !important;
             margin-top: 1px !important;
             white-space: nowrap !important;
@@ -317,24 +306,15 @@ export default function FloatingGuideWidget() {
           }
         }
 
-        .scroll-to-top-btn {
-          transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
-        }
-        .scroll-to-top-btn:hover {
-          transform: translateY(-3px) scale(1.08) !important;
-          background-color: #F3EEFA !important;
-          box-shadow: 0 8px 22px rgba(95, 80, 169, 0.35) !important;
-        }
         .mini-guide-btn {
-          transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+          transition: box-shadow 0.2s ease;
         }
         .mini-guide-btn:hover {
-          transform: scale(1.08) !important;
-          box-shadow: 0 8px 22px rgba(159, 139, 208, 0.5) !important;
+          box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14) !important;
         }
         .mini-nav-btn {
-          background: #f8fafc;
-          border: 1px solid #f1f5f9;
+          background: #ffffff;
+          border: 1.5px solid #EEE8F7;
           border-radius: 50%;
           width: 24px;
           height: 24px;
@@ -342,15 +322,14 @@ export default function FloatingGuideWidget() {
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          color: #64748b;
+          color: #6A6480;
           font-size: 13px;
-          font-weight: bold;
+          font-weight: 700;
           transition: all 0.15s ease;
         }
         .mini-nav-btn:hover {
-          background: #e2e8f0;
-          color: #1e293b;
-          transform: scale(1.08);
+          background: #F3EEFA;
+          color: #3F3480;
         }
         .mini-guide-dot {
           height: 5px;
@@ -359,11 +338,10 @@ export default function FloatingGuideWidget() {
           transition: all 0.2s ease;
         }
         .mini-action-btn {
-          transition: transform 0.15s ease, filter 0.15s ease;
+          transition: box-shadow 0.15s ease;
         }
         .mini-action-btn:hover {
-          transform: translateY(-1px);
-          filter: brightness(0.96);
+          box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14);
         }
       `}</style>
 
@@ -383,18 +361,17 @@ export default function FloatingGuideWidget() {
               height: 0,
               borderLeft: '8px solid transparent',
               borderRight: '8px solid transparent',
-              borderTop: '8px solid #ffffff',
-              filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.05))'
+              borderTop: '8px solid #ffffff'
             }}
           />
 
           {/* 상단 헤더 (스텝 카운터 + 태그 + 닫기) */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-              <span style={{ fontSize: '11.5px', fontWeight: '800', color: '#7E69B8', backgroundColor: '#F3EFFF', padding: '3px 8px', borderRadius: '50px' }}>
+              <span style={{ fontSize: '11.5px', fontWeight: '700', color: '#3F3480', backgroundColor: '#F3EEFA', padding: '3px 8px', borderRadius: '50px' }}>
                 {currentStep + 1} / {guideSteps.length}
               </span>
-              <span style={{ fontSize: '11.5px', fontWeight: '800', color: current.textColor, backgroundColor: current.tagBg, padding: '3px 8px', borderRadius: '50px' }}>
+              <span style={{ fontSize: '11.5px', fontWeight: '700', color: current.textColor, backgroundColor: current.tagBg, padding: '3px 8px', borderRadius: '50px' }}>
                 {current.tag}
               </span>
             </div>
@@ -404,7 +381,7 @@ export default function FloatingGuideWidget() {
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#94a3b8',
+                color: '#6A6480',
                 fontSize: '14px',
                 cursor: 'pointer',
                 padding: '2px',
@@ -413,8 +390,8 @@ export default function FloatingGuideWidget() {
                 justifyContent: 'center',
                 lineHeight: 1
               }}
-              onMouseOver={(e) => (e.currentTarget.style.color = '#1e293b')}
-              onMouseOut={(e) => (e.currentTarget.style.color = '#94a3b8')}
+              onMouseOver={(e) => (e.currentTarget.style.color = '#2B2540')}
+              onMouseOut={(e) => (e.currentTarget.style.color = '#6A6480')}
               title="닫기"
             >
               ✕
@@ -424,13 +401,13 @@ export default function FloatingGuideWidget() {
           {/* 슬라이드 본문 */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '12px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ fontSize: '19px', lineHeight: 1 }}>{current.icon}</span>
-              <h4 style={{ margin: 0, fontSize: '15.5px', fontWeight: '800', color: '#1e293b' }}>
+              
+              <h4 style={{ margin: 0, fontSize: '15.5px', fontWeight: '800', color: '#2B2540' }}>
                 {current.title}
               </h4>
             </div>
 
-            <p style={{ margin: 0, fontSize: '13px', color: '#64748b', lineHeight: '1.5', minHeight: '38px', wordBreak: 'keep-all' }}>
+            <p style={{ margin: 0, fontSize: '13px', color: '#5A5470', lineHeight: '1.5', minHeight: '38px', wordBreak: 'keep-all' }}>
               {current.desc}
             </p>
           </div>
@@ -444,18 +421,18 @@ export default function FloatingGuideWidget() {
                 style={{
                   width: '100%',
                   padding: '8px 10px',
-                  borderRadius: '50px',
-                  border: '1.5px solid #e2e8f0',
+                  minHeight: '44px',
+                  borderRadius: '12px',
+                  border: '1.5px solid #E3DAF1',
                   background: '#ffffff',
-                  color: '#1e293b',
+                  color: '#2B2540',
                   fontSize: '13px',
-                  fontWeight: '800',
+                  fontWeight: '700',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '6px',
-                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
                   marginBottom: '4px'
                 }}
               >
@@ -465,9 +442,9 @@ export default function FloatingGuideWidget() {
                   <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
                   <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
                 </svg>
-                <span style={{ color: '#1e293b', fontWeight: '800' }}>Google 로그인하기</span>
+                <span style={{ color: '#2B2540', fontWeight: '700' }}>Google 로그인하기</span>
               </button>
-              <div style={{ textAlign: 'center', fontSize: '11.5px', color: '#94a3b8', marginBottom: '10px' }}>
+              <div style={{ textAlign: 'center', fontSize: '11.5px', color: '#6A6480', marginBottom: '10px' }}>
                 ※ 즐겨찾기는 로그인 후 이용 가능합니다
               </div>
             </div>
@@ -478,18 +455,18 @@ export default function FloatingGuideWidget() {
               style={{
                 width: '100%',
                 padding: '8px 10px',
-                borderRadius: '50px',
+                minHeight: '44px',
+                borderRadius: '12px',
                 border: 'none',
                 background: current.btnBg,
                 color: '#ffffff',
                 fontSize: '13px',
-                fontWeight: '800',
+                fontWeight: '700',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '4px',
-                boxShadow: '0 3px 10px rgba(0,0,0,0.08)',
                 marginBottom: '10px'
               }}
             >
@@ -499,7 +476,7 @@ export default function FloatingGuideWidget() {
           )}
 
           {/* 하단 좌우 넘기기 컨트롤러 & 도트 인디케이터 */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '6px', borderTop: '1px solid #f8fafc' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '6px', borderTop: '1px solid #EEE8F7' }}>
             <button
               className="mini-nav-btn"
               onClick={handlePrev}
@@ -516,7 +493,7 @@ export default function FloatingGuideWidget() {
                   className="mini-guide-dot"
                   onClick={() => setCurrentStep(idx)}
                   style={{
-                    backgroundColor: idx === currentStep ? '#9F8BD0' : '#e2e8f0',
+                    backgroundColor: idx === currentStep ? '#5F50A9' : '#E3DAF1',
                     width: idx === currentStep ? '14px' : '5px'
                   }}
                 />
@@ -551,22 +528,21 @@ export default function FloatingGuideWidget() {
               height: '48px',
               borderRadius: '50%',
               backgroundColor: '#ffffff',
-              border: '1.5px solid rgba(95, 80, 169, 0.25)',
+              border: '1.5px solid #EEE8F7',
               color: '#5F50A9',
               cursor: 'pointer',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 6px 18px rgba(95, 80, 169, 0.22), 0 2px 6px rgba(0, 0, 0, 0.04)',
-              outline: 'none',
-              animation: 'scrollTopFadeIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1)'
+              boxShadow: 'none',
+              outline: 'none'
             }}
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5F50A9" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="18 15 12 9 6 15"></polyline>
             </svg>
-            <span style={{ fontSize: '10px', fontWeight: '900', letterSpacing: '-0.3px', marginTop: '1px', color: '#5F50A9', lineHeight: 1 }}>
+            <span style={{ fontSize: '10px', fontWeight: '700', letterSpacing: '-0.3px', marginTop: '1px', color: '#5F50A9', lineHeight: 1 }}>
               TOP
             </span>
           </button>
@@ -579,29 +555,26 @@ export default function FloatingGuideWidget() {
           onClick={() => setIsOpen(!isOpen)}
           title={isOpen ? '가이드 닫기' : 'PawPass 이용 가이드'}
           style={{
-            width: '48px',
-            height: '48px',
+            width: '56px',
+            height: '56px',
             borderRadius: '50%',
-            background: isOpen 
-              ? '#334155' 
-              : 'linear-gradient(135deg, #C9B6D7 0%, #F6CADD 50%, #C5E0FB 100%)',
-            border: '2px solid #ffffff',
-            color: isOpen ? '#ffffff' : '#4C3B78',
+            background: '#5F50A9',
+            border: 'none',
+            color: '#ffffff',
             cursor: 'pointer',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 6px 18px rgba(159, 139, 208, 0.35)',
+            boxShadow: 'none',
             outline: 'none'
           }}
         >
           {isOpen ? (
-            <span style={{ fontSize: '15px', fontWeight: 'bold' }}>✕</span>
+            <span style={{ fontSize: '16px', fontWeight: '700' }}>✕</span>
           ) : (
             <>
-              <span className="mini-guide-paw" style={{ fontSize: '17px', lineHeight: 1 }}>🐾</span>
-              <span className="mini-guide-text" style={{ fontSize: '10px', fontWeight: '900', letterSpacing: '-0.3px', marginTop: '1px', whiteSpace: 'nowrap', wordBreak: 'keep-all', display: 'inline-block', lineHeight: 1 }}>
+              <span className="mini-guide-text" style={{ fontSize: '12px', fontWeight: '700', letterSpacing: '-0.3px', whiteSpace: 'nowrap', wordBreak: 'keep-all', display: 'inline-block', lineHeight: 1 }}>
                 가이드
               </span>
             </>

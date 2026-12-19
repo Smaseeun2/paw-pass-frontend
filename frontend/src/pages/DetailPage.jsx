@@ -24,7 +24,6 @@ function SpotChecklist() {
   const checklistData = [
     {
       category: '1. 방문 전 필수 확인 사항 (서류 및 규정)',
-      icon: '📄',
       items: [
         { label: '등록증 및 증명서 지참', desc: '내장칩 등록 번호 또는 동물등록증, (필요시) 광견병 예방접종 증명서 지참 여부 확인' },
         { label: '체중 및 견종 제한 재확인', desc: '대형견 출입 가능 여부, 맹견류 제한 규정, 체중 기준(예: 15kg 이하 등) 충족 여부 확인' },
@@ -33,7 +32,6 @@ function SpotChecklist() {
     },
     {
       category: '2. 현장 변수 대비 준비물',
-      icon: '🎒',
       items: [
         { label: '배변 용품 및 매너 툴', desc: '배변봉투, 반려견 전용 물티슈, 실내 마킹 대비 매너벨트(기저귀) 준비' },
         { label: '이동장 및 하네스', desc: '리드줄(목줄/가슴줄) 규정 확인 (자동줄 제한 여부) 및 필요시 전용 이동장(케이지) 또는 유모차 지참' },
@@ -42,7 +40,6 @@ function SpotChecklist() {
     },
     {
       category: '3. 운영 시간 및 변동성 체크',
-      icon: '⏰',
       items: [
         { label: '실시간 영업 정보 확인', desc: '공식 홈페이지나 SNS를 통한 임시 휴무, 대관 행사, 시즌별 운영 시간 변경 여부 최종 확인' },
         { label: '날씨 및 환경 변수 점검', desc: '야외 관광지의 경우 기상 악화(우천, 폭염 등) 시 이용 제한 여부 사전 파악' }
@@ -60,18 +57,17 @@ function SpotChecklist() {
   return (
     <div style={{ 
       backgroundColor: '#ffffff', 
-      borderRadius: '24px', 
-      padding: '28px', 
-      boxShadow: '0 10px 30px rgba(0,0,0,0.04)',
-      border: '1px solid rgba(226, 232, 240, 0.8)',
+      borderRadius: '20px', 
+      padding: '28px', 
+      border: '1.5px solid #EEE8F7',
       marginTop: '28px'
     }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
         <div>
-          <h3 style={{ fontSize: '18px', fontWeight: '800', color: '#1e293b', margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span>✅</span> 헛걸음 방지 사전 체크리스트
+          <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#2B2540', margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            헛걸음 방지 사전 체크리스트
           </h3>
-          <p style={{ margin: 0, fontSize: '13px', color: '#64748b' }}>
+          <p style={{ margin: 0, fontSize: '13px', color: '#6A6480' }}>
             소중한 반려견과 출발하기 전, 필수 준비 항목을 점검해보세요!
           </p>
         </div>
@@ -79,12 +75,12 @@ function SpotChecklist() {
           display: 'inline-flex', 
           alignItems: 'center', 
           gap: '8px', 
-          backgroundColor: '#f8fafc', 
+          backgroundColor: '#F3EEFA', 
           padding: '6px 14px', 
           borderRadius: '20px', 
-          border: '1px solid #e2e8f0',
+          border: '1px solid #E3DAF1',
           fontSize: '12.5px',
-          fontWeight: 'bold',
+          fontWeight: '700',
           color: '#5F50A9'
         }}>
           진행도 {checkedCount}/{totalItemsCount} ({progressPercent}%)
@@ -92,7 +88,7 @@ function SpotChecklist() {
       </div>
 
       {/* 진행 바 */}
-      <div style={{ width: '100%', height: '6px', backgroundColor: '#f1f5f9', borderRadius: '10px', overflow: 'hidden', marginBottom: '24px' }}>
+      <div style={{ width: '100%', height: '6px', backgroundColor: '#F3EEFA', borderRadius: '10px', overflow: 'hidden', marginBottom: '24px' }}>
         <div style={{ 
           width: `${progressPercent}%`, 
           height: '100%', 
@@ -104,8 +100,8 @@ function SpotChecklist() {
       
       {checklistData.map((section, sIdx) => (
         <div key={sIdx} style={{ marginBottom: sIdx === checklistData.length - 1 ? '0' : '20px' }}>
-          <h4 style={{ margin: '0 0 10px 0', fontSize: '14px', color: '#334155', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span>{section.icon}</span> {section.category}
+          <h4 style={{ margin: '0 0 10px 0', fontSize: '14px', color: '#2B2540', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            {section.category}
           </h4>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {section.items.map((item) => {
@@ -121,9 +117,9 @@ function SpotChecklist() {
                     gap: '12px', 
                     cursor: 'pointer', 
                     padding: '12px 16px', 
-                    backgroundColor: isChecked ? 'rgba(95, 80, 169, 0.06)' : '#f8fafc', 
+                    backgroundColor: isChecked ? 'rgba(95, 80, 169, 0.06)' : '#F3EEFA', 
                     borderRadius: '14px', 
-                    border: isChecked ? '1.5px solid #5F50A9' : '1px solid #e2e8f0', 
+                    border: isChecked ? '1.5px solid #5F50A9' : '1px solid #E3DAF1', 
                     transition: 'all 0.2s ease',
                     userSelect: 'none'
                   }}
@@ -137,13 +133,13 @@ function SpotChecklist() {
                   <div style={{ flex: 1 }}>
                     <span style={{ 
                       display: 'block', fontSize: '13.5px', fontWeight: '700', 
-                      color: isChecked ? '#5F50A9' : '#1e293b',
+                      color: isChecked ? '#5F50A9' : '#2B2540',
                       textDecoration: isChecked ? 'line-through' : 'none'
                     }}>
                       {item.label}
                     </span>
                     <span style={{ 
-                      display: 'block', fontSize: '12px', color: isChecked ? '#64748b' : '#64748b', marginTop: '2px',
+                      display: 'block', fontSize: '12px', color: isChecked ? '#6A6480' : '#6A6480', marginTop: '2px',
                       textDecoration: isChecked ? 'line-through' : 'none',
                       lineHeight: '1.5'
                     }}>
@@ -344,7 +340,7 @@ function DetailPage() {
           source: detail?.source || source || 'tourapi'
         }];
         setIsRouteAdded(true);
-        toast.success('❤️ 나의 동선에 추가되었습니다!');
+        toast.success('나의 동선에 추가되었습니다!');
       }
 
       if (storageKey) {
@@ -365,7 +361,7 @@ function DetailPage() {
   const handleShare = () => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(window.location.href)
-        .then(() => toast.success('📋 현재 장소 링크가 복사되었습니다!'))
+        .then(() => toast.success('현재 장소 링크가 복사되었습니다!'))
         .catch(() => {
           // HTTPS가 아닌 환경 폴백
           const el = document.createElement('textarea');
@@ -374,7 +370,7 @@ function DetailPage() {
           el.select();
           document.execCommand('copy');
           document.body.removeChild(el);
-          toast.success('📋 링크가 복사되었습니다!');
+          toast.success('링크가 복사되었습니다!');
         });
     } else {
       // navigator.clipboard 미지원 환경 폴백
@@ -384,15 +380,14 @@ function DetailPage() {
       el.select();
       document.execCommand('copy');
       document.body.removeChild(el);
-      toast.success('📋 링크가 복사되었습니다!');
+      toast.success('링크가 복사되었습니다!');
     }
   };
 
   if (isLoading) {
     return (
-      <div style={{ padding: '100px 20px', textAlign: 'center', color: '#64748b' }}>
-        <div style={{ fontSize: '40px', marginBottom: '14px' }}>🐾</div>
-        <p style={{ fontSize: '16px', fontWeight: 'bold' }}>장소 상세 정보를 실시간으로 불러오는 중입니다...</p>
+      <div style={{ padding: '100px 20px', textAlign: 'center', color: '#6A6480' }}>
+        <p style={{ fontSize: '16px', fontWeight: '700' }}>장소 상세 정보를 실시간으로 불러오는 중입니다...</p>
       </div>
     );
   }
@@ -400,12 +395,11 @@ function DetailPage() {
   if (error || !detail) {
     return (
       <div style={{ padding: '80px 20px', maxWidth: '600px', margin: '0 auto', textAlign: 'center' }}>
-        <div style={{ fontSize: '40px', marginBottom: '14px' }}>⚠️</div>
-        <p style={{ color: '#ef4444', marginBottom: '24px', fontWeight: 'bold', fontSize: '16px' }}>
+        <p style={{ color: '#A32222', marginBottom: '24px', fontWeight: '700', fontSize: '16px' }}>
           {error || '장소 정보를 찾을 수 없습니다.'}
         </p>
         <button type="button" onClick={() => navigate(-1)} 
-          style={{ padding: '12px 26px', backgroundColor: '#5F50A9', color: '#fff', border: 'none', borderRadius: '50px', cursor: 'pointer', fontWeight: 'bold', fontSize: '14px', boxShadow: '0 4px 14px rgba(95,80,169,0.3)' }}
+          style={{ padding: '12px 26px', backgroundColor: '#5F50A9', color: '#fff', border: 'none', borderRadius: '12px', minHeight: '44px', cursor: 'pointer', fontWeight: '700', fontSize: '14px' }}
         >
           ← 이전 페이지로 돌아가기
         </button>
@@ -559,26 +553,14 @@ function DetailPage() {
 
   return (
     <>
-      <div style={{
-        position: 'fixed',
-        top: 0, left: 0, right: 0, bottom: 0,
-        background: 'linear-gradient(135deg, #C9B6D7 0%, #F6CADD 35%, #C5E0FB 70%, #AED2F9 100%)',
-        zIndex: 0,
-        opacity: 0.35,
-        pointerEvents: 'none'
-      }} />
 
       <div className="pawpass-detail-container" style={{ padding: '30px 20px 80px 20px', maxWidth: '1180px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
         <style>{`
           .detail-top-btn {
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            transition: box-shadow 0.2s ease;
           }
           .detail-top-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-          }
-          .detail-top-btn:active {
-            transform: translateY(0);
+            box-shadow: 0 6px 20px rgba(95,80,169,.14);
           }
           @media (max-width: 900px) {
             .detail-grid-layout {
@@ -603,13 +585,12 @@ function DetailPage() {
               gap: '6px', 
               padding: '9px 18px', 
               backgroundColor: '#fff', 
-              border: '1px solid #e2e8f0', 
-              borderRadius: '50px', 
+              border: '1.5px solid #E3DAF1', 
+              borderRadius: '12px', 
               cursor: 'pointer', 
               fontWeight: '700', 
-              color: '#334155', 
-              fontSize: '13.5px',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
+              color: '#2B2540', 
+              fontSize: '13.5px'
             }}
           >
             ← 뒤로 가기
@@ -626,16 +607,15 @@ function DetailPage() {
                 gap: '6px', 
                 padding: '9px 18px', 
                 backgroundColor: '#fff', 
-                color: '#334155', 
-                border: '1px solid #e2e8f0', 
-                borderRadius: '50px', 
+                color: '#2B2540', 
+                border: '1.5px solid #E3DAF1', 
+                borderRadius: '12px', 
                 cursor: 'pointer', 
                 fontWeight: '700', 
-                fontSize: '13.5px',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
+                fontSize: '13.5px'
               }}
             >
-              🔗 공유하기
+              공유하기
             </button>
 
             <button 
@@ -647,17 +627,17 @@ function DetailPage() {
                 alignItems: 'center', 
                 gap: '6px', 
                 padding: '9px 20px', 
-                backgroundColor: liked ? '#F79DC4' : '#fff', 
-                color: liked ? '#fff' : '#d14d83', 
-                border: liked ? 'none' : '1.5px solid #F79DC4', 
-                borderRadius: '50px', 
+                backgroundColor: liked ? '#FDEAF4' : '#fff', 
+                color: '#E0569A', 
+                border: '1.5px solid #F472B6', 
+                borderRadius: '12px', 
                 cursor: 'pointer',
-                fontWeight: '800',
-                fontSize: '13.5px',
-                boxShadow: liked ? '0 4px 14px rgba(247, 157, 196, 0.45)' : '0 2px 8px rgba(0,0,0,0.03)'
+                fontWeight: '700',
+                fontSize: '13.5px'
               }}
             >
-              {liked ? '❤️ 즐겨찾기 완료' : '🤍 즐겨찾기'}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill={liked ? '#F472B6' : 'none'} stroke="#E0569A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+              {liked ? '즐겨찾기 완료' : '즐겨찾기'}
             </button>
           </div>
         </div>
@@ -667,7 +647,7 @@ function DetailPage() {
           <div className="detail-badge-action-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
             <div className="detail-badges-left" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               {detail.rawCategory && (
-                <span className="detail-category-badge" style={{ fontSize: '12px', padding: '4px 10px', borderRadius: '50px', backgroundColor: '#F3EEFA', color: '#5F50A9', fontWeight: '800' }}>
+                <span className="detail-category-badge" style={{ fontSize: '12px', padding: '4px 10px', borderRadius: '50px', backgroundColor: '#F3EEFA', color: '#3F3480', fontWeight: '700' }}>
                   {detail.rawCategory}
                 </span>
               )}
@@ -685,16 +665,15 @@ function DetailPage() {
                   gap: '4px', 
                   padding: '6px 12px', 
                   backgroundColor: '#fff', 
-                  color: '#334155', 
-                  border: '1px solid #e2e8f0', 
-                  borderRadius: '50px', 
+                  color: '#2B2540', 
+                  border: '1.5px solid #E3DAF1', 
+                  borderRadius: '12px', 
                   cursor: 'pointer', 
                   fontWeight: '700', 
-                  fontSize: '12px',
-                  boxShadow: '0 2px 6px rgba(0,0,0,0.03)'
+                  fontSize: '12px'
                 }}
               >
-                🔗 공유
+                공유
               </button>
 
               <button 
@@ -706,32 +685,32 @@ function DetailPage() {
                   alignItems: 'center', 
                   gap: '4px', 
                   padding: '6px 13px', 
-                  backgroundColor: liked ? '#F79DC4' : '#fff', 
-                  color: liked ? '#fff' : '#d14d83', 
-                  border: liked ? 'none' : '1.5px solid #F79DC4', 
-                  borderRadius: '50px', 
+                  backgroundColor: liked ? '#FDEAF4' : '#fff', 
+                  color: '#E0569A', 
+                  border: '1.5px solid #F472B6', 
+                  borderRadius: '12px', 
                   cursor: 'pointer',
-                  fontWeight: '800',
-                  fontSize: '12px',
-                  boxShadow: liked ? '0 3px 10px rgba(247, 157, 196, 0.4)' : '0 2px 6px rgba(0,0,0,0.03)'
+                  fontWeight: '700',
+                  fontSize: '12px'
                 }}
               >
-                {liked ? '❤️ 찜완료' : '🤍 찜하기'}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill={liked ? '#F472B6' : 'none'} stroke="#E0569A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                {liked ? '찜완료' : '찜하기'}
               </button>
             </div>
           </div>
 
-          <h1 className="detail-title" style={{ margin: '0 0 8px 0', fontSize: '32px', fontWeight: '800', color: '#1e293b', letterSpacing: '-0.5px' }}>
+          <h1 className="detail-title" style={{ margin: '0 0 8px 0', fontSize: '32px', fontWeight: '700', color: '#2B2540', letterSpacing: '-1px' }}>
             {detail.name}
           </h1>
-          <p className="detail-address" style={{ margin: 0, fontSize: '15px', color: '#64748b', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span>📍</span> {detail.address}
+          <p className="detail-address" style={{ margin: 0, fontSize: '15px', color: '#6A6480', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            {detail.address}
           </p>
         </div>
 
         {/* 📸 에어비앤비 스타일 메인 포토 갤러리 */}
         {imageList.length > 0 ? (
-          <div style={{ position: 'relative', width: '100%', height: '440px', marginBottom: '32px', borderRadius: '28px', overflow: 'hidden', backgroundColor: '#fff', boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}>
+          <div style={{ position: 'relative', width: '100%', height: '440px', marginBottom: '32px', borderRadius: '14px', overflow: 'hidden', backgroundColor: '#fff' }}>
             <img 
               src={imageList[currentImageIdx]} 
               alt={`${detail.name} 대표 사진 ${currentImageIdx + 1}`} 
@@ -744,9 +723,9 @@ function DetailPage() {
                 <button type="button" onClick={handlePrevImage}
                   style={{
                     position: 'absolute', top: '50%', left: '16px', transform: 'translateY(-50%)',
-                    backgroundColor: 'rgba(255,255,255,0.85)', color: '#1e293b', border: 'none', borderRadius: '50%',
+                    backgroundColor: 'rgba(255,255,255,0.85)', color: '#2B2540', border: 'none', borderRadius: '50%',
                     width: '42px', height: '42px', cursor: 'pointer', fontSize: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10,
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.15)', backdropFilter: 'blur(8px)', transition: 'all 0.2s ease'
+                    backdropFilter: 'blur(8px)', transition: 'all 0.2s ease'
                   }}
                   onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#ffffff'}
                   onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.85)'}
@@ -756,9 +735,9 @@ function DetailPage() {
                 <button type="button" onClick={handleNextImage}
                   style={{
                     position: 'absolute', top: '50%', right: '16px', transform: 'translateY(-50%)',
-                    backgroundColor: 'rgba(255,255,255,0.85)', color: '#1e293b', border: 'none', borderRadius: '50%',
+                    backgroundColor: 'rgba(255,255,255,0.85)', color: '#2B2540', border: 'none', borderRadius: '50%',
                     width: '42px', height: '42px', cursor: 'pointer', fontSize: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10,
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.15)', backdropFilter: 'blur(8px)', transition: 'all 0.2s ease'
+                    backdropFilter: 'blur(8px)', transition: 'all 0.2s ease'
                   }}
                   onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#ffffff'}
                   onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.85)'}
@@ -767,7 +746,7 @@ function DetailPage() {
                 </button>
                 <div style={{
                   position: 'absolute', bottom: '16px', right: '16px',
-                  backgroundColor: 'rgba(0,0,0,0.65)', color: '#fff', padding: '6px 14px', borderRadius: '50px', fontSize: '12.5px', fontWeight: 'bold', zIndex: 10, backdropFilter: 'blur(6px)'
+                  backgroundColor: 'rgba(0,0,0,0.65)', color: '#fff', padding: '6px 14px', borderRadius: '50px', fontSize: '12.5px', fontWeight: '700', zIndex: 10, backdropFilter: 'blur(6px)'
                 }}>
                   {currentImageIdx + 1} / {imageList.length}
                 </div>
@@ -781,12 +760,12 @@ function DetailPage() {
                 padding: '4px 10px', borderRadius: '50px', maxWidth: '80%', 
                 overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', zIndex: 10, backdropFilter: 'blur(6px)'
               }}>
-                📷 {detail.imageAttribution}
+                {detail.imageAttribution}
               </span>
             )}
           </div>
         ) : (
-          <div style={{ position: 'relative', width: '100%', height: '360px', marginBottom: '32px', borderRadius: '28px', overflow: 'hidden', backgroundColor: '#f1f5f9', boxShadow: '0 15px 35px rgba(0,0,0,0.08)' }}>
+          <div style={{ position: 'relative', width: '100%', height: '360px', marginBottom: '32px', borderRadius: '14px', overflow: 'hidden', backgroundColor: '#F3EEFA' }}>
             <img 
               src={getDetailPlaceholder()} 
               alt={detail.name}
@@ -802,9 +781,8 @@ function DetailPage() {
               <button key={idx} type="button" onClick={() => setCurrentImageIdx(idx)}
                 style={{
                   width: '84px', height: '60px', padding: 0, 
-                  border: currentImageIdx === idx ? '3px solid #5F50A9' : '1px solid #e2e8f0', 
-                  borderRadius: '14px', overflow: 'hidden', cursor: 'pointer', flexShrink: 0, backgroundColor: '#f1f5f9', 
-                  boxShadow: currentImageIdx === idx ? '0 4px 12px rgba(95,80,169,0.3)' : '0 2px 6px rgba(0,0,0,0.03)',
+                  border: currentImageIdx === idx ? '2px solid #5F50A9' : '1.5px solid #EEE8F7', 
+                  borderRadius: '14px', overflow: 'hidden', cursor: 'pointer', flexShrink: 0, backgroundColor: '#F3EEFA', 
                   transition: 'all 0.2s ease',
                   opacity: currentImageIdx === idx ? 1 : 0.75
                 }}
@@ -835,43 +813,42 @@ function DetailPage() {
                 const isCheckError = status === '판정 불가';
 
                 const statusStyle = (() => {
-                  if (status === '가능' || status === '방문 가능') return { bg: '#f0fdf4', border: '#bbf7d0', badge: '#15803d', label: '✅ 방문 가능' };
-                  if (status === '조건부' || status === '조건부 방문 가능' || status === '조건부 가능') return { bg: '#fffbeb', border: '#fde68a', badge: '#b45309', label: '⚠️ 조건부 가능' };
-                  if (status === '불가' || status === '방문 불가') return { bg: '#fef2f2', border: '#fecaca', badge: '#dc2626', label: '🚫 방문 불가' };
-                  return { bg: '#f8fafc', border: '#e2e8f0', badge: '#64748b', label: status || '확인 중...' };
+                  if (status === '가능' || status === '방문 가능') return { bg: '#DDF5E8', border: '#DDF5E8', badge: '#17653F', label: '방문 가능' };
+                  if (status === '조건부' || status === '조건부 방문 가능' || status === '조건부 가능') return { bg: '#FFF1C9', border: '#FFF1C9', badge: '#7A4E00', label: '조건부 가능' };
+                  if (status === '불가' || status === '방문 불가') return { bg: '#FDE3E3', border: '#FDE3E3', badge: '#A32222', label: '방문 불가' };
+                  return { bg: '#F3EEFA', border: '#E3DAF1', badge: '#6A6480', label: status || '확인 중...' };
                 })();
 
                 return (
                   <div style={{ 
                     backgroundColor: '#ffffff', 
-                    borderRadius: '24px', 
-                    padding: '26px', 
-                    boxShadow: '0 10px 30px rgba(0,0,0,0.04)',
-                    border: '1px solid rgba(226, 232, 240, 0.8)'
+                    borderRadius: '20px', 
+                    padding: '26px', 
+                    border: '1.5px solid #EEE8F7'
                   }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
-                      <h3 style={{ fontSize: '18px', fontWeight: '800', color: '#1e293b', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span>🐾</span> 내 반려동물 맞춤 방문 판정
+                      <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#2B2540', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        내 반려동물 맞춤 방문 판정
                       </h3>
                       <span style={{ 
                         padding: '6px 14px', borderRadius: '50px', 
-                        backgroundColor: statusStyle.badge, color: '#fff', 
-                        fontSize: '13px', fontWeight: '800' 
+                        backgroundColor: statusStyle.bg, color: statusStyle.badge, 
+                        fontSize: '13px', fontWeight: '700' 
                       }}>
                         {statusStyle.label}
                       </span>
                     </div>
 
                     {isCheckLoading ? (
-                      <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>⏳ 판정 결과를 분석하는 중입니다...</p>
+                      <p style={{ fontSize: '14px', color: '#6A6480', margin: 0 }}>판정 결과를 분석하는 중입니다...</p>
                     ) : isCheckError ? (
-                      <p style={{ fontSize: '14px', color: '#dc2626', margin: 0 }}>판정 결과를 불러올 수 없습니다. 잠시 후 다시 시도해주세요.</p>
+                      <p style={{ fontSize: '14px', color: '#A32222', margin: 0 }}>판정 결과를 불러올 수 없습니다. 잠시 후 다시 시도해주세요.</p>
                     ) : (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                         {matchResult?.reason && (
                           <div style={{ backgroundColor: statusStyle.bg, border: `1px solid ${statusStyle.border}`, padding: '14px 16px', borderRadius: '16px' }}>
-                            <p style={{ fontSize: '13.5px', color: '#334155', margin: 0, lineHeight: '1.6' }}>
-                              <strong style={{ color: '#1e293b' }}>💡 판정 근거:</strong> {matchResult.reason}
+                            <p style={{ fontSize: '13.5px', color: '#2B2540', margin: 0, lineHeight: '1.6' }}>
+                              <strong style={{ color: '#2B2540' }}>판정 근거:</strong> {matchResult.reason}
                             </p>
                           </div>
                         )}
@@ -896,19 +873,19 @@ function DetailPage() {
                           if (fields.length === 0 && !matchResult?.rawText) return null;
 
                           return (
-                            <div style={{ backgroundColor: '#f8fafc', padding: '16px', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
-                              <p style={{ fontSize: '12.5px', color: '#64748b', margin: '0 0 10px 0', fontWeight: '800' }}>📄 시설 공식 반려동물 정책</p>
+                            <div style={{ backgroundColor: '#F3EEFA', padding: '16px', borderRadius: '16px', border: '1px solid #E3DAF1' }}>
+                              <p style={{ fontSize: '12.5px', color: '#6A6480', margin: '0 0 10px 0', fontWeight: '700' }}>시설 공식 반려동물 정책</p>
                               {fields.length > 0 ? (
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '8px' }}>
                                   {fields.map((f, i) => (
-                                    <div key={i} style={{ fontSize: '13px', color: '#475569', lineHeight: '1.5' }}>
-                                      <span style={{ fontWeight: '700', color: '#334155', marginRight: '6px' }}>• {f.label}:</span>
+                                    <div key={i} style={{ fontSize: '13px', color: '#5A5470', lineHeight: '1.5' }}>
+                                      <span style={{ fontWeight: '700', color: '#2B2540', marginRight: '6px' }}>• {f.label}:</span>
                                       <span>{f.value}</span>
                                     </div>
                                   ))}
                                 </div>
                               ) : (
-                                <p style={{ fontSize: '13px', color: '#475569', margin: 0, whiteSpace: 'pre-line', lineHeight: '1.6' }}>{matchResult.rawText}</p>
+                                <p style={{ fontSize: '13px', color: '#5A5470', margin: 0, whiteSpace: 'pre-line', lineHeight: '1.6' }}>{matchResult.rawText}</p>
                               )}
                             </div>
                           );
@@ -925,9 +902,9 @@ function DetailPage() {
 
               // 비로그인 / 게스트 판정
               let guestReason = '방문 판정을 위해 반려동물 프로필을 등록해주세요.';
-              let guestBg = '#f8fafc';
-              let guestBorder = '#e2e8f0';
-              let guestBadge = '#64748b';
+              let guestBg = '#F3EEFA';
+              let guestBorder = '#E3DAF1';
+              let guestBadge = '#6A6480';
               let guestLabel = '확인 필요';
 
               let effectiveSizeHint = guestSizeHint;
@@ -959,47 +936,46 @@ function DetailPage() {
                   (effectiveSizeHint === 'medium' && possibleSize.includes('소형') && !possibleSize.includes('중형') && !possibleSize.includes('대형'));
 
                 if (!possibleSize || possibleSize.trim() === '') {
-                  guestLabel = '⚠️ 조건부 가능';
+                  guestLabel = '조건부 가능';
                   guestReason = `시설의 명확한 크기 제한 정보가 없습니다. ${petLabel} 동반 시 사전 문의가 권장됩니다.`;
-                  guestBg = '#fffbeb'; guestBorder = '#fcd34d'; guestBadge = '#b45309';
+                  guestBg = '#FFF1C9'; guestBorder = '#FFF1C9'; guestBadge = '#7A4E00';
                 } else if (deniedBySize) {
-                  guestLabel = '🚫 방문 불가';
+                  guestLabel = '방문 불가';
                   guestReason = `이 시설은 ${petLabel}의 출입을 제한하고 있습니다. (규정: ${cond.possibleBreeds})`;
-                  guestBg = '#fef2f2'; guestBorder = '#fca5a5'; guestBadge = '#dc2626';
+                  guestBg = '#FDE3E3'; guestBorder = '#FDE3E3'; guestBadge = '#A32222';
                 } else {
-                  guestLabel = '⚠️ 조건부 가능';
+                  guestLabel = '조건부 가능';
                   guestReason = `${petLabel} 크기 조건은 충족하지만, 반려용품 소지 여부를 확인할 수 없어 사전 문의를 권장합니다.`;
-                  guestBg = '#fffbeb'; guestBorder = '#fcd34d'; guestBadge = '#b45309';
+                  guestBg = '#FFF1C9'; guestBorder = '#FFF1C9'; guestBadge = '#7A4E00';
                 }
               } else if (guestPetName) {
-                guestLabel = '⚠️ 조건부 가능';
+                guestLabel = '조건부 가능';
                 guestReason = `${guestPetName} 동반 관련 상세 조건은 시설에 직접 문의해주세요.`;
-                guestBg = '#fffbeb'; guestBorder = '#fcd34d'; guestBadge = '#b45309';
+                guestBg = '#FFF1C9'; guestBorder = '#FFF1C9'; guestBadge = '#7A4E00';
               }
 
               return (
                 <div style={{ 
                   backgroundColor: '#ffffff', 
-                  borderRadius: '24px', 
-                  padding: '26px', 
-                  boxShadow: '0 10px 30px rgba(0,0,0,0.04)',
-                  border: '1px solid rgba(226, 232, 240, 0.8)'
+                  borderRadius: '20px', 
+                  padding: '26px', 
+                  border: '1.5px solid #EEE8F7'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
-                    <h3 style={{ fontSize: '18px', fontWeight: '800', color: '#1e293b', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span>🐾</span> 반려동물 방문 판정
+                    <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#2B2540', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      반려동물 방문 판정
                     </h3>
                     <span style={{ 
                       padding: '6px 14px', borderRadius: '50px', 
-                      backgroundColor: guestBadge, color: '#fff', 
-                      fontSize: '13px', fontWeight: '800' 
+                      backgroundColor: guestBg, color: guestBadge, 
+                      fontSize: '13px', fontWeight: '700' 
                     }}>
                       {guestLabel}
                     </span>
                   </div>
                   <div style={{ backgroundColor: guestBg, border: `1px solid ${guestBorder}`, padding: '14px 16px', borderRadius: '16px' }}>
-                    <p style={{ fontSize: '13.5px', color: '#334155', margin: 0, lineHeight: '1.6' }}>
-                      <strong>💡 판정 근거:</strong> {guestReason}
+                    <p style={{ fontSize: '13.5px', color: '#2B2540', margin: 0, lineHeight: '1.6' }}>
+                      <strong>판정 근거:</strong> {guestReason}
                     </p>
                   </div>
                 </div>
@@ -1009,38 +985,37 @@ function DetailPage() {
             {/* 2. 🏛️ 장소 소개 및 상세 시설 정보 */}
             <div style={{ 
               backgroundColor: '#ffffff', 
-              borderRadius: '24px', 
-              padding: '28px', 
-              boxShadow: '0 10px 30px rgba(0,0,0,0.04)',
-              border: '1px solid rgba(226, 232, 240, 0.8)'
+              borderRadius: '20px', 
+              padding: '28px', 
+              border: '1.5px solid #EEE8F7'
             }}>
-              <h3 style={{ fontSize: '18px', fontWeight: '800', color: '#1e293b', margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span>✨</span> 장소 상세 정보
+              <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#2B2540', margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                장소 상세 정보
               </h3>
               
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px', marginBottom: '20px' }}>
-                <div style={{ backgroundColor: '#f8fafc', padding: '14px 16px', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
-                  <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#64748b', marginBottom: '4px' }}>📞 전화번호</div>
-                  <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b' }}>{detail.phone || '정보 미제공'}</div>
+                <div style={{ backgroundColor: '#F3EEFA', padding: '14px 16px', borderRadius: '16px', border: '1px solid #E3DAF1' }}>
+                  <div style={{ fontSize: '12px', fontWeight: '700', color: '#6A6480', marginBottom: '4px' }}>전화번호</div>
+                  <div style={{ fontSize: '14px', fontWeight: '700', color: '#2B2540' }}>{detail.phone || '정보 미제공'}</div>
                 </div>
 
-                <div style={{ backgroundColor: '#f8fafc', padding: '14px 16px', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
-                  <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#64748b', marginBottom: '4px' }}>⏰ 운영시간</div>
-                  <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b' }}>{detail.hours || '현장 또는 전화 문의'}</div>
+                <div style={{ backgroundColor: '#F3EEFA', padding: '14px 16px', borderRadius: '16px', border: '1px solid #E3DAF1' }}>
+                  <div style={{ fontSize: '12px', fontWeight: '700', color: '#6A6480', marginBottom: '4px' }}>운영시간</div>
+                  <div style={{ fontSize: '14px', fontWeight: '700', color: '#2B2540' }}>{detail.hours || '현장 또는 전화 문의'}</div>
                 </div>
 
                 {cond.parkingAvailable && (
-                  <div style={{ backgroundColor: '#f8fafc', padding: '14px 16px', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
-                    <div style={{ fontSize: '12px', fontWeight: 'bold', color: '#64748b', marginBottom: '4px' }}>🚗 주차 여부</div>
-                    <div style={{ fontSize: '14px', fontWeight: '700', color: '#1e293b' }}>{cond.parkingAvailable}</div>
+                  <div style={{ backgroundColor: '#F3EEFA', padding: '14px 16px', borderRadius: '16px', border: '1px solid #E3DAF1' }}>
+                    <div style={{ fontSize: '12px', fontWeight: '700', color: '#6A6480', marginBottom: '4px' }}>주차 여부</div>
+                    <div style={{ fontSize: '14px', fontWeight: '700', color: '#2B2540' }}>{cond.parkingAvailable}</div>
                   </div>
                 )}
               </div>
 
               {detail.description && (
-                <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '16px' }}>
-                  <h4 style={{ fontSize: '14px', fontWeight: '800', color: '#334155', margin: '0 0 8px 0' }}>장소 소개</h4>
-                  <p style={{ margin: 0, color: '#475569', fontSize: '14px', lineHeight: '1.7', whiteSpace: 'pre-line' }}>
+                <div style={{ borderTop: '1px solid #EEE8F7', paddingTop: '16px' }}>
+                  <h4 style={{ fontSize: '14px', fontWeight: '700', color: '#2B2540', margin: '0 0 8px 0' }}>장소 소개</h4>
+                  <p style={{ margin: 0, color: '#5A5470', fontSize: '14px', lineHeight: '1.7', whiteSpace: 'pre-line' }}>
                     {detail.description}
                   </p>
                 </div>
@@ -1058,24 +1033,23 @@ function DetailPage() {
             {/* 위치 및 지도 카드 */}
             <div style={{ 
               backgroundColor: '#ffffff', 
-              borderRadius: '24px', 
-              padding: '24px', 
-              boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
-              border: '1px solid rgba(226, 232, 240, 0.8)'
+              borderRadius: '20px', 
+              padding: '24px', 
+              border: '1.5px solid #EEE8F7'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-                <h3 style={{ fontSize: '17px', fontWeight: '800', color: '#1e293b', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span>📍</span> 위치 안내
+                <h3 style={{ fontSize: '17px', fontWeight: '700', color: '#2B2540', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  위치 안내
                 </h3>
               </div>
 
               {/* 카카오 지도 뷰어 */}
               <div 
                 ref={mapContainerRef} 
-                style={{ width: '100%', height: '240px', borderRadius: '18px', backgroundColor: '#f1f5f9', marginBottom: '16px', overflow: 'hidden' }}
+                style={{ width: '100%', height: '240px', borderRadius: '18px', backgroundColor: '#F3EEFA', marginBottom: '16px', overflow: 'hidden' }}
               />
 
-              <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 16px 0', lineHeight: '1.5' }}>
+              <p style={{ fontSize: '13px', color: '#6A6480', margin: '0 0 16px 0', lineHeight: '1.5' }}>
                 <strong>주소:</strong> {detail.address}
               </p>
 
@@ -1088,17 +1062,16 @@ function DetailPage() {
                   style={{ 
                     display: 'flex', alignItems: 'center', justifyContent: 'center', 
                     padding: '10px 12px', 
-                    backgroundColor: '#A2B9EE', 
-                    color: '#1e3a8a', 
-                    fontWeight: '800', 
+                    backgroundColor: '#fff', 
+                    color: '#5F50A9', border: '1.5px solid #E3DAF1', minHeight: '44px', 
+                    fontWeight: '700', 
                     fontSize: '12.5px', 
                     textDecoration: 'none', 
                     borderRadius: '14px',
-                    boxShadow: '0 2px 8px rgba(162, 185, 238, 0.3)',
-                    transition: 'transform 0.15s ease'
+                    transition: 'box-shadow 0.2s ease'
                   }}
-                  onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
-                  onMouseOut={(e) => e.currentTarget.style.transform = 'none'}
+                  onMouseOver={(e) => e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'}
+                  onMouseOut={(e) => e.currentTarget.style.boxShadow = 'none'}
                 >
                   카카오맵 ↗
                 </a>
@@ -1109,17 +1082,16 @@ function DetailPage() {
                   style={{ 
                     display: 'flex', alignItems: 'center', justifyContent: 'center', 
                     padding: '10px 12px', 
-                    backgroundColor: '#CBF5AF', 
-                    color: '#166534', 
-                    fontWeight: '800', 
+                    backgroundColor: '#fff', 
+                    color: '#5F50A9', border: '1.5px solid #E3DAF1', minHeight: '44px', 
+                    fontWeight: '700', 
                     fontSize: '12.5px', 
                     textDecoration: 'none', 
                     borderRadius: '14px',
-                    boxShadow: '0 2px 8px rgba(203, 245, 175, 0.3)',
-                    transition: 'transform 0.15s ease'
+                    transition: 'box-shadow 0.2s ease'
                   }}
-                  onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
-                  onMouseOut={(e) => e.currentTarget.style.transform = 'none'}
+                  onMouseOver={(e) => e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'}
+                  onMouseOut={(e) => e.currentTarget.style.boxShadow = 'none'}
                 >
                   네이버 지도 ↗
                 </a>
@@ -1132,40 +1104,37 @@ function DetailPage() {
                 style={{ 
                   width: '100%', 
                   padding: '14px', 
-                  backgroundColor: isRouteAdded ? '#f1f5f9' : '#5F50A9', 
-                  color: isRouteAdded ? '#475569' : '#ffffff', 
-                  border: isRouteAdded ? '1.5px solid #cbd5e1' : 'none', 
-                  borderRadius: '16px', 
+                  backgroundColor: isRouteAdded ? '#fff' : '#5F50A9', 
+                  color: isRouteAdded ? '#5F50A9' : '#ffffff', 
+                  border: isRouteAdded ? '1.5px solid #E3DAF1' : 'none', 
+                  borderRadius: '14px', minHeight: '44px', 
                   cursor: 'pointer', 
-                  fontWeight: '800', 
+                  fontWeight: '700', 
                   fontSize: '14px', 
                   display: 'flex', 
                   alignItems: 'center', 
                   justifyContent: 'center', 
                   gap: '8px',
-                  boxShadow: isRouteAdded ? 'none' : '0 6px 20px rgba(95, 80, 169, 0.35)',
-                  transition: 'all 0.2s ease'
+                  transition: 'box-shadow 0.2s ease'
                 }}
-                onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
-                onMouseOut={(e) => e.currentTarget.style.transform = 'none'}
+                onMouseOver={(e) => e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'}
+                onMouseOut={(e) => e.currentTarget.style.boxShadow = 'none'}
               >
-                {isRouteAdded ? '🗺️ 여행 동선에서 제거하기' : '✨ 여행 동선에 추가하기'}
+                {isRouteAdded ? '여행 동선에서 제거하기' : '여행 동선에 추가하기'}
               </button>
             </div>
 
             {/* 빠른 도움말 카드 */}
             <div style={{ 
               backgroundColor: '#ffffff', 
-              borderRadius: '24px', 
-              padding: '20px 24px', 
-              boxShadow: '0 10px 30px rgba(0,0,0,0.04)',
-              border: '1px solid rgba(226, 232, 240, 0.8)'
+              borderRadius: '20px', 
+              padding: '20px 24px', 
+              border: '1.5px solid #EEE8F7'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                <span style={{ fontSize: '18px' }}>💡</span>
-                <span style={{ fontSize: '14px', fontWeight: '800', color: '#1e293b' }}>PawPass 여행 TIP</span>
+                <span style={{ fontSize: '14px', fontWeight: '700', color: '#2B2540' }}>PawPass 여행 TIP</span>
               </div>
-              <p style={{ margin: 0, fontSize: '12.5px', color: '#64748b', lineHeight: '1.6' }}>
+              <p style={{ margin: 0, fontSize: '12.5px', color: '#6A6480', lineHeight: '1.6' }}>
                 출발 전 시설의 최신 공지 및 임시 휴무일을 공식 채널에서 한 번 더 확인하시면 더욱 즐거운 여행이 됩니다.
               </p>
             </div>

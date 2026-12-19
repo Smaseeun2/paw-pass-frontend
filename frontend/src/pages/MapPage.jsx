@@ -317,13 +317,11 @@ function MapPage() {
         left: calc(100% + 8px);
         top: ${isMobile ? '50%' : '14px'};
         transform: translateY(-50%);
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 1.5px solid #5F50A9;
-        border-radius: 10px;
+        background: #ffffff;
+        border: 1.5px solid #EEE8F7;
+        border-radius: 12px;
         padding: 4px 10px;
-        box-shadow: 0 4px 14px rgba(95, 80, 169, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
+        box-shadow: none;
         white-space: nowrap;
         display: flex;
         flex-direction: column;
@@ -331,7 +329,7 @@ function MapPage() {
         gap: 1.5px;
         pointer-events: none;
         z-index: 20;
-        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        transition: box-shadow 0.2s ease, border-color 0.2s ease;
       `;
 
       const titleEl = document.createElement('span');
@@ -339,7 +337,7 @@ function MapPage() {
       titleEl.style.cssText = `
         font-size: ${isMobile ? '11px' : '12px'};
         font-weight: 800;
-        color: #1e293b;
+        color: #2B2540;
         max-width: ${isMobile ? '130px' : '180px'};
         overflow: hidden;
         text-overflow: ellipsis;
@@ -354,14 +352,14 @@ function MapPage() {
       addressEl.style.cssText = `
         font-size: ${isMobile ? '9.5px' : '10.5px'};
         font-weight: 600;
-        color: #64748b;
+        color: #6A6480;
         max-width: ${isMobile ? '130px' : '180px'};
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
         line-height: 1.2;
       `;
-      addressEl.innerText = spot.address ? `📍 ${spot.address}` : '📍 주소 확인 중...';
+      addressEl.innerText = spot.address ? `${spot.address}` : '주소 확인 중...';
       sideLabel.appendChild(addressEl);
 
       // 만약 주소가 비어있다면 카카오 Geocoder로 실시간 보정
@@ -374,7 +372,7 @@ function MapPage() {
               const jibunAddr = result[0].address?.address_name;
               const addrToUse = roadAddr || jibunAddr || '';
               if (addrToUse) {
-                addressEl.innerText = `📍 ${addrToUse}`;
+                addressEl.innerText = `${addrToUse}`;
                 spot.address = addrToUse;
               }
             }
@@ -387,7 +385,7 @@ function MapPage() {
       const markerBadge = document.createElement('div');
       markerBadge.className = 'pawpass-map-pin-badge';
       markerBadge.style.cssText = `
-        background: linear-gradient(135deg, #5F50A9 0%, #7C6BC6 100%);
+        background: #5F50A9;
         color: #ffffff;
         width: 30px;
         height: 30px;
@@ -399,10 +397,10 @@ function MapPage() {
         display: flex;
         align-items: center;
         justify-content: center;
-        font-weight: 900;
+        font-weight: 800;
         font-size: 13.5px;
         border: 2.5px solid #ffffff;
-        box-shadow: 0 4px 12px rgba(95, 80, 169, 0.4), 0 2px 5px rgba(0,0,0,0.15);
+        box-shadow: 0 2px 8px rgba(95, 80, 169, 0.25);
         box-sizing: border-box;
         aspect-ratio: 1 / 1;
         flex-shrink: 0;
@@ -426,15 +424,13 @@ function MapPage() {
       }
 
       markerContainer.onmouseenter = () => {
-        sideLabel.style.borderColor = '#4338ca';
-        sideLabel.style.boxShadow = '0 6px 20px rgba(95, 80, 169, 0.35)';
-        sideLabel.style.transform = 'translateY(-50%) scale(1.05)';
+        sideLabel.style.borderColor = '#E3DAF1';
+        sideLabel.style.boxShadow = '0 6px 20px rgba(95, 80, 169, 0.14)';
         markerContainer.style.zIndex = '999';
       };
       markerContainer.onmouseleave = () => {
-        sideLabel.style.borderColor = '#5F50A9';
-        sideLabel.style.boxShadow = '0 4px 14px rgba(95, 80, 169, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08)';
-        sideLabel.style.transform = 'translateY(-50%) scale(1.0)';
+        sideLabel.style.borderColor = '#EEE8F7';
+        sideLabel.style.boxShadow = 'none';
         markerContainer.style.zIndex = String(10 + index);
       };
 
@@ -448,18 +444,18 @@ function MapPage() {
       const infoCardContent = document.createElement('div');
       infoCardContent.className = 'map-info-card';
       infoCardContent.style.cssText = `
-        background: #ffffff; border-radius: 14px; padding: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.18);
-        width: 210px; position: relative; border: 1.5px solid #e2e8f0;
+        background: #ffffff; border-radius: 20px; padding: 14px; box-shadow: 0 6px 20px rgba(95,80,169,.14);
+        width: 210px; position: relative; border: 1.5px solid #EEE8F7;
         display: none; z-index: 100; box-sizing: border-box;
       `;
       infoCardContent.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
-          <strong style="font-size: 13.5px; font-weight: 800; color: #1e293b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 160px;">${spot.name}</strong>
-          <button type="button" class="close-card" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:14px; font-weight:bold; padding: 0 4px;">✕</button>
+          <strong style="font-size: 13.5px; font-weight: 800; color: #2B2540; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 160px;">${spot.name}</strong>
+          <button type="button" class="close-card" style="background:none; border:none; color:#6A6480; cursor:pointer; font-size:14px; font-weight:700; padding: 0 4px;">✕</button>
         </div>
-        ${spot.imageUrl ? `<img src="${spot.imageUrl}" style="width:100%; height:88px; object-fit:cover; border-radius:8px; margin-bottom:6px; display:block;" />` : ''}
-        <p style="font-size: 11px; color: #64748b; margin: 0 0 8px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">📍 ${spot.address}</p>
-        <button type="button" class="go-detail" style="width: 100%; padding: 7px 0; background: #5F50A9; color: white; border: none; border-radius: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer;">상세보기 →</button>
+        ${spot.imageUrl ? `<img src="${spot.imageUrl}" style="width:100%; height:88px; object-fit:cover; border-radius:12px; margin-bottom:6px; display:block;" />` : ''}
+        <p style="font-size: 11px; color: #6A6480; margin: 0 0 8px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${spot.address}</p>
+        <button type="button" class="go-detail" style="width: 100%; padding: 9px 0; background: #5F50A9; color: white; border: none; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer;">상세보기 →</button>
       `;
 
       const infoOverlay = new window.kakao.maps.CustomOverlay({
@@ -766,85 +762,68 @@ function MapPage() {
 
   return (
     <>
-      <div style={{
-        position: 'fixed',
-        top: 0, left: 0, right: 0, bottom: 0,
-        background: 'linear-gradient(135deg, #C9B6D7 0%, #F6CADD 35%, #C5E0FB 70%, #AED2F9 100%)',
-        zIndex: 0,
-        opacity: 0.35,
-        pointerEvents: 'none'
-      }} />
       <div className="pawpass-map-container" style={{ padding: '36px 20px 60px 20px', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
       <style>{`
-        .route-spot-card { 
-          transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; 
-          border: 1.5px solid #F6CADD !important; 
-          border-radius: 20px !important; 
-          box-shadow: 0 4px 14px rgba(246, 202, 221, 0.25) !important; 
-          background-color: #fff !important; 
+        .route-spot-card {
+          transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+          border: 1.5px solid #EEE8F7 !important;
+          border-radius: 20px !important;
+          box-shadow: none !important;
+          background-color: #fff !important;
           cursor: grab !important;
         }
-        .route-spot-card:hover:not(.dragging) { 
-          transform: translateY(-3px); 
-          box-shadow: 0 12px 25px rgba(247, 157, 196, 0.4) !important; 
-          border-color: #F79DC4 !important;
+        .route-spot-card:hover:not(.dragging) {
+          box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14) !important;
+          border-color: #E3DAF1 !important;
         }
         .route-spot-card:active {
           cursor: grabbing !important;
         }
         .route-spot-card.dragging {
           opacity: 0.85;
-          transform: scale(1.04) rotate(1.5deg) translateY(-6px) !important;
-          box-shadow: 0 20px 35px rgba(247, 157, 196, 0.4), 0 8px 16px rgba(0, 0, 0, 0.08) !important;
-          border: 1.5px solid #F79DC4 !important;
-          background-color: #fffafc !important;
+          box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14) !important;
+          border: 1.5px solid #5F50A9 !important;
+          background-color: #F3EEFA !important;
           z-index: 50;
           cursor: grabbing !important;
         }
         .route-spot-card.drag-over {
-          border-top: 3.5px solid #F79DC4 !important;
-          transform: translateY(2px);
-          background-color: #fffafc !important;
+          border-top: 3px solid #5F50A9 !important;
+          background-color: #F3EEFA !important;
         }
-        
-        .summary-card { 
-          border-radius: 24px !important; 
-          border: none !important; 
-          background-color: #fff !important; 
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important; 
+
+        .summary-card {
+          border-radius: 20px !important;
+          background-color: #fff !important;
+          box-shadow: none !important;
         }
-        .map-brand-btn { border-radius: 50px !important; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .map-brand-btn:hover { transform: translateY(-2px); filter: brightness(0.95); box-shadow: 0 8px 20px rgba(0,0,0,0.1) !important; }
+        .map-brand-btn { border-radius: 12px !important; transition: box-shadow 0.2s ease; }
+        .map-brand-btn:hover { box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14) !important; }
       `}</style>
       
       {/* 상단 모던 히어로 카드 배너 */}
       <div 
         className="map-header-banner"
         style={{ 
-          textAlign: 'center', 
-          padding: '34px 20px 28px 20px', 
-          background: 'linear-gradient(135deg, rgba(201, 182, 215, 0.45) 0%, rgba(246, 202, 221, 0.35) 35%, rgba(197, 224, 251, 0.45) 70%, rgba(174, 210, 249, 0.4) 100%)',
-          borderRadius: '28px',
-          boxShadow: '0 12px 35px rgba(201, 182, 215, 0.22)',
+          textAlign: 'center',
+          padding: '34px 20px 28px 20px',
+          background: '#ffffff',
+          borderRadius: '20px',
           marginBottom: '24px',
           position: 'relative',
-          backdropFilter: 'blur(12px)',
-          border: '1px solid rgba(255, 255, 255, 0.7)',
+          border: '1.5px solid #EEE8F7',
           boxSizing: 'border-box'
         }}
       >
-        <span style={{ fontSize: '12px', fontWeight: '800', letterSpacing: '1.5px', color: '#5F50A9', textTransform: 'uppercase', display: 'inline-block', marginBottom: '10px', backgroundColor: 'rgba(255, 255, 255, 0.85)', padding: '5px 16px', borderRadius: '50px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-          Trip Route Planner
-        </span>
-        <h1 
+        <h1
           className="map-header-title"
-          style={{ fontSize: '32px', fontWeight: '800', color: '#1e293b', margin: '0 0 8px 0', letterSpacing: '-0.5px', wordBreak: 'keep-all', lineHeight: '1.3' }}
+          style={{ fontSize: '32px', fontWeight: '800', color: '#2B2540', margin: '0 0 8px 0', letterSpacing: '-1px', wordBreak: 'keep-all', lineHeight: '1.3' }}
         >
-          🗺️ 나의 여행 동선 및 최적 지도
+          나의 여행 동선 및 최적 지도
         </h1>
-        <p 
+        <p
           className="map-header-desc"
-          style={{ fontSize: '15px', color: '#64748b', margin: '0', wordBreak: 'keep-all', lineHeight: '1.55' }}
+          style={{ fontSize: '15px', color: '#5A5470', margin: '0', wordBreak: 'keep-all', lineHeight: '1.55' }}
         >
           장소를 검색해 추가하고 드래그하여<br />최적의 이동 동선을 편리하게 완성해보세요
         </p>
@@ -856,10 +835,9 @@ function MapPage() {
         className="map-search-bar-container"
         style={{ 
           backgroundColor: '#ffffff', 
-          borderRadius: '16px', 
-          padding: '8px 10px 8px 18px', 
-          boxShadow: '0 6px 24px rgba(95, 80, 169, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04)', 
-          border: '1.5px solid rgba(226, 232, 240, 0.95)',
+          borderRadius: '14px',
+          padding: '4px 4px 4px 18px',
+          border: '1.5px solid #E3DAF1',
           marginBottom: '20px',
           position: 'relative',
           zIndex: 50,
@@ -881,7 +859,7 @@ function MapPage() {
               fontSize: '14.5px', 
               fontWeight: '600',
               outline: 'none',
-              color: '#1e293b',
+              color: '#2B2540',
               minWidth: '100px'
             }}
           />
@@ -891,36 +869,34 @@ function MapPage() {
             disabled={isSearching} 
             title="장소 검색"
             style={{ 
-              width: '38px', 
-              height: '38px', 
-              minWidth: '38px',
-              minHeight: '38px',
-              maxWidth: '38px',
-              maxHeight: '38px',
+              width: '44px',
+              height: '44px',
+              minWidth: '44px',
+              minHeight: '44px',
+              maxWidth: '44px',
+              maxHeight: '44px',
               padding: 0,
-              borderRadius: '50%', 
-              backgroundColor: '#5F50A9', 
-              color: '#fff', 
-              border: 'none', 
-              cursor: isSearching ? 'not-allowed' : 'pointer', 
-              display: 'flex', 
-              alignItems: 'center', 
+              borderRadius: '12px',
+              backgroundColor: '#5F50A9',
+              color: '#fff',
+              border: 'none',
+              cursor: isSearching ? 'not-allowed' : 'pointer',
+              display: 'flex',
+              alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 3px 12px rgba(95, 80, 169, 0.3)',
-              transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+              boxShadow: 'none',
+              transition: 'box-shadow 0.2s ease',
               flexShrink: 0
             }}
             onMouseOver={(e) => {
-              e.currentTarget.style.transform = 'scale(1.06)';
-              e.currentTarget.style.boxShadow = '0 5px 16px rgba(95, 80, 169, 0.45)';
+              e.currentTarget.style.boxShadow = '0 6px 20px rgba(95, 80, 169, 0.14)';
             }}
             onMouseOut={(e) => {
-              e.currentTarget.style.transform = 'none';
-              e.currentTarget.style.boxShadow = '0 3px 12px rgba(95, 80, 169, 0.3)';
+              e.currentTarget.style.boxShadow = 'none';
             }}
           >
             {isSearching ? (
-              <span style={{ fontSize: '13px' }}>⏳</span>
+              <span style={{ fontSize: '13px', fontWeight: 700 }}>...</span>
             ) : (
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
@@ -938,9 +914,9 @@ function MapPage() {
             right: 0,
             zIndex: 100,
             backgroundColor: '#ffffff', 
-            border: '1.5px solid #e2e8f0', 
-            borderRadius: '14px', 
-            boxShadow: '0 12px 30px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04)',
+            border: '1.5px solid #EEE8F7',
+            borderRadius: '20px',
+            boxShadow: '0 6px 20px rgba(95, 80, 169, 0.14)',
             overflow: 'hidden',
             boxSizing: 'border-box'
           }}>
@@ -948,28 +924,28 @@ function MapPage() {
               padding: '10px 14px', 
               fontSize: '12px', 
               fontWeight: '800', 
-              color: '#64748b', 
-              borderBottom: '1px solid #f1f5f9',
-              backgroundColor: '#f8fafc',
+              color: '#6A6480',
+              borderBottom: '1px solid #EEE8F7',
+              backgroundColor: '#F3EEFA',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center'
             }}>
-              <span>🔍 검색 결과 ({searchResults.length}개)</span>
+              <span>검색 결과 ({searchResults.length}개)</span>
               <button 
                 type="button" 
                 onClick={() => setSearchResults([])}
                 style={{ 
                   background: 'none', 
                   border: 'none', 
-                  color: '#94a3b8', 
-                  fontSize: '11px', 
+                  color: '#6A6480',
+                  fontSize: '11px',
                   cursor: 'pointer',
                   padding: '2px 4px',
-                  fontWeight: '600'
+                  fontWeight: '700'
                 }}
-                onMouseOver={(e) => { e.currentTarget.style.color = '#e11d48'; }}
-                onMouseOut={(e) => { e.currentTarget.style.color = '#94a3b8'; }}
+                onMouseOver={(e) => { e.currentTarget.style.color = '#5F50A9'; }}
+                onMouseOut={(e) => { e.currentTarget.style.color = '#6A6480'; }}
               >
                 닫기 ✕
               </button>
@@ -988,21 +964,21 @@ function MapPage() {
                     justifyContent: 'space-between', 
                     alignItems: 'center', 
                     padding: '8px 10px', 
-                    borderRadius: '8px',
-                    borderBottom: '1px solid #f8fafc', 
+                    borderRadius: '12px',
+                    borderBottom: '1px solid #F3EEFA',
                     fontSize: '13px', 
                     gap: '10px',
                     boxSizing: 'border-box',
                     transition: 'background-color 0.15s ease'
                   }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc'; }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#F3EEFA'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                 >
                   <div style={{ flex: 1, minWidth: 0, overflow: 'hidden' }}>
-                    <strong style={{ color: '#1e293b', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: '13px' }}>
+                    <strong style={{ color: '#2B2540', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: '13px' }}>
                       {spot.name}
-                    </strong> 
-                    <span style={{ color: '#64748b', fontSize: '11.5px', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginTop: '2px' }}>
+                    </strong>
+                    <span style={{ color: '#6A6480', fontSize: '11.5px', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginTop: '2px' }}>
                       {spot.address}
                     </span>
                   </div>
@@ -1011,15 +987,14 @@ function MapPage() {
                     className="map-brand-btn" 
                     onClick={() => handleAddSpotToRoute(spot)} 
                     style={{ 
-                      padding: "6px 12px", 
-                      backgroundColor: "#5F50A9", 
-                      color: "#fff", 
-                      border: "none", 
-                      fontSize: "11.5px", 
-                      fontWeight: "800", 
-                      cursor: "pointer", 
-                      borderRadius: "50px", 
-                      boxShadow: "0 2px 6px rgba(95, 80, 169, 0.25)", 
+                      padding: "8px 14px",
+                      backgroundColor: "#5F50A9",
+                      color: "#fff",
+                      border: "none",
+                      fontSize: "12px",
+                      fontWeight: "700",
+                      cursor: "pointer",
+                      borderRadius: "12px",
                       flexShrink: 0, 
                       whiteSpace: 'nowrap' 
                     }}
@@ -1047,8 +1022,8 @@ function MapPage() {
           boxSizing: 'border-box'
         }}
       >
-        <span style={{ fontSize: '13.5px', fontWeight: '800', color: '#334155', whiteSpace: 'nowrap' }}>
-          동선에 추가된 장소: <span style={{ color: '#5F50A9', fontWeight: '900' }}>{selectedSpots.length}개</span> <span style={{ fontSize: '12px', color: '#64748b', fontWeight: '600' }}>(2~8개 가능)</span>
+        <span style={{ fontSize: '13.5px', fontWeight: '800', color: '#2B2540', whiteSpace: 'nowrap' }}>
+          동선에 추가된 장소: <span style={{ color: '#5F50A9', fontWeight: '800' }}>{selectedSpots.length}개</span> <span style={{ fontSize: '12px', color: '#6A6480', fontWeight: '600' }}>(2~8개 가능)</span>
         </span>
 
         <button 
@@ -1057,23 +1032,24 @@ function MapPage() {
           onClick={handleSuggestRoute} 
           disabled={isLoading || selectedSpots.length < 2} 
           style={{
-            padding: '9px 18px', 
-            backgroundColor: selectedSpots.length >= 2 ? '#5F50A9' : '#e2e8f0', 
-            color: selectedSpots.length >= 2 ? '#fff' : '#94a3b8', 
-            border: 'none', 
-            borderRadius: '50px',
+            padding: '10px 18px',
+            minHeight: '44px',
+            backgroundColor: selectedSpots.length >= 2 ? '#5F50A9' : '#EEE8F7',
+            color: selectedSpots.length >= 2 ? '#fff' : '#6A6480',
+            border: 'none',
+            borderRadius: '12px',
             cursor: selectedSpots.length >= 2 ? 'pointer' : 'not-allowed',
-            fontWeight: '800', 
-            fontSize: '13px', 
+            fontWeight: '700',
+            fontSize: '13px',
             minWidth: '140px',
             textAlign: 'center',
-            boxShadow: selectedSpots.length >= 2 ? '0 4px 14px rgba(95, 80, 169, 0.35)' : 'none',
-            transition: 'all 0.2s ease',
+            boxShadow: 'none',
+            transition: 'box-shadow 0.2s ease',
             whiteSpace: 'nowrap',
             flexShrink: 0
           }}
         >
-          {isLoading ? '동선 계산 중...' : '✨ 최적 방문 동선 계산하기'}
+          {isLoading ? '동선 계산 중...' : '최적 방문 동선 계산하기'}
         </button>
       </div>
 
@@ -1081,29 +1057,29 @@ function MapPage() {
         <div className="summary-card" style={{ 
           backgroundColor: "#ffffff", 
           borderRadius: "20px", 
-          border: routeResult ? "2px solid #86efac" : "1px solid rgba(95, 80, 169, 0.2)", 
-          padding: "18px 24px", 
+          border: routeResult ? "1.5px solid #DDF5E8" : "1.5px solid #EEE8F7",
+          padding: "18px 24px",
           marginBottom: "20px",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          boxShadow: routeResult ? "0 8px 24px rgba(34, 197, 94, 0.12)" : "0 8px 24px rgba(95, 80, 169, 0.08)"
+          boxShadow: "none"
         }}>
           <div>
-            <h4 style={{ margin: '0 0 4px 0', color: routeResult ? '#15803d' : '#5F50A9', fontSize: '15.5px', fontWeight: '800' }}>
-              {routeResult ? '🎉 최적 동선 계산 및 정렬 완료!' : '🚗 여행 동선 총 이동 거리'}
+            <h4 style={{ margin: '0 0 4px 0', color: routeResult ? '#17653F' : '#3F3480', fontSize: '15.5px', fontWeight: '800' }}>
+              {routeResult ? '최적 동선 계산 및 정렬 완료' : '여행 동선 총 이동 거리'}
             </h4>
-            <p style={{ margin: 0, fontSize: '14px', color: '#475569' }}>
-              총 이동 거리: <strong style={{ color: '#1e293b', fontSize: '18px', fontWeight: '800' }}>{totalDistanceKm.toFixed(1)} km</strong>
-              <span style={{ marginLeft: '10px', fontSize: '13px', color: '#64748b', fontWeight: '600' }}>({selectedSpots.length}개 장소 경유)</span>
+            <p style={{ margin: 0, fontSize: '14px', color: '#5A5470' }}>
+              총 이동 거리: <strong style={{ color: '#2B2540', fontSize: '18px', fontWeight: '800' }}>{totalDistanceKm.toFixed(1)} km</strong>
+              <span style={{ marginLeft: '10px', fontSize: '13px', color: '#6A6480', fontWeight: '600' }}>({selectedSpots.length}개 장소 경유)</span>
             </p>
           </div>
           {routeResult ? (
-            <span style={{ backgroundColor: '#dcfce7', color: '#15803d', padding: '6px 14px', borderRadius: '50px', fontSize: '12.5px', fontWeight: '800' }}>
+            <span style={{ backgroundColor: '#DDF5E8', color: '#17653F', padding: '6px 14px', borderRadius: '50px', fontSize: '12.5px', fontWeight: '800' }}>
               최적 경로 적용됨 ✓
             </span>
           ) : (
-            <span style={{ backgroundColor: '#F3EEFA', color: '#5F50A9', padding: '6px 14px', borderRadius: '50px', fontSize: '12.5px', fontWeight: '800' }}>
+            <span style={{ backgroundColor: '#F3EEFA', color: '#3F3480', padding: '6px 14px', borderRadius: '50px', fontSize: '12.5px', fontWeight: '800' }}>
               직선 추정 거리
             </span>
           )}
@@ -1116,17 +1092,17 @@ function MapPage() {
         {/* 카카오 지도 컨테이너 */}
         <div 
           ref={mapContainerRef} 
-          style={{ order: 2, width: '100%', height: '520px', borderRadius: '24px', border: 'none', backgroundColor: '#e2e8f0', boxShadow: '0 10px 30px rgba(0,0,0,0.06)' }} 
+          style={{ order: 2, width: '100%', height: '520px', borderRadius: '20px', border: '1.5px solid #EEE8F7', backgroundColor: '#F3EEFA', boxShadow: 'none', overflow: 'hidden' }}
         />
 
         {/* 장소 목록 사이드바 */}
-        <div style={{ order: 1, backgroundColor: '#f8fafc', border: 'none', borderRadius: '24px', padding: '20px', maxHeight: '520px', overflowY: 'auto', boxShadow: '0 10px 30px rgba(0,0,0,0.04)' }}>
-          <div style={{ marginBottom: '14px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
-            <h4 style={{ margin: '0 0 4px 0', fontSize: '16px', color: '#1e293b', fontWeight: 'bold' }}>
-              📋 여행 동선 순서 변경
+        <div style={{ order: 1, backgroundColor: '#ffffff', border: '1.5px solid #EEE8F7', borderRadius: '20px', padding: '20px', maxHeight: '520px', overflowY: 'auto', boxShadow: 'none' }}>
+          <div style={{ marginBottom: '14px', borderBottom: '1px solid #EEE8F7', paddingBottom: '10px' }}>
+            <h4 style={{ margin: '0 0 4px 0', fontSize: '16px', color: '#2B2540', fontWeight: 800 }}>
+              여행 동선 순서 변경
             </h4>
-            <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8' }}>
-              💡 카드를 꾹 누르고 드래그하여 순서를 변경해보세요
+            <p style={{ margin: 0, fontSize: '12px', color: '#6A6480' }}>
+              카드를 꾹 누르고 드래그하여 순서를 변경해보세요
             </p>
           </div>
           
@@ -1161,15 +1137,15 @@ function MapPage() {
                         alignItems: 'center',
                         justifyContent: 'center',
                         gap: '6px',
-                        color: '#5F50A9', 
-                        fontSize: '12px', 
-                        margin: '-2px 0', 
-                        padding: '5px 0', 
+                        color: '#3F3480',
+                        fontSize: '12px',
+                        margin: '-2px 0',
+                        padding: '5px 0',
                         fontWeight: '800',
                         backgroundColor: '#F3EEFA',
-                        borderRadius: '10px'
+                        borderRadius: '12px'
                       }}>
-                        <span>⬇️</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
                         <span>약 {legDistance < 1 ? `${Math.round(legDistance * 1000)} m` : `${legDistance.toFixed(1)} km`} 이동</span>
                       </div>
                     )}
@@ -1189,26 +1165,26 @@ function MapPage() {
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: '0' }}>
 
-                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', backgroundColor: '#fff', padding: '3px 2px', borderRadius: '10px', border: 'none', boxShadow: 'none' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', backgroundColor: '#fff', padding: '3px 2px', borderRadius: '12px', border: 'none', boxShadow: 'none' }}>
                           <button 
                             onClick={(e) => { e.stopPropagation(); handleMoveSpot(index, -1); }} 
                             disabled={index === 0}
-                            style={{ background: 'none', border: 'none', cursor: index === 0 ? 'not-allowed' : 'pointer', color: index === 0 ? '#e2e8f0' : '#e11d48', fontSize: '10px', padding: '0 4px', lineHeight: 1 }}
+                            style={{ background: 'none', border: 'none', cursor: index === 0 ? 'not-allowed' : 'pointer', color: index === 0 ? '#E3DAF1' : '#5F50A9', fontSize: '10px', padding: '0 4px', lineHeight: 1 }}
                             title="위로 순서 이동"
                           >▲</button>
                           <button 
                             onClick={(e) => { e.stopPropagation(); handleMoveSpot(index, 1); }} 
                             disabled={index === selectedSpots.length - 1}
-                            style={{ background: 'none', border: 'none', cursor: index === selectedSpots.length - 1 ? 'not-allowed' : 'pointer', color: index === selectedSpots.length - 1 ? '#e2e8f0' : '#e11d48', fontSize: '10px', padding: '0 4px', lineHeight: 1 }}
+                            style={{ background: 'none', border: 'none', cursor: index === selectedSpots.length - 1 ? 'not-allowed' : 'pointer', color: index === selectedSpots.length - 1 ? '#E3DAF1' : '#5F50A9', fontSize: '10px', padding: '0 4px', lineHeight: 1 }}
                             title="아래로 순서 이동"
                           >▼</button>
                         </div>
                         <div style={{ flex: 1, minWidth: '0' }}>
-                          <div style={{ fontSize: '14px', fontWeight: 'bold', color: '#1e293b', marginBottom: '2px' }}>
+                          <div style={{ fontSize: '14px', fontWeight: 700, color: '#2B2540', marginBottom: '2px' }}>
                             <span style={{ color: '#5F50A9', marginRight: '4px' }}>{index + 1}.</span> {spot.name || spot.title}
                           </div>
-                          <div style={{ fontSize: '11px', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            📍 {spot.address || spot.addr || spot.addr1 || '주소 확인 중...'}
+                          <div style={{ fontSize: '11px', color: '#6A6480', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            {spot.address || spot.addr || spot.addr1 || '주소 확인 중...'}
                           </div>
                         </div>
                       </div>
@@ -1217,31 +1193,29 @@ function MapPage() {
                         onClick={() => handleRemoveSpot(spot.id || spot.contentId)}
                         style={{ 
                           backgroundColor: '#fff', 
-                          border: '1.5px solid #F6CADD', 
-                          cursor: 'pointer', 
-                          padding: '6px', 
+                          border: '1.5px solid #E3DAF1',
+                          cursor: 'pointer',
+                          padding: '6px',
                           marginLeft: '6px',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          borderRadius: '50%',
-                          color: '#ef4444',
-                          boxShadow: '0 2px 6px rgba(246, 202, 221, 0.3)',
-                          transition: 'transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease'
+                          borderRadius: '12px',
+                          color: '#A32222',
+                          boxShadow: 'none',
+                          transition: 'background-color 0.2s ease, border-color 0.2s ease'
                         }}
-                        onMouseOver={(e) => { 
-                          e.currentTarget.style.transform = 'scale(1.15)'; 
-                          e.currentTarget.style.backgroundColor = '#fff0f5'; 
-                          e.currentTarget.style.borderColor = '#F79DC4';
+                        onMouseOver={(e) => {
+                          e.currentTarget.style.backgroundColor = '#FDE3E3';
+                          e.currentTarget.style.borderColor = '#FDE3E3';
                         }}
-                        onMouseOut={(e) => { 
-                          e.currentTarget.style.transform = 'scale(1)'; 
-                          e.currentTarget.style.backgroundColor = '#fff'; 
-                          e.currentTarget.style.borderColor = '#F6CADD';
+                        onMouseOut={(e) => {
+                          e.currentTarget.style.backgroundColor = '#fff';
+                          e.currentTarget.style.borderColor = '#E3DAF1';
                         }}
                         title="동선에서 제거"
                       >
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A32222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                           <polyline points="3 6 5 6 21 6"></polyline>
                           <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
                           <line x1="10" y1="11" x2="10" y2="17"></line>
@@ -1254,8 +1228,8 @@ function MapPage() {
               })}
             </div>
           ) : (
-            <div style={{ textAlign: 'center', padding: '60px 10px', color: '#94a3b8' }}>
-              <p style={{ fontSize: '15px', margin: '0 0 6px 0' }}>🗺️ 추가된 동선이 없습니다.</p>
+            <div style={{ textAlign: 'center', padding: '60px 10px', color: '#6A6480' }}>
+              <p style={{ fontSize: '15px', margin: '0 0 6px 0' }}>추가된 동선이 없습니다.</p>
               <p style={{ fontSize: '13px', margin: 0 }}>상단 검색창에서 장소를 찾아 추가해보세요!</p>
             </div>
           )}
