@@ -305,7 +305,9 @@ function HomePage() {
   const baseWeight = petWeightNum > 0 ? Math.min(30, Math.max(1, Math.round(petWeightNum * 2) / 2)) : 5;
   const weightValue = weightOverride && weightOverride.base === baseWeight ? weightOverride.value : baseWeight;
   const simPetName = simPet?.name || '우리 아이';
-  const featuredSpot = recommendedSpots[0];
+  const featuredSpot = recommendedSpots.find((sp) => sp.matchStatus === '가능' && sp.imageUrl)
+    || recommendedSpots.find((sp) => sp.imageUrl)
+    || recommendedSpots[0];
   const openSpot = (spot) => {
     const petIdsQuery = selectedPetIds?.length > 0 ? `&petIds=${selectedPetIds.join(',')}` : '';
     navigate(`/detail/${spot.id}?source=${spot.source}${petIdsQuery}`);
@@ -901,7 +903,14 @@ function HomePage() {
               {featuredSpot ? (
                 <LazyImage spot={featuredSpot} fallback="대표 이미지 준비중" />
               ) : (
-                <span>{isLoadingSpots ? '추천 장소를 불러오는 중...' : '추천 장소 준비중'}</span>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', padding: '0 24px', textAlign: 'center' }}>
+                  <span style={{ fontSize: '17px', fontWeight: '800', color: '#2B2540' }}>
+                    {isLoadingSpots ? '추천 장소를 불러오는 중이에요' : '아직 보여드릴 추천 장소가 없어요'}
+                  </span>
+                  {!isLoadingSpots && (
+                    <span style={{ fontSize: '14px', fontWeight: '500', color: '#5A5470' }}>관광지 탐색에서 우리 아이와 갈 수 있는 곳을 찾아보세요</span>
+                  )}
+                </div>
               )}
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '14px', padding: '18px 18px 10px' }}>
@@ -910,13 +919,18 @@ function HomePage() {
                 <h3 style={{ margin: '4px 0 0', fontSize: '24px', fontWeight: '800', letterSpacing: '-0.7px', color: '#2B2540', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {featuredSpot ? featuredSpot.name : 'PawPass 추천'}
                 </h3>
+                {featuredSpot && (
+                  <p style={{ margin: '6px 0 0', fontSize: '14px', fontWeight: '500', color: '#5A5470', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {featuredSpot.address}{featuredSpot.matchReason ? ` · ${featuredSpot.matchReason}` : ''}
+                  </p>
+                )}
               </div>
               <button
                 type="button"
                 onClick={() => featuredSpot ? openSpot(featuredSpot) : navigate('/search', { state: { selectedPetIds } })}
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', minHeight: '48px', padding: '0 22px', borderRadius: '14px', border: 'none', backgroundColor: '#2B2540', color: '#fff', fontSize: '15px', fontWeight: '700', cursor: 'pointer' }}
               >
-                자세히 보기
+                {featuredSpot ? '자세히 보기' : '관광지 탐색'}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </button>
             </div>
