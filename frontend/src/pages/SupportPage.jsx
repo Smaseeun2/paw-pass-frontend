@@ -119,78 +119,55 @@ function SupportPage() {
 
   return (
     <>
-      <div style={{
-        position: 'fixed',
-        top: 0, left: 0, right: 0, bottom: 0,
-        background: 'linear-gradient(135deg, #C9B6D7 0%, #F6CADD 35%, #C5E0FB 70%, #AED2F9 100%)',
-        zIndex: 0,
-        opacity: 0.35,
-        pointerEvents: 'none'
-      }} />
 
       <div className="pawpass-support-container" style={{ padding: '36px 20px 60px 20px', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
         <style>{`
           .support-card { 
-            transition: transform 0.2s ease, box-shadow 0.2s ease; 
-            border: 1px solid rgba(226, 232, 240, 0.8) !important; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03) !important; 
-            border-radius: 22px !important; 
+            transition: box-shadow 0.2s ease; 
+            border: 1.5px solid #EEE8F7 !important; 
+            box-shadow: none !important; 
+            border-radius: 20px !important; 
           }
           .support-card:hover { 
-            transform: translateY(-2px); 
-            box-shadow: 0 10px 24px rgba(95, 80, 169, 0.08) !important; 
+            box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14) !important; 
           }
-          
           .support-pill-btn { 
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); 
+            transition: background-color 0.2s ease, border-color 0.2s ease; 
             border-radius: 50px !important; 
           }
-          .support-pill-btn:hover { 
-            transform: translateY(-1px); 
-          }
-          
           .faq-accordion-item { 
-            transition: transform 0.2s ease, box-shadow 0.2s ease; 
-            border: 1.5px solid #f1f5f9 !important; 
+            transition: box-shadow 0.2s ease; 
+            border: 1.5px solid #EEE8F7 !important; 
             border-radius: 20px !important; 
-            box-shadow: 0 4px 14px rgba(0,0,0,0.03) !important; 
+            box-shadow: none !important; 
             overflow: hidden;
             background-color: #ffffff;
           }
           .faq-accordion-item:hover { 
-            border-color: rgba(201, 182, 215, 0.6) !important;
-            box-shadow: 0 8px 22px rgba(95, 80, 169, 0.06) !important; 
+            box-shadow: 0 6px 20px rgba(95, 80, 169, 0.14) !important; 
           }
         `}</style>
       
-        {/* 상단 모던 히어로 카드 배너 */}
+        {/* 상단 헤더 */}
         <div 
           className="support-header-banner"
           style={{ 
             textAlign: 'center', 
-            padding: '34px 20px 28px 20px', 
-            background: 'linear-gradient(135deg, rgba(201, 182, 215, 0.45) 0%, rgba(246, 202, 221, 0.35) 35%, rgba(197, 224, 251, 0.45) 70%, rgba(174, 210, 249, 0.4) 100%)',
-            borderRadius: '28px',
-            boxShadow: '0 12px 35px rgba(201, 182, 215, 0.22)',
-            marginBottom: '24px',
+            padding: '20px 20px 8px 20px', 
+            marginBottom: '20px',
             position: 'relative',
-            backdropFilter: 'blur(12px)',
-            border: '1px solid rgba(255, 255, 255, 0.7)',
             boxSizing: 'border-box'
           }}
         >
-          <span style={{ fontSize: '12px', fontWeight: '800', letterSpacing: '1.5px', color: '#5F50A9', textTransform: 'uppercase', display: 'inline-block', marginBottom: '10px', backgroundColor: 'rgba(255, 255, 255, 0.85)', padding: '5px 16px', borderRadius: '50px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-            Help & Support
-          </span>
           <h1 
             className="support-header-title"
-            style={{ fontSize: '32px', fontWeight: '800', color: '#1e293b', margin: '0 0 8px 0', letterSpacing: '-0.5px', wordBreak: 'keep-all', lineHeight: '1.3' }}
+            style={{ fontSize: '32px', fontWeight: '800', color: '#2B2540', margin: '0 0 8px 0', letterSpacing: '-1px', wordBreak: 'keep-all', lineHeight: '1.3' }}
           >
-            📢 고객센터 & 공지사항
+            고객센터 & 공지사항
           </h1>
           <p 
             className="support-header-desc"
-            style={{ fontSize: '15px', color: '#64748b', margin: '0', wordBreak: 'keep-all', lineHeight: '1.55' }}
+            style={{ fontSize: '15px', color: '#6A6480', margin: '0', wordBreak: 'keep-all', lineHeight: '1.55' }}
           >
             서비스 소식과 자주 묻는 질문을<br />한곳에서 편리하게 확인해보세요
           </p>
@@ -200,12 +177,11 @@ function SupportPage() {
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '24px' }}>
           <div style={{ 
             display: 'flex', 
-            backgroundColor: 'rgba(255, 255, 255, 0.9)', 
-            backdropFilter: 'blur(10px)',
-            border: '1.5px solid rgba(226, 232, 240, 0.9)',
+            backgroundColor: '#ffffff', 
+            border: '1.5px solid #EEE8F7',
             padding: '5px', 
             borderRadius: '50px', 
-            boxShadow: '0 6px 20px rgba(0,0,0,0.04)', 
+            boxShadow: 'none', 
             width: '100%', 
             maxWidth: '360px',
             gap: '6px'
@@ -219,16 +195,15 @@ function SupportPage() {
                 borderRadius: '50px', 
                 border: 'none', 
                 cursor: 'pointer',
-                fontWeight: '800', 
+                fontWeight: '700', 
                 fontSize: '14px', 
-                transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+                minHeight: '44px',
+                transition: 'background-color 0.2s ease, color 0.2s ease',
                 backgroundColor: activeTab === 'faq' ? '#5F50A9' : 'transparent',
-                color: activeTab === 'faq' ? '#ffffff' : '#64748b',
-                boxShadow: activeTab === 'faq' ? '0 4px 14px rgba(95, 80, 169, 0.35)' : 'none',
-                transform: activeTab === 'faq' ? 'scale(1.02)' : 'none'
+                color: activeTab === 'faq' ? '#ffffff' : '#6A6480'
               }}
             >
-              ❓ 자주 묻는 질문
+              자주 묻는 질문
             </button>
             <button 
               type="button"
@@ -239,16 +214,15 @@ function SupportPage() {
                 borderRadius: '50px', 
                 border: 'none', 
                 cursor: 'pointer',
-                fontWeight: '800', 
+                fontWeight: '700', 
                 fontSize: '14px', 
-                transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+                minHeight: '44px',
+                transition: 'background-color 0.2s ease, color 0.2s ease',
                 backgroundColor: activeTab === 'notice' ? '#5F50A9' : 'transparent',
-                color: activeTab === 'notice' ? '#ffffff' : '#64748b',
-                boxShadow: activeTab === 'notice' ? '0 4px 14px rgba(95, 80, 169, 0.35)' : 'none',
-                transform: activeTab === 'notice' ? 'scale(1.02)' : 'none'
+                color: activeTab === 'notice' ? '#ffffff' : '#6A6480'
               }}
             >
-              📢 공지사항
+              공지사항
             </button>
           </div>
         </div>
@@ -264,13 +238,15 @@ function SupportPage() {
                 display: 'flex',
                 alignItems: 'center',
                 backgroundColor: '#ffffff',
-                borderRadius: '50px',
-                border: '1.5px solid rgba(226, 232, 240, 0.95)',
-                padding: '4px 8px 4px 18px',
-                boxShadow: '0 8px 24px rgba(95, 80, 169, 0.06), 0 2px 6px rgba(0,0,0,0.02)',
+                borderRadius: '14px',
+                border: '1.5px solid #E3DAF1',
+                padding: '2px 8px 2px 16px',
+                minHeight: '44px',
+                boxSizing: 'border-box',
+                boxShadow: 'none',
                 transition: 'border-color 0.2s, box-shadow 0.2s'
               }}>
-                <span style={{ fontSize: '16px', marginRight: '8px', color: '#94a3b8', userSelect: 'none' }}>🔍</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6A6480" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px', flexShrink: 0 }}><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.5" y2="16.5" /></svg>
                 <input 
                   type="text"
                   placeholder="궁금한 내용을 검색해보세요"
@@ -281,7 +257,7 @@ function SupportPage() {
                     border: 'none',
                     outline: 'none',
                     fontSize: '13.5px',
-                    color: '#1e293b',
+                    color: '#2B2540',
                     padding: '9px 0',
                     backgroundColor: 'transparent',
                     minWidth: 0
@@ -294,7 +270,7 @@ function SupportPage() {
                     style={{
                       border: 'none',
                       background: 'none',
-                      color: '#94a3b8',
+                      color: '#6A6480',
                       cursor: 'pointer',
                       fontSize: '14px',
                       padding: '6px 10px',
@@ -335,10 +311,10 @@ function SupportPage() {
                         whiteSpace: 'nowrap',
                         flexShrink: 0,
                         backgroundColor: isSelected ? '#5F50A9' : '#ffffff',
-                        color: isSelected ? '#ffffff' : '#64748b',
-                        border: isSelected ? '1px solid #5F50A9' : '1px solid #e2e8f0',
-                        boxShadow: isSelected ? '0 4px 12px rgba(95, 80, 169, 0.28)' : '0 2px 6px rgba(0,0,0,0.02)',
-                        fontWeight: isSelected ? '800' : '600'
+                        color: isSelected ? '#ffffff' : '#6A6480',
+                        border: isSelected ? '1.5px solid #5F50A9' : '1.5px solid #E3DAF1',
+                        boxShadow: 'none',
+                        fontWeight: isSelected ? '700' : '600'
                       }}
                     >
                       {cat.label}
@@ -366,7 +342,7 @@ function SupportPage() {
                           justifyContent: 'space-between', 
                           alignItems: 'center', 
                           cursor: 'pointer', 
-                          backgroundColor: isOpen ? '#faf9fc' : '#ffffff',
+                          backgroundColor: isOpen ? '#F3EEFA' : '#ffffff',
                           transition: 'background-color 0.2s ease',
                           userSelect: 'none'
                         }}
@@ -374,7 +350,7 @@ function SupportPage() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, paddingRight: '12px' }}>
                           <span style={{ 
                             color: '#5F50A9', 
-                            fontWeight: '900', 
+                            fontWeight: '800', 
                             fontSize: '16px',
                             flexShrink: 0
                           }}>
@@ -383,7 +359,7 @@ function SupportPage() {
                           <span style={{ 
                             fontWeight: '700', 
                             fontSize: '14.5px', 
-                            color: '#1e293b',
+                            color: '#2B2540',
                             lineHeight: '1.45',
                             wordBreak: 'keep-all'
                           }}>
@@ -392,7 +368,7 @@ function SupportPage() {
                         </div>
                         <span style={{ 
                           fontSize: '11px', 
-                          color: isOpen ? '#5F50A9' : '#94a3b8', 
+                          color: isOpen ? '#5F50A9' : '#6A6480', 
                           transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', 
                           transition: 'transform 0.25s ease, color 0.2s ease',
                           flexShrink: 0,
@@ -406,15 +382,15 @@ function SupportPage() {
                         <div style={{ 
                           padding: '18px 22px 22px 22px', 
                           backgroundColor: '#ffffff', 
-                          borderTop: '1px solid #f1f5f9', 
+                          borderTop: '1px solid #EEE8F7', 
                           fontSize: '13.5px', 
-                          color: '#334155', 
+                          color: '#5A5470', 
                           lineHeight: '1.7',
                           whiteSpace: 'pre-wrap',
                           wordBreak: 'keep-all'
                         }}>
                           <div style={{ display: 'flex', gap: '8px' }}>
-                            <span style={{ color: '#F79DC4', fontWeight: '900', fontSize: '15px', flexShrink: 0 }}>A.</span>
+                            <span style={{ color: '#5F50A9', fontWeight: '800', fontSize: '15px', flexShrink: 0 }}>A.</span>
                             <div style={{ flex: 1 }}>{faq.answer}</div>
                           </div>
                         </div>
@@ -427,22 +403,21 @@ function SupportPage() {
                   textAlign: 'center', 
                   padding: '50px 20px', 
                   backgroundColor: '#ffffff', 
-                  borderRadius: '22px', 
-                  border: '1px solid #f1f5f9',
-                  boxShadow: '0 4px 14px rgba(0,0,0,0.02)'
+                  borderRadius: '20px', 
+                  border: '1.5px solid #EEE8F7'
                 }}>
-                  <span style={{ fontSize: '36px', display: 'block', marginBottom: '10px' }}>🔍</span>
-                  <p style={{ fontSize: '15px', fontWeight: '700', color: '#1e293b', margin: '0 0 6px 0' }}>검색 결과가 없습니다.</p>
-                  <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 16px 0' }}>다른 검색어를 입력하시거나 카테고리를 변경해 보세요.</p>
+                  <p style={{ fontSize: '15px', fontWeight: '700', color: '#2B2540', margin: '0 0 6px 0' }}>검색 결과가 없습니다.</p>
+                  <p style={{ fontSize: '13px', color: '#6A6480', margin: '0 0 16px 0' }}>다른 검색어를 입력하시거나 카테고리를 변경해 보세요.</p>
                   <button
                     type="button"
                     onClick={() => { setSearchQuery(''); setSelectedCategory('all'); }}
                     style={{
                       padding: '8px 20px',
+                      minHeight: '44px',
                       backgroundColor: '#5F50A9',
                       color: '#ffffff',
                       border: 'none',
-                      borderRadius: '50px',
+                      borderRadius: '12px',
                       fontSize: '13px',
                       fontWeight: '700',
                       cursor: 'pointer'
@@ -466,26 +441,26 @@ function SupportPage() {
                 style={{ 
                   backgroundColor: '#ffffff', 
                   padding: '24px 22px',
-                  borderRadius: '22px'
+                  borderRadius: '20px'
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                   <span style={{ 
                     fontSize: '11px', 
-                    fontWeight: '800', 
+                    fontWeight: '700', 
                     padding: '3px 10px', 
                     borderRadius: '50px',
-                    backgroundColor: notice.category === 'NOTICE' ? 'rgba(95, 80, 169, 0.12)' : notice.category === 'UPDATE' ? '#dcfce7' : '#dbeafe',
-                    color: notice.category === 'NOTICE' ? '#5F50A9' : notice.category === 'UPDATE' ? '#15803d' : '#1d4ed8'
+                    backgroundColor: notice.category === 'NOTICE' ? '#F3EEFA' : notice.category === 'UPDATE' ? '#DDF5E8' : '#F3EEFA',
+                    color: notice.category === 'NOTICE' ? '#3F3480' : notice.category === 'UPDATE' ? '#17653F' : '#3F3480'
                   }}>
                     {notice.category}
                   </span>
-                  <span style={{ fontSize: '12.5px', color: '#94a3b8', fontWeight: '500' }}>{notice.date}</span>
+                  <span style={{ fontSize: '12.5px', color: '#6A6480', fontWeight: '500' }}>{notice.date}</span>
                 </div>
-                <h3 style={{ margin: '0 0 8px 0', color: '#1e293b', fontSize: '16.5px', fontWeight: '800', letterSpacing: '-0.3px', wordBreak: 'keep-all' }}>
+                <h3 style={{ margin: '0 0 8px 0', color: '#2B2540', fontSize: '16.5px', fontWeight: '800', letterSpacing: '-0.3px', wordBreak: 'keep-all' }}>
                   {notice.title}
                 </h3>
-                <p style={{ margin: 0, fontSize: '13.5px', color: '#475569', lineHeight: '1.65', wordBreak: 'keep-all' }}>
+                <p style={{ margin: 0, fontSize: '13.5px', color: '#5A5470', lineHeight: '1.65', wordBreak: 'keep-all' }}>
                   {notice.content}
                 </p>
               </div>

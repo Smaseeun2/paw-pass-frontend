@@ -120,12 +120,12 @@ function AppNav() {
       <style>{`
         .nav-island-container {
           pointer-events: auto;
-          background-color: rgba(255, 255, 255, 0.94);
-          backdrop-filter: blur(16px);
-          border-radius: 50px;
-          border: 1px solid rgba(255, 255, 255, 0.9);
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(201, 182, 215, 0.25);
-          transition: all 0.3s ease;
+          background-color: rgba(255, 255, 255, 0.96);
+          backdrop-filter: blur(12px);
+          border-radius: 20px;
+          border: 1.5px solid #EEE8F7;
+          box-shadow: 0 4px 16px rgba(95, 80, 169, 0.06);
+          transition: box-shadow 0.2s ease;
         }
         .nav-link-btn {
           text-decoration: none;
@@ -139,15 +139,14 @@ function AppNav() {
           gap: 6px;
         }
         .nav-link-btn:hover {
-          background-color: rgba(201, 182, 215, 0.25);
+          background-color: #F3EEFA;
           color: #5F50A9 !important;
-          transform: translateY(-1px);
         }
         .nav-brand-logo {
           transition: transform 0.2s ease;
         }
         .nav-brand-logo:hover {
-          transform: scale(1.04);
+          opacity: 0.85;
         }
         @media (max-width: 768px) {
           .nav-links-menu {
@@ -218,10 +217,10 @@ function AppNav() {
             display: 'flex', 
             gap: '6px', 
             alignItems: 'center',
-            backgroundColor: 'rgba(248, 250, 252, 0.8)',
+            backgroundColor: '#F3EEFA',
             padding: '4px 8px',
             borderRadius: '50px',
-            border: '1px solid rgba(226, 232, 240, 0.7)'
+            border: 'none'
           }}
         >
           {navItems.map((item) => {
@@ -233,12 +232,12 @@ function AppNav() {
                 className="nav-link-btn"
                 style={{ 
                   backgroundColor: isActive 
-                    ? (item.isFav ? 'rgba(247, 157, 196, 0.25)' : 'rgba(201, 182, 215, 0.35)') 
+                    ? '#ffffff' 
                     : 'transparent',
                   color: isActive 
-                    ? (item.isFav ? '#e11d48' : '#5F50A9') 
-                    : '#475569',
-                  boxShadow: isActive ? '0 2px 8px rgba(201, 182, 215, 0.3)' : 'none'
+                    ? '#5F50A9' 
+                    : '#4A4560',
+                  boxShadow: isActive ? '0 2px 8px rgba(95, 80, 169, 0.15)' : 'none'
                 }}
               >
                 {item.icon && (
@@ -337,12 +336,10 @@ function AppNav() {
                 flexShrink: 0
               }}
               onMouseOver={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 6px 16px rgba(0, 0, 0, 0.12)';
+                e.currentTarget.style.boxShadow = '0 6px 16px rgba(95, 80, 169, 0.14)';
                 e.currentTarget.style.borderColor = '#cbd5e1';
               }}
               onMouseOut={(e) => {
-                e.currentTarget.style.transform = 'none';
                 e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.06)';
                 e.currentTarget.style.borderColor = '#e2e8f0';
               }}

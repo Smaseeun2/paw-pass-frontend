@@ -39,24 +39,23 @@ function FavoriteCard({ spot, onRemove }) {
         state: { previewImage: imageUrl }
       })}
       style={{ 
-        borderRadius: '24px', 
+        borderRadius: '20px', 
         backgroundColor: '#ffffff', 
         cursor: 'pointer', 
-        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.06)', 
+        border: '1.5px solid #EEE8F7',
+        boxShadow: 'none', 
         padding: '16px', 
-        transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
+        transition: 'box-shadow 0.2s ease',
         display: 'flex', 
         flexDirection: 'column', 
         justifyContent: 'space-between',
         position: 'relative'
       }}
       onMouseOver={(e) => { 
-        e.currentTarget.style.transform = 'translateY(-4px)'; 
-        e.currentTarget.style.boxShadow = '0 14px 30px rgba(0, 0, 0, 0.12)'; 
+        e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'; 
       }}
       onMouseOut={(e) => { 
-        e.currentTarget.style.transform = 'none'; 
-        e.currentTarget.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.06)'; 
+        e.currentTarget.style.boxShadow = 'none'; 
       }}
     >
       <div>
@@ -64,8 +63,8 @@ function FavoriteCard({ spot, onRemove }) {
           position: 'relative', 
           width: '100%', 
           height: '208px', 
-          backgroundColor: spotSource === 'kcisa' ? '#C5E0FB' : '#fef3c7', 
-          borderRadius: '18px', 
+          backgroundColor: '#F3EEFA', 
+          borderRadius: '14px', 
           marginBottom: '16px', 
           display: 'flex', 
           flexDirection: 'column', 
@@ -76,9 +75,8 @@ function FavoriteCard({ spot, onRemove }) {
           <LazyImage 
             spot={displaySpot} 
             fallback={
-              <div style={{ color: '#94a3b8', fontSize: '13px', fontWeight: 'bold', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                <span style={{ fontSize: '24px' }}>🖼️</span>
-                <span>대표 이미지 준비중</span>
+              <div style={{ color: '#6A6480', fontSize: '13px', fontWeight: '700', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
+                                <span>대표 이미지 준비중</span>
               </div>
             } 
           />
@@ -96,7 +94,6 @@ function FavoriteCard({ spot, onRemove }) {
               backgroundColor: 'rgba(255, 255, 255, 0.92)', 
               backdropFilter: 'blur(4px)',
               WebkitBackdropFilter: 'blur(4px)',
-              border: 'none', 
               borderRadius: '50%', 
               width: '36px', 
               height: '36px', 
@@ -112,29 +109,27 @@ function FavoriteCard({ spot, onRemove }) {
               justifyContent: 'center',
               fontSize: '18px',
               lineHeight: 1,
-              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)',
-              transition: 'transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1)'
+              border: '1.5px solid #EEE8F7',
+              boxShadow: 'none'
             }}
-            onMouseOver={(e) => { e.currentTarget.style.transform = 'scale(1.15)'; }}
-            onMouseOut={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
             title="즐겨찾기 해제"
             aria-label="즐겨찾기 해제"
           >
-            ❤️
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F472B6" stroke="#E0569A" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.8 6.2 4.8c2 0 3.4 1.1 4.3 2.4.4.5.6.8 1.5.8.9 0 1.1-.3 1.5-.8.9-1.3 2.3-2.4 4.3-2.4 3.5 0 5.3 3.6 3.8 7C19.5 16.4 12 21 12 21z"/></svg>
           </button>
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '4px' }}>
           <div style={{ flex: 1, minWidth: 0, paddingRight: '6px' }}>
-            <h4 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: '#1f2937', marginBottom: '4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', letterSpacing: '-0.3px' }}>
+            <h4 style={{ margin: 0, fontSize: '17px', fontWeight: '800', color: '#2B2540', marginBottom: '4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', letterSpacing: '-0.3px' }}>
               {spotName}
             </h4>
           </div>
           {matchStatus && (
             <span style={{ 
-              fontSize: '12.5px', padding: '4px 8px', borderRadius: '6px', fontWeight: '800', 
-              backgroundColor: matchStatus === '가능' ? '#dcfce7' : matchStatus === '조건부 가능' || matchStatus === '조건부' ? '#fef9c3' : '#f1f5f9', 
-              color: matchStatus === '가능' ? '#15803d' : matchStatus === '조건부 가능' || matchStatus === '조건부' ? '#a16207' : '#64748b',
+              fontSize: '12.5px', padding: '4px 8px', borderRadius: '999px', fontWeight: '700', 
+              backgroundColor: matchStatus === '가능' ? '#DDF5E8' : matchStatus === '조건부 가능' || matchStatus === '조건부' ? '#FFF1C9' : '#FDE3E3', 
+              color: matchStatus === '가능' ? '#17653F' : matchStatus === '조건부 가능' || matchStatus === '조건부' ? '#7A4E00' : '#A32222',
               flexShrink: 0
             }}>
               {matchStatus}
@@ -142,8 +137,8 @@ function FavoriteCard({ spot, onRemove }) {
           )}
         </div>
 
-        <p style={{ margin: '0 0 12px 0', fontSize: '13.5px', color: '#6b7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          📍 {spotAddress}
+        <p style={{ margin: '0 0 12px 0', fontSize: '13.5px', color: '#6A6480', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          {spotAddress}
         </p>
       </div>
 
@@ -158,8 +153,8 @@ function FavoriteCard({ spot, onRemove }) {
             onClick={(e) => e.stopPropagation()}
             style={{ 
               display: 'inline-block', padding: '6px 12px', 
-              backgroundColor: '#A2B9EE', color: '#1e3a8a', borderRadius: '20px', 
-              fontSize: '12.5px', fontWeight: '800', textDecoration: 'none', 
+              backgroundColor: '#fff', border: '1.5px solid #E3DAF1', color: '#4A4560', borderRadius: '12px', 
+              fontSize: '12.5px', fontWeight: '700', textDecoration: 'none', 
               boxSizing: 'border-box' 
             }}
           >
@@ -172,8 +167,8 @@ function FavoriteCard({ spot, onRemove }) {
             onClick={(e) => e.stopPropagation()}
             style={{ 
               display: 'inline-block', padding: '6px 12px', 
-              backgroundColor: '#bbf7d0', color: '#15803d', borderRadius: '20px', 
-              fontSize: '12.5px', fontWeight: '800', textDecoration: 'none', 
+              backgroundColor: '#fff', border: '1.5px solid #E3DAF1', color: '#4A4560', borderRadius: '12px', 
+              fontSize: '12.5px', fontWeight: '700', textDecoration: 'none', 
               boxSizing: 'border-box' 
             }}
           >
@@ -191,14 +186,6 @@ function FavoritesPage() {
 
   return (
     <>
-      <div style={{
-        position: 'fixed',
-        top: 0, left: 0, right: 0, bottom: 0,
-        background: 'linear-gradient(135deg, #C9B6D7 0%, #F6CADD 35%, #C5E0FB 70%, #AED2F9 100%)',
-        zIndex: 0,
-        opacity: 0.35,
-        pointerEvents: 'none'
-      }} />
       <div className="pawpass-favorites-container" style={{ padding: '36px 20px 60px 20px', maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
         
         {/* 상단 모던 히어로 카드 배너 */}
@@ -206,34 +193,26 @@ function FavoritesPage() {
           className="favorites-header-banner"
           style={{ 
             textAlign: 'center', 
-            padding: '34px 20px 28px 20px', 
-            background: 'linear-gradient(135deg, rgba(201, 182, 215, 0.45) 0%, rgba(246, 202, 221, 0.35) 35%, rgba(197, 224, 251, 0.45) 70%, rgba(174, 210, 249, 0.4) 100%)',
-            borderRadius: '28px',
-            boxShadow: '0 12px 35px rgba(201, 182, 215, 0.22)',
+            padding: '28px 20px 24px 20px', 
             marginBottom: '24px',
             position: 'relative',
-            backdropFilter: 'blur(12px)',
-            border: '1px solid rgba(255, 255, 255, 0.7)',
             boxSizing: 'border-box'
           }}
         >
-          <span style={{ fontSize: '12px', fontWeight: '800', letterSpacing: '1.5px', color: '#5F50A9', textTransform: 'uppercase', display: 'inline-block', marginBottom: '10px', backgroundColor: 'rgba(255, 255, 255, 0.85)', padding: '5px 16px', borderRadius: '50px', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-            My Bookmarks
-          </span>
           <h1 
             className="favorites-header-title"
-            style={{ fontSize: '32px', fontWeight: '800', color: '#1e293b', margin: '0 0 8px 0', letterSpacing: '-0.5px', wordBreak: 'keep-all', lineHeight: '1.3' }}
+            style={{ fontSize: '32px', fontWeight: '800', color: '#2B2540', margin: '0 0 8px 0', letterSpacing: '-1px', wordBreak: 'keep-all', lineHeight: '1.3' }}
           >
-            ❤️ 나의 즐겨찾기 목록
+            나의 즐겨찾기 목록
           </h1>
           <p 
             className="favorites-header-desc"
-            style={{ fontSize: '15px', color: '#64748b', margin: '0', wordBreak: 'keep-all', lineHeight: '1.55' }}
+            style={{ fontSize: '15px', color: '#5A5470', margin: '0', wordBreak: 'keep-all', lineHeight: '1.55' }}
           >
             관심 있는 반려동물 동반 장소를 모아보고<br />
             나만의 맞춤 여행 계획을 완성해보세요.<br />
-            <span style={{ display: 'inline-block', marginTop: '6px', fontSize: '13px', color: '#6b5c9e' }}>
-              카드의 하트(❤️)를 누르면 즐겨찾기에서 삭제됩니다.
+            <span style={{ display: 'inline-block', marginTop: '6px', fontSize: '13px', color: '#6A6480' }}>
+              카드의 하트를 누르면 즐겨찾기에서 삭제됩니다.
             </span>
           </p>
         </div>
@@ -256,38 +235,30 @@ function FavoritesPage() {
             textAlign: 'center', 
             padding: '60px 20px', 
             backgroundColor: '#ffffff', 
-            borderRadius: '24px', 
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.04)',
+            borderRadius: '20px', 
             maxWidth: '480px',
             margin: '0 auto',
-            border: '1px solid rgba(226, 232, 240, 0.8)'
+            border: '1.5px solid #EEE8F7'
           }}>
-            <span style={{ fontSize: '42px', display: 'block', marginBottom: '14px' }}>💔</span>
-            <p style={{ fontSize: '17px', fontWeight: '800', color: '#1e293b', margin: '0 0 6px 0' }}>즐겨찾기한 관광지가 없습니다.</p>
-            <p style={{ fontSize: '13.5px', color: '#64748b', margin: '0 0 22px 0', wordBreak: 'keep-all', lineHeight: '1.45' }}>관광지 탐색이나 상세 페이지에서 하트(❤️)를 눌러 추가해 보세요!</p>
+            <p style={{ fontSize: '17px', fontWeight: '800', color: '#2B2540', margin: '0 0 6px 0' }}>즐겨찾기한 관광지가 없습니다.</p>
+            <p style={{ fontSize: '13.5px', color: '#5A5470', margin: '0 0 22px 0', wordBreak: 'keep-all', lineHeight: '1.45' }}>관광지 탐색이나 상세 페이지에서 하트를 눌러 추가해 보세요!</p>
             <button 
               type="button"
               onClick={() => navigate('/search')}
               style={{ 
-                padding: '11px 26px', 
+                padding: '12px 26px', 
+                minHeight: '44px',
                 backgroundColor: '#5F50A9', 
                 color: '#ffffff', 
                 border: 'none', 
-                borderRadius: '50px', 
+                borderRadius: '12px', 
                 cursor: 'pointer', 
                 fontWeight: '800',
                 fontSize: '14px',
-                boxShadow: '0 4px 14px rgba(95, 80, 169, 0.35)',
-                transition: 'transform 0.2s, box-shadow 0.2s'
+                transition: 'box-shadow 0.2s'
               }}
-              onMouseOver={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 6px 18px rgba(95, 80, 169, 0.45)';
-              }}
-              onMouseOut={(e) => {
-                e.currentTarget.style.transform = 'none';
-                e.currentTarget.style.boxShadow = '0 4px 14px rgba(95, 80, 169, 0.35)';
-              }}
+              onMouseOver={(e) => { e.currentTarget.style.boxShadow = '0 6px 20px rgba(95,80,169,.14)'; }}
+              onMouseOut={(e) => { e.currentTarget.style.boxShadow = 'none'; }}
             >
               관광지 탐색하러 가기 →
             </button>
